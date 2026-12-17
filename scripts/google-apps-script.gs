@@ -9,7 +9,9 @@ const SECRET = 'DAT_CHUOI_BI_MAT_GIONG_SHEETS_WEBHOOK_SECRET';
 
 function doPost(e) {
   const d = JSON.parse(e.postData.contents);
-  if (d.secret !== SECRET) return out('forbidden');
+  const got = String(d.secret || '').trim();
+  // v2: báo độ dài để dò lỗi lệch chuỗi bí mật (không trả lại nội dung chuỗi)
+  if (got !== SECRET.trim()) return out('forbidden v2: nhận ' + got.length + ' ký tự, cần ' + SECRET.trim().length + ' ký tự');
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {

@@ -9,7 +9,9 @@ const sha256 = (s: string) => createHash('sha256').update(s.trim().toLowerCase()
 const PHONE = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
 const clean = (p: string) => p.replace(/[\s.\-]/g, '');
 const toE164 = (p: string) => clean(p).replace(/^\+?84/, '0').replace(/^0/, '84'); // 84xxxxxxxxx cho Meta
-const env = (k: string): string => (process.env[k] ?? (import.meta.env as Record<string, string>)[k] ?? '').trim();
+// Bỏ khoảng trắng và dấu nháy bao ngoài nếu lỡ dán kèm (VD: 'abc' hoặc "abc")
+const env = (k: string): string =>
+  String(process.env[k] ?? (import.meta.env as Record<string, string>)[k] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
 const str = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
 const SOURCE: Record<string, string> = { 'thanh-day': 'Thanh đáy', 'form-cuoi': 'Form cuối trang' };
 
@@ -39,14 +41,27 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   });
   const skip = (why: string) => Promise.reject(new Error(`bỏ qua: ${why}`));
 
+  const secret = env('SHEETS_WEBHOOK_SECRET');
+  // Phân loại lỗi Sheet để trả kèm lý do ngắn (không lộ URL hay chuỗi bí mật)
+  let sheetReason = '';
+
   // Chạy song song; một bên lỗi không làm hỏng bên kia
   const tasks: Promise<unknown>[] = [
     env('SHEETS_WEBHOOK_URL')
-      ? fetch(env('SHEETS_WEBHOOK_URL'), opt({ secret: env('SHEETS_WEBHOOK_SECRET'), ...lead })).then(async (r) => {
+      ? fetch(env('SHEETS_WEBHOOK_URL'), opt({ secret, ...lead })).then(async (r) => {
           const t = (await r.text()).trim();
-          if (!r.ok || t !== 'ok') throw new Error(`Sheet trả về ${r.status} "${t.slice(0, 80)}"`);
+          if (r.ok && t === 'ok') return;
+          sheetReason = t.startsWith('forbidden') ? 'forbidden' : /<html|<!doctype/i.test(t) ? 'html' : `http-${r.status}`;
+          const hint = sheetReason === 'forbidden'
+            ? ` | Vercel đã gửi secret dài ${secret.length} ký tự${secret ? '' : ' (TRỐNG – biến SHEETS_WEBHOOK_SECRET không có trong môi trường này)'}` +
+              ` | biến đang có: ${Object.keys(process.env).filter((k) => /SHEET|TELEGRAM|META|ALLOW_TODO/i.test(k)).join(', ') || '(không có)'}`
+            : '';
+          throw new Error(`Sheet trả về ${r.status} "${t.slice(0, 120)}"${hint}`);
+        }, (e) => {
+          sheetReason = String(e?.name) === 'TimeoutError' ? 'timeout' : 'network';
+          throw e;
         })
-      : skip('thiếu SHEETS_WEBHOOK_URL'),
+      : (sheetReason = 'thieu-url', skip('thiếu SHEETS_WEBHOOK_URL')),
     env('TELEGRAM_BOT_TOKEN')
       ? fetch(`https://api.telegram.org/bot${env('TELEGRAM_BOT_TOKEN')}/sendMessage`, opt({
           chat_id: env('TELEGRAM_CHAT_ID'),
@@ -78,7 +93,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   // Chỉ báo lỗi cho khách nếu KHÔNG lưu được vào Sheet
   const sheetOk = results[0]!.status === 'fulfilled';
-  return json({ ok: sheetOk }, sheetOk ? 200 : 502);
+  return json(sheetOk ? { ok: true } : { ok: false, reason: sheetReason || 'unknown' }, sheetOk ? 200 : 502);
 };
 
 const json = (b: unknown, status = 200) =>
