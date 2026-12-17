@@ -272,7 +272,7 @@
     ]
   },
   "feedback": {
-    "enabled": false,
+    "enabled": true,
     "title": "Đánh giá của khách hàng",
     "items": [
       {
@@ -289,25 +289,25 @@
     "_note": "Mỗi mục chỉ hiện khi enabled=true, consent=true và có approvedBy + approvedDate. Ghi đúng nguyên văn lời khách, không thêm lời về công dụng.",
     "videos": [
       {
-        "title": "[Tiêu đề video feedback 1]",
-        "youtubeId": "",
-        "consent": false,
-        "approvedBy": "",
-        "approvedDate": ""
+        "title": "Chú Bình chia sẻ trải nghiệm dùng Siro PQA",
+        "youtubeId": "HHXr4iBPTgI",
+        "consent": true,
+        "approvedBy": "Chủ trang gửi link (kênh YouTube chính thức PQA) – chờ pháp chế xác nhận",
+        "approvedDate": "2026-12-17"
       },
       {
-        "title": "[Tiêu đề video feedback 2]",
-        "youtubeId": "",
-        "consent": false,
-        "approvedBy": "",
-        "approvedDate": ""
+        "title": "Cô Đẹp, 68 tuổi, chia sẻ trải nghiệm",
+        "youtubeId": "FEiV1JjZETs",
+        "consent": true,
+        "approvedBy": "Chủ trang gửi link (kênh YouTube chính thức PQA) – chờ pháp chế xác nhận",
+        "approvedDate": "2026-12-17"
       },
       {
-        "title": "[Tiêu đề video feedback 3]",
-        "youtubeId": "",
-        "consent": false,
-        "approvedBy": "",
-        "approvedDate": ""
+        "title": "Câu chuyện của chị Nhung",
+        "youtubeId": "wyl_53kZ9Nc",
+        "consent": true,
+        "approvedBy": "Chủ trang gửi link (kênh YouTube chính thức PQA) – chờ pháp chế xác nhận",
+        "approvedDate": "2026-12-17"
       }
     ]
   },

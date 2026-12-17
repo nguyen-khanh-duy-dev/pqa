@@ -33,6 +33,7 @@ const icons: Record<string, string> = { phone: '📞', gift: '🎁', box: '🚚'
     transform:translateX(-120%);opacity:0;transition:transform .45s ease,opacity .45s ease}
   .ln-box.on{transform:none;opacity:1}
   .ln-ic{font-size:20px;flex:none}
+  .ln-tx :global(small){display:block;font-size:12px;color:#6B726D;margin-top:1px}
   .ln-x{position:absolute;top:2px;right:4px;border:0;background:none;font-size:18px;line-height:1;color:#888;cursor:pointer;padding:2px 4px}
   @media (prefers-reduced-motion:reduce){.ln-box{transition:opacity .2s}}
 </style>
@@ -42,9 +43,33 @@ const icons: Record<string, string> = { phone: '📞', gift: '🎁', box: '🚚'
     const box = root.querySelector<HTMLElement>('.ln-box')!;
     const ic = box.querySelector<HTMLElement>('.ln-ic')!;
     const tx = box.querySelector<HTMLElement>('.ln-tx')!;
-    const list: { i: string; t: string }[] = JSON.parse(root.querySelector('.ln-data')!.textContent || '[]');
+    let list: { i: string; t: string }[] = JSON.parse(root.querySelector('.ln-data')!.textContent || '[]');
     const show = Number(root.dataset.show) || 5000, gap = Number(root.dataset.gap) || 2500;
     let k = 0, timer = 0, stopped = sessionStorage.getItem('ln-off') === '1';
+
+    // Khách thật từ Google Sheet (tên đã che, VD "H***"), xen kẽ với các câu chung
+    const ago = (iso: string) => {
+      const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
+      return m < 60 ? `${m} phút trước` : m < 1440 ? `${Math.round(m / 60)} giờ trước` : 'hôm qua';
+    };
+    fetch('/api/recent')
+      .then((r) => r.json())
+      .then(({ items }: { items: { n: string; t: string; o: boolean }[] }) => {
+        if (!items?.length) return;
+        const real = items.map((x) => ({
+          i: x.o ? '🛒' : '👤',
+          t: `<b>Khách hàng ${x.n}</b> ${x.o ? 'đã đặt hàng' : 'vừa đăng ký nhận tư vấn'}<small>${ago(x.t)}</small>`,
+        }));
+        const base = list.filter((m) => m.i !== '👤');
+        const mixed: typeof list = [];
+        for (let j = 0; j < Math.max(real.length, base.length); j++) {
+          if (real[j]) mixed.push(real[j]);
+          if (base[j]) mixed.push(base[j]);
+        }
+        list = mixed;
+        k = 0;
+      })
+      .catch(() => {});
     const next = () => {
       if (stopped || !list.length) return;
       const m = list[k++ % list.length];
