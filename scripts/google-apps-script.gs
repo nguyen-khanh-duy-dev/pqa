@@ -31,6 +31,7 @@ const ORDERS = {
     pkg: '',         // gói/sản phẩm, đúng mẫu: "Liệu trình nửa tháng" hoặc "Mua lẻ chai 250ml × 2"
     title: '',       // xưng hô: Chú / Cô / Anh / Chị / Bác / Ông / Bà
     status: '',      // trạng thái đơn; trống = coi mọi dòng là đơn đã chốt
+    note: '',        // cột ghi chú: dòng có chữ TEST sẽ bị bỏ qua (dữ liệu thử không lên trang)
   },
   okStatus: /chốt|chot|đã giao|da giao|thành công|thanh cong/i, // dòng nào được tính là đơn thật
 };
@@ -51,6 +52,7 @@ function doGet(e) {
         const r = rows[i];
         const t = new Date(r[0]).getTime();
         if (!t || t < since) continue;
+        if (/test/i.test(String(r[9] || ''))) continue; // cột J ghi chú có TEST = dữ liệu thử
         const status = String(r[8] || '').toLowerCase();
         const pkg = String(r[2] || '').split('|')[1] || ''; // "popup-lieu-trinh | Liệu trình nửa tháng"
         const title = String(r[10] || '').trim().match(/^(Chú|Cô|Anh|Chị|Bác|Ông|Bà)$/i);
@@ -102,15 +104,16 @@ function readOrders(since) {
     const n = Math.min(200, last - first + 1);
     const rows = sh.getRange(last - n + 1, 1, n, sh.getLastColumn()).getValues();
     const col = (letter) => (letter ? letter.toUpperCase().charCodeAt(0) - 65 : -1);
-    const c = ORDERS.cols, iT = col(c.time), iN = col(c.name), iP = col(c.pkg), iX = col(c.title), iS = col(c.status);
+    const c = ORDERS.cols, iT = col(c.time), iN = col(c.name), iP = col(c.pkg), iX = col(c.title), iS = col(c.status), iNote = col(c.note);
     const res = [];
     rows.forEach((r) => {
       const t = new Date(r[iT]).getTime();
       if (!t || t < since || !String(r[iN] || '').trim()) return;
       if (iS >= 0 && !ORDERS.okStatus.test(String(r[iS] || ''))) return;
+      if (iNote >= 0 && /test/i.test(String(r[iNote] || ''))) return; // dòng thử
       const title = iX >= 0 ? String(r[iX] || '').trim().match(/^(Chú|Cô|Anh|Chị|Bác|Ông|Bà)$/i) : null;
       res.push({ n: mask(r[iN]), t: new Date(t).toISOString(), o: true,
-        p: iP >= 0 ? String(r[iP] || '').trim().slice(0, 60) : '',
+        p: iP >= 0 ? String(r[iP] || '').split('|').pop().trim().slice(0, 60) : '', // 'hotline | Liệu trình nửa tháng' → 'Liệu trình nửa tháng'
         x: title ? title[1].charAt(0).toUpperCase() + title[1].slice(1).toLowerCase() : '' });
     });
     return res;
