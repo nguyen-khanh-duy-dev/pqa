@@ -6,13 +6,16 @@ export interface FeedbackItem {
   photo: string;
   videoYoutubeId: string;
   consent: boolean;
-  consentFile: string;
+  consentFile?: string;
+  /** Số sao do chính khách chấm (1–5), bỏ trống nếu khách không chấm */
+  rating?: number;
   approvedBy: string;
   approvedDate: string;
 }
+export interface FeedbackVideo { title: string; youtubeId: string; consent: boolean; approvedBy: string; approvedDate: string }
 type Plan = { id: string; label: string; price: number; freeShip: boolean; desc?: string };
 export type Content = Omit<typeof data, 'feedback' | 'packages'> & {
-  feedback: { enabled: boolean; title: string; items: FeedbackItem[] };
+  feedback: { enabled: boolean; title: string; items: FeedbackItem[]; videos: FeedbackVideo[] };
   packages: Omit<typeof data.packages, 'plans'> & { plans: Plan[] };
 };
 
@@ -44,3 +47,5 @@ export const leadValue = (c: Content, pkgId?: string) => {
 /** Cảm nhận chỉ hiển thị khi khách đã đồng ý và pháp chế đã duyệt */
 export const validFeedback = (c: Content) =>
   c.feedback.enabled ? c.feedback.items.filter((i) => i.consent && i.approvedBy && i.approvedDate) : [];
+export const validVideos = (c: Content) =>
+  c.feedback.enabled ? (c.feedback.videos ?? []).filter((v) => v.youtubeId && v.consent && v.approvedBy && v.approvedDate) : [];

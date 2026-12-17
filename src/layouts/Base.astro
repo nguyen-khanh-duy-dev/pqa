@@ -5,6 +5,7 @@ import LegalBlock from '../components/LegalBlock.astro';
 import { CONTENT } from '../types';
 import StickyConsult from '../components/StickyConsult.astro';
 import FloatButtons from '../components/FloatButtons.astro';
+import LiveNotice from '../components/LiveNotice.astro';
 import PopupThanks from '../components/PopupThanks.astro';
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
@@ -38,6 +39,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <LegalBlock />
     </div>
     <FloatButtons />
+    <LiveNotice />
     <StickyConsult />
     <PopupThanks />
     <script>

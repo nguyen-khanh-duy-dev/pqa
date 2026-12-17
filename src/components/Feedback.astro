@@ -1,32 +1,57 @@
 ---
 import Media from './Media.astro';
 import VideoFacade from './VideoFacade.astro';
-import { CONTENT as c, validFeedback } from '../types';
-// Chỉ hiển thị khi feedback.enabled = true và có ít nhất 1 cảm nhận đã có đồng ý + đã duyệt (mục 6)
+import { CONTENT as c, validFeedback, validVideos } from '../types';
+// Chỉ hiển thị khi feedback.enabled = true và mục đó có đồng ý của khách + đã duyệt (mục 6).
+// Video: điền youtubeId vào feedback.videos[n] (VD link youtube.com/watch?v=AbC123 → "AbC123").
 const items = validFeedback(c);
+const videos = validVideos(c);
+const star = (n = 0) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
 ---
-{items.length > 0 && (
+{(items.length > 0 || videos.length > 0) && (
   <section aria-labelledby="fb-t">
     <h2 class="t-orange center" id="fb-t">{c.feedback.title}</h2>
-    <ul class="fb">
-      {items.map((i) => (
-        <li>
-          {i.videoYoutubeId && <VideoFacade youtubeId={i.videoYoutubeId} cover={i.photo} label="" title={`Chia sẻ của ${i.displayName}`} />}
-          <div class="row">
-            <Media src={i.photo} alt={i.displayName} ratio="1:1" sizes="64px" class="ph" />
-            <div><strong>{i.displayName}</strong><p>{i.quote}</p></div>
-          </div>
-        </li>
-      ))}
-    </ul>
+    {videos.length > 0 && (
+      <div class="vids">
+        {videos.map((v) => (
+          <figure>
+            <VideoFacade youtubeId={v.youtubeId} cover={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} label="" title={v.title} />
+            <figcaption>{v.title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+    {items.length > 0 && (
+      <ul class="fb">
+        {items.map((i) => (
+          <li>
+            {i.videoYoutubeId && <VideoFacade youtubeId={i.videoYoutubeId} cover={i.photo || `https://i.ytimg.com/vi/${i.videoYoutubeId}/hqdefault.jpg`} label="" title={`Chia sẻ của ${i.displayName}`} />}
+            <div class:list={['row', { nophoto: !i.photo }]}>
+              {i.photo && <Media src={i.photo} alt={i.displayName} ratio="1:1" sizes="64px" class="ph" />}
+              <div>
+                <strong>{i.displayName}</strong>
+                {i.rating ? <span class="stars" aria-label={`${i.rating} trên 5 sao`}>{star(i.rating)}</span> : null}
+                <p>“{i.quote}”</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
     <p class="cap center">Cảm nhận cá nhân, hiệu quả có thể khác nhau tùy cơ địa.</p>
     <a class="cta cta--pill pulse" href="#tu-van">Nhận tư vấn ngay</a>
   </section>
 )}
 <style>
+  .vids{display:grid;gap:14px;margin-bottom:14px}
+  .vids figure{margin:0}
+  .vids figcaption{font-weight:700;text-align:center;margin-top:6px}
   .fb{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
   .fb li{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px}
   .row{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+  .row.nophoto{grid-template-columns:1fr}
   .row :global(.ph){margin:0;width:64px}
+  .row :global(.ph img){border-radius:50%}
+  .stars{display:block;color:#F5A623;font-size:18px;letter-spacing:2px;line-height:1.4}
   .row p{margin:4px 0 0;font-size:18px;line-height:27px}
 </style>

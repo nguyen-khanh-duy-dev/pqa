@@ -35,7 +35,12 @@ for (const f of readdirSync('src/content').filter((f) => f.endsWith('.json'))) {
 // Cảm nhận khách hàng: chỉ bật khi có đồng ý của khách và pháp chế đã duyệt
 const data = JSON.parse(readFileSync('src/content/hen-suyen.json', 'utf8'));
 if (data.feedback?.enabled) {
-  if (!data.feedback.items.length) { console.error('✖ feedback bật nhưng không có cảm nhận'); errors++; }
+  // Mục mẫu còn nguyên ngoặc vuông ở tên = chưa dùng → bỏ qua (trang cũng không hiện vì consent=false)
+  data.feedback.items = data.feedback.items.filter((it) => !(/^\[/.test(it.displayName) && !it.consent));
+  (data.feedback.videos ?? []).filter((v) => v.youtubeId).forEach((v, i) => {
+    if (!v.consent || !v.approvedBy || !v.approvedDate) { console.error(`✖ video feedback #${i + 1} thiếu đồng ý của khách hoặc chưa được duyệt`); errors++; }
+  });
+  if (!data.feedback.items.length && !(data.feedback.videos ?? []).some((v) => v.youtubeId)) { console.error('✖ feedback bật nhưng không có cảm nhận'); errors++; }
   data.feedback.items.forEach((it, i) => {
     if (!it.consent || !it.approvedBy || !it.approvedDate) {
       console.error(`✖ feedback #${i + 1} thiếu đồng ý của khách hoặc chưa được duyệt`); errors++;

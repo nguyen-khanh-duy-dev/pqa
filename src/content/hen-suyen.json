@@ -273,8 +273,43 @@
   },
   "feedback": {
     "enabled": false,
-    "title": "Cảm nhận của khách hàng",
-    "items": []
+    "title": "Đánh giá của khách hàng",
+    "items": [
+      {
+        "displayName": "[Tên viết tắt, VD: Chú T. – Nam Định]",
+        "quote": "[Nguyên văn lời khách]",
+        "rating": 5,
+        "photo": "",
+        "videoYoutubeId": "",
+        "consent": false,
+        "approvedBy": "",
+        "approvedDate": ""
+      }
+    ],
+    "_note": "Mỗi mục chỉ hiện khi enabled=true, consent=true và có approvedBy + approvedDate. Ghi đúng nguyên văn lời khách, không thêm lời về công dụng.",
+    "videos": [
+      {
+        "title": "[Tiêu đề video feedback 1]",
+        "youtubeId": "",
+        "consent": false,
+        "approvedBy": "",
+        "approvedDate": ""
+      },
+      {
+        "title": "[Tiêu đề video feedback 2]",
+        "youtubeId": "",
+        "consent": false,
+        "approvedBy": "",
+        "approvedDate": ""
+      },
+      {
+        "title": "[Tiêu đề video feedback 3]",
+        "youtubeId": "",
+        "consent": false,
+        "approvedBy": "",
+        "approvedDate": ""
+      }
+    ]
   },
   "commitCards": [
     {
@@ -336,5 +371,34 @@
     "name": "Công ty Cổ phần Dược phẩm PQA",
     "address": "Thửa 99, đường 10, P. Trường Thi, Ninh Bình",
     "hanoiOffice": "07-TT5.1, KĐT Ao Sào, Thịnh Liệt, Hoàng Mai, Hà Nội"
+  },
+  "notices": {
+    "enabled": true,
+    "_note": "Chỉ ghi điều đúng sự thật. Mục leads: chỉ thêm khách THẬT đã đồng ý hiện tên (viết tắt), lấy từ Sheet. Không bịa.",
+    "showMs": 5000,
+    "gapMs": 2500,
+    "items": [
+      {
+        "icon": "phone",
+        "text": "Tư vấn viên đang trực, gọi lại cho bạn trong giờ hành chính"
+      },
+      {
+        "icon": "gift",
+        "text": "Tư vấn miễn phí – để lại số điện thoại, không mất phí"
+      },
+      {
+        "icon": "box",
+        "text": "Giao hàng toàn quốc, được kiểm tra hàng trước khi nhận"
+      },
+      {
+        "icon": "shield",
+        "text": "Hàng chính hãng Dược phẩm PQA, sản xuất tại nhà máy GMP-WHO"
+      },
+      {
+        "icon": "leaf",
+        "text": "8 vị dược liệu từ bài thuốc Định Suyễn Thang"
+      }
+    ],
+    "leads": []
   }
 }

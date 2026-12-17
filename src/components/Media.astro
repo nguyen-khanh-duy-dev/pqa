@@ -24,7 +24,7 @@ const { src, alt, ratio, label, eager = false, bleed = false, fit = 'cover', zoo
   sizes = '(max-width: 420px) 100vw, 420px', class: cls } = Astro.props;
 
 const isPlaceholder = src === PLACEHOLDER || src.endsWith('/placeholder.svg');
-const isPublic = !isPlaceholder && src.startsWith('/');
+const isPublic = !isPlaceholder && (src.startsWith('/') || /^https?:/.test(src));
 const meta = src && !isPlaceholder && !isPublic ? img(src) : null;
 
 const [rw, rh] = ratio
