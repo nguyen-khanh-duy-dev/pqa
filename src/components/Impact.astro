@@ -1,0 +1,11 @@
+---
+import type { Content } from '../types';
+interface Props { c: Content }
+const { c } = Astro.props;
+---
+<section class="sec sec--soft" aria-labelledby="impact-t">
+  <div class="wrap">
+    <h2 id="impact-t">{c.impact.title}</h2>
+    <ul class="list">{c.impact.items.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</section>

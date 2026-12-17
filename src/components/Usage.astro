@@ -1,0 +1,36 @@
+---
+import type { Content } from '../types';
+import { vnd } from '../types';
+interface Props { c: Content }
+const { c } = Astro.props;
+---
+<section class="sec sec--soft" aria-labelledby="usage-t">
+  <div class="wrap">
+    <h2 id="usage-t">{c.labels.usage}</h2>
+    <p class="card">{c.usage.dose}</p>
+    <div class="tbl">
+      <table>
+        <tbody>
+          {c.usage.packages.map((p) => (
+            <tr>
+              <th scope="row">{p.label}</th>
+              <td>
+                {p.price > 0 ? <span class="price">{vnd(p.price)}</span> : <span>—</span>}
+                {p.freeShip && <span class="ship">Miễn phí giao hàng</span>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="note">{c.product.sizes.map((s) => `${s.label}: ${vnd(s.price)}`).join(' · ')}</p>
+  </div>
+</section>
+<style>
+  .tbl{margin:16px 0}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--c-line)}
+  th,td{padding:12px;text-align:left;border-bottom:1px solid var(--c-line);vertical-align:top}
+  th{font-weight:600}
+  td{white-space:nowrap;text-align:right}
+  .ship{display:block;font-size:14px;color:var(--c-brand)}
+</style>

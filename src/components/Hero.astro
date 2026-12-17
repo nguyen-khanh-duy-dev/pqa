@@ -1,0 +1,37 @@
+---
+import { Picture } from 'astro:assets';
+import type { Content } from '../types';
+import { vnd, minPrice } from '../types';
+import { img } from '../images';
+interface Props { c: Content }
+const { c } = Astro.props;
+---
+<header class="hero">
+  <div class="wrap">
+    <p class="brand">Dược phẩm PQA · Chính hãng</p>
+    <h1>{c.hero.headline}</h1>
+    <p class="sub">{c.hero.subheadline}</p>
+    <Picture
+      src={img(c.hero.image)}
+      alt={c.hero.imageAlt}
+      formats={['avif', 'webp']}
+      quality={60}
+      widths={[400, 800]}
+      sizes="(max-width: 640px) 100vw, 608px"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      class="hero-img"
+    />
+    <p class="pname">{c.product.name} <span class="note">– {c.product.type}</span></p>
+    <p><span class="note">{c.labels.priceFrom}</span> <span class="price">{vnd(minPrice(c))}</span></p>
+    <a class="btn" href="#dat-hang" data-cta="hero">{c.hero.cta}</a>
+  </div>
+</header>
+<style>
+  .hero{background:linear-gradient(180deg,var(--c-soft),#fff);padding:20px 0 28px}
+  .brand{font-size:14px;font-weight:700;color:var(--c-brand);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+  .sub{color:var(--c-muted)}
+  .hero :global(.hero-img){border-radius:var(--r);margin:0 auto 14px;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .pname{font-weight:700;margin-bottom:4px}
+</style>

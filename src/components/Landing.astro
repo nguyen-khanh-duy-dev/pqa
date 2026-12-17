@@ -1,0 +1,30 @@
+---
+import type { Content } from '../types';
+import Base from '../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Problem from './Problem.astro';
+import Impact from './Impact.astro';
+import Solution from './Solution.astro';
+import Ingredients from './Ingredients.astro';
+import WhoCanUse from './WhoCanUse.astro';
+import Usage from './Usage.astro';
+import Trust from './Trust.astro';
+import Commitment from './Commitment.astro';
+import Faq from './Faq.astro';
+import LeadForm from './LeadForm.astro';
+interface Props { c: Content }
+const { c } = Astro.props;
+---
+<Base title={c.seo.title} description={c.seo.description} legal={[c]}>
+  <Hero c={c} />
+  <Problem c={c} />
+  <Impact c={c} />
+  <Solution c={c} />
+  <Ingredients c={c} />
+  <WhoCanUse c={c} />
+  <Usage c={c} />
+  <Trust c={c} />
+  <Commitment c={c} />
+  <Faq c={c} />
+  <LeadForm c={c} />
+</Base>

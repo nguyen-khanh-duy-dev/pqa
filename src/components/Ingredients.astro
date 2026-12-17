@@ -1,0 +1,18 @@
+---
+import type { Content } from '../types';
+interface Props { c: Content }
+const { c } = Astro.props;
+---
+<section class="sec sec--soft" aria-labelledby="ing-t">
+  <div class="wrap">
+    <h2 id="ing-t">{c.labels.ingredients}</h2>
+    <dl class="ing">
+      {c.ingredients.map((i) => (<div><dt>{i.name}</dt><dd>{i.amount}</dd></div>))}
+    </dl>
+  </div>
+</section>
+<style>
+  .ing{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
+  .ing div{background:#fff;border:1px solid var(--c-line);border-radius:var(--r);padding:12px}
+  dt{font-weight:700}dd{margin:0;font-size:15px;color:var(--c-muted)}
+</style>

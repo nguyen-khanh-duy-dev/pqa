@@ -1,0 +1,23 @@
+---
+import type { Content } from '../types';
+interface Props { c: Content }
+const { c } = Astro.props;
+const alt = c.product.alternative;
+---
+<section class="sec" aria-labelledby="who-t">
+  <div class="wrap">
+    <h2 id="who-t">{c.labels.whoCanUse}</h2>
+    <ul class="list">{c.product.targetUsers.map((t) => <li>{t}</li>)}</ul>
+    <div class="card no">
+      <h3>{c.labels.whoCannotUse}</h3>
+      <ul class="list list--x">{c.product.contraindications.map((t) => <li>{t}</li>)}</ul>
+      <p class="doc">{c.labels.doctorNote}</p>
+      {alt.show && alt.note && <p class="note">{alt.note}</p>}
+    </div>
+  </div>
+</section>
+<style>
+  .no{margin-top:20px;border-color:#f0c6c3;background:#fff8f7}
+  .no h3{color:var(--c-err)}
+  .doc{margin:12px 0 0;font-weight:600}
+</style>

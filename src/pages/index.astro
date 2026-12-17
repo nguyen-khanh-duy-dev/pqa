@@ -1,16 +1,22 @@
 ---
+import Base from '../layouts/Base.astro';
+import { CONTENTS, vnd, minPrice } from '../types';
+const all = Object.values(CONTENTS);
 ---
-
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title="Sản phẩm chính hãng – Dược phẩm PQA" description="Chọn sản phẩm chính hãng của Dược phẩm PQA." legal={all} orderHref="#san-pham">
+  <section class="sec" id="san-pham">
+    <div class="wrap">
+      <h1>Sản phẩm chính hãng Dược phẩm PQA</h1>
+      {all.map((c) => (
+        <a class="card pick" href={`/${c.slug}`}>
+          <strong>{c.product.name}</strong>
+          <span class="note">{c.product.type} · {c.labels.priceFrom} <span class="price">{vnd(minPrice(c))}</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  .pick{display:block;text-decoration:none;color:inherit;margin-bottom:12px}
+  .pick strong{display:block;font-size:1.1rem;color:var(--c-brand-d)}
+</style>

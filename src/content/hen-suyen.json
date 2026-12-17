@@ -1,0 +1,126 @@
+{
+  "slug": "hen-suyen",
+  "seo": {
+    "title": "Siro PQA Dùng Cho Người Hen Suyễn – Chính hãng Dược phẩm PQA",
+    "description": "⚠ CẦN XÁC NHẬN – mô tả ngắn theo đúng công dụng XNQC"
+  },
+  "product": {
+    "name": "Siro PQA Dùng Cho Người Hen Suyễn",
+    "type": "Thực phẩm bảo vệ sức khỏe",
+    "xnqc": "00227/2019/ATTP-XNQC",
+    "benefit": "⚠ CẦN XÁC NHẬN – câu công dụng nguyên văn trong XNQC",
+    "targetUsers": ["⚠ CẦN XÁC NHẬN – đối tượng sử dụng theo XNQC"],
+    "contraindications": [
+      "Không dùng cho người cao huyết áp",
+      "Không dùng cho phụ nữ có thai",
+      "Người mẫn cảm với bất kỳ thành phần nào của sản phẩm"
+    ],
+    "sizes": [
+      { "label": "Chai 250ml", "price": 287000 },
+      { "label": "Chai 125ml", "price": 144000 }
+    ],
+    "alternative": {
+      "show": false,
+      "note": "Người cao huyết áp/tiểu đường: tham khảo Cốm PQA Hen Suyễn – ⚠ CẦN XÁC NHẬN với công ty"
+    }
+  },
+  "hero": {
+    "headline": "Hít thở nhẹ nhàng hơn mỗi ngày",
+    "subheadline": "⚠ CẦN XÁC NHẬN – công dụng theo XNQC",
+    "image": "hero-hen-suyen.jpg",
+    "imageAlt": "Hộp và chai Siro PQA Dùng Cho Người Hen Suyễn",
+    "cta": "Nhận tư vấn miễn phí"
+  },
+  "problem": {
+    "title": "Bạn hoặc bố mẹ có đang gặp?",
+    "items": [
+      "Leo vài bậc cầu thang đã phải dừng lại thở",
+      "Sáng ra ho, vướng đờm",
+      "Đêm phải ngồi dậy vì khó chịu",
+      "Lo lắng mỗi khi trời trở lạnh"
+    ],
+    "_note": "Chỉ giữ triệu chứng nằm trong danh sách đối tượng đã duyệt"
+  },
+  "impact": {
+    "title": "Những điều nhỏ cũng thành khó",
+    "items": ["Giấc ngủ chập chờn, ban ngày mệt mỏi", "Ngại đi chơi xa cùng con cháu", "Ngại làm phiền người thân"]
+  },
+  "solution": {
+    "title": "Từ bài thuốc Định Suyễn Thang",
+    "body": "Sản phẩm của Dược phẩm PQA – thành lập năm 2011, sản xuất tại nhà máy đạt chuẩn GMP-WHO, kiểm nghiệm tại phòng thí nghiệm GLP.",
+    "image": "nha-may.jpg",
+    "imageAlt": "Nhà máy sản xuất Dược phẩm PQA đạt chuẩn GMP-WHO"
+  },
+  "ingredients": [
+    { "name": "Hạnh nhân", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" },
+    { "name": "Hoàng cầm", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" },
+    { "name": "Tô tử", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" },
+    { "name": "Khoản đông hoa", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" },
+    { "name": "Tang bạch bì", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" },
+    { "name": "Cam thảo", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" }
+  ],
+  "usage": {
+    "dose": "⚠ CẦN XÁC NHẬN – liều theo nhãn (web ghi người lớn 20ml × 3 lần/ngày)",
+    "packages": [
+      { "id": "goi-1", "label": "⚠ CẦN XÁC NHẬN – gói dùng thử", "price": 0, "freeShip": true },
+      { "id": "goi-15n", "label": "⚠ CẦN XÁC NHẬN – liệu trình nửa tháng", "price": 0, "freeShip": true },
+      { "id": "goi-30n", "label": "⚠ CẦN XÁC NHẬN – liệu trình 1 tháng", "price": 0, "freeShip": true }
+    ]
+  },
+  "trust": [
+    { "value": "2011", "label": "Năm thành lập" },
+    { "value": "GMP-WHO", "label": "Nhà máy sản xuất" },
+    { "value": "160.000+", "label": "Khách hàng" },
+    { "value": "4.900+", "label": "Nhà thuốc phân phối" }
+  ],
+  "awards": ["Giải thưởng Lê Hữu Trác", "Top 10 thương hiệu đông dược nổi tiếng", "Sản phẩm vàng – Thương hiệu vàng"],
+  "commitment": [
+    "Được kiểm tra hàng trước khi thanh toán",
+    "Hàng lô mới, có tờ hướng dẫn sử dụng",
+    "Gọi tổng đài 18006845 để xác minh hàng chính hãng"
+  ],
+  "faq": [
+    { "q": "Giá bao nhiêu?", "a": "Chai 250ml 287.000đ, chai 125ml 144.000đ. Liệu trình theo bảng ở trên." },
+    { "q": "Dùng cùng thuốc bác sĩ kê được không?", "a": "Sản phẩm không thay thế thuốc chữa bệnh. Hãy tiếp tục điều trị theo chỉ định và hỏi ý kiến bác sĩ trước khi dùng kèm." },
+    { "q": "Người cao huyết áp dùng được không?", "a": "Không. Siro không dùng cho người cao huyết áp. Để lại số điện thoại để được tư vấn sản phẩm phù hợp." },
+    { "q": "Một chai dùng được bao lâu?", "a": "⚠ CẦN XÁC NHẬN – tính theo liều trên nhãn" },
+    { "q": "Mua ở đâu để đúng hàng chính hãng?", "a": "Đặt tại trang này hoặc gọi tổng đài 18006845. Được kiểm tra hàng trước khi thanh toán." }
+  ],
+  "contact": {
+    "hotline": "18006845",
+    "zalo": "0915742369",
+    "zaloOA": "⚠ CẦN XÁC NHẬN – link Zalo OA",
+    "messenger": "https://m.me/PQAofficialVN"
+  },
+  "company": {
+    "name": "Công ty Cổ phần Dược phẩm PQA",
+    "address": "Thửa 99, đường 10, P. Trường Thi, Ninh Bình",
+    "hanoiOffice": "07-TT5.1, KĐT Ao Sào, Thịnh Liệt, Hoàng Mai, Hà Nội"
+  },
+  "labels": {
+    "priceFrom": "Giá từ",
+    "ingredients": "Thành phần dược liệu",
+    "whoCanUse": "Ai nên dùng?",
+    "whoCannotUse": "Ai không nên dùng?",
+    "doctorNote": "Nếu đang dùng thuốc theo chỉ định của bác sĩ, hãy hỏi ý kiến bác sĩ trước khi dùng kèm.",
+    "usage": "Cách dùng & liệu trình",
+    "trust": "Dược phẩm PQA",
+    "commitment": "Cam kết khi mua hàng",
+    "faq": "Câu hỏi thường gặp"
+  },
+  "form": {
+    "title": "Đặt hàng / Nhận tư vấn miễn phí",
+    "intro": "Để lại số điện thoại, tư vấn viên PQA sẽ gọi lại cho bạn.",
+    "conditionQuestion": "Người dùng có bệnh nền nào không?",
+    "conditions": [
+      { "value": "cao-huyet-ap", "label": "Cao huyết áp", "warn": true },
+      { "value": "tieu-duong", "label": "Tiểu đường", "warn": false },
+      { "value": "co-thai", "label": "Đang mang thai", "warn": true },
+      { "value": "khong", "label": "Không có", "warn": false },
+      { "value": "khong-ro", "label": "Không rõ", "warn": false }
+    ],
+    "warnText": "Siro không phù hợp với tình trạng này. Tư vấn viên sẽ gọi để giới thiệu sản phẩm phù hợp.",
+    "submit": "Gửi đăng ký",
+    "thankYou": "Cảm ơn bạn đã đăng ký. Tư vấn viên PQA sẽ gọi lại cho bạn trong giờ làm việc."
+  }
+}

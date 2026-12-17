@@ -1,0 +1,20 @@
+---
+import type { Content } from '../types';
+interface Props { c: Content }
+const { c } = Astro.props;
+---
+<section class="sec" aria-labelledby="trust-t">
+  <div class="wrap">
+    <h2 id="trust-t">{c.labels.trust}</h2>
+    <ul class="stats">
+      {c.trust.map((t) => (<li><strong>{t.value}</strong><span>{t.label}</span></li>))}
+    </ul>
+    <ul class="list">{c.awards.map((a) => <li>{a}</li>)}</ul>
+  </div>
+</section>
+<style>
+  .stats{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stats li{background:var(--c-soft);border-radius:var(--r);padding:14px;text-align:center}
+  .stats strong{display:block;font-size:1.35rem;color:var(--c-brand-d)}
+  .stats span{font-size:15px;color:var(--c-muted)}
+</style>

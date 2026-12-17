@@ -1,0 +1,16 @@
+---
+interface Props { hotline: string; zalo: string; orderHref: string }
+const { hotline, zalo, orderHref } = Astro.props;
+---
+<nav class="sticky" aria-label="Liên hệ nhanh">
+  <a href={`tel:${hotline}`} data-contact="call">📞 Gọi</a>
+  <a href={`https://zalo.me/${zalo}`} target="_blank" rel="noopener" data-contact="zalo">💬 Zalo</a>
+  <a href={orderHref} class="order" data-cta="sticky">Đặt ngay</a>
+</nav>
+<style>
+  .sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr 1.4fr;
+    height:calc(var(--sticky-h) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
+    background:#fff;border-top:1px solid var(--c-line);box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+  .sticky a{display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;color:var(--c-brand-d);font-size:16px}
+  .sticky .order{background:var(--c-accent);color:#fff}
+</style>

@@ -1,0 +1,24 @@
+---
+import type { Content } from '../types';
+interface Props { c: Content }
+const { c } = Astro.props;
+---
+<section class="sec" aria-labelledby="faq-t">
+  <div class="wrap">
+    <h2 id="faq-t">{c.labels.faq}</h2>
+    {c.faq.map((f) => (
+      <details>
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  details{border-bottom:1px solid var(--c-line)}
+  summary{cursor:pointer;padding:14px 28px 14px 0;font-weight:600;list-style:none;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:1.4rem;color:var(--c-brand)}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 14px}
+</style>

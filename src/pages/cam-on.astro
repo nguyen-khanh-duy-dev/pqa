@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTENTS } from '../types';
+const all = Object.values(CONTENTS);
+const c0 = all[0]!;
+---
+<Base title="Cảm ơn bạn – Dược phẩm PQA" description="Đăng ký thành công." legal={all} noindex orderHref="/">
+  <section class="sec">
+    <div class="wrap">
+      <h1>Đăng ký thành công</h1>
+      {all.map((c) => <p class="ty" data-sp={c.slug} hidden>{c.form.thankYou}</p>)}
+      <p class="ty-default">Tư vấn viên PQA sẽ gọi lại cho bạn trong giờ làm việc.</p>
+      <p>Cần gấp? Gọi tổng đài miễn phí:</p>
+      <a class="btn" href={`tel:${c0.contact.hotline}`} data-contact="call">Gọi {c0.contact.hotline}</a>
+    </div>
+  </section>
+</Base>
+<script>
+  const sp = new URLSearchParams(location.search).get('sp');
+  const el = sp ? document.querySelector<HTMLElement>(`.ty[data-sp="${CSS.escape(sp)}"]`) : null;
+  if (el) {
+    el.hidden = false;
+    document.querySelector<HTMLElement>('.ty-default')!.hidden = true;
+  }
+</script>

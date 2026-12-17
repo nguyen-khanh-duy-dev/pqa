@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import type { Content } from '../types';
+import { img } from '../images';
+import VideoFacade from './VideoFacade.astro';
+interface Props { c: Content }
+const { c } = Astro.props;
+const video = (c as Content & { video?: { youtubeId: string; poster: string; title: string } }).video;
+---
+<section class="sec" aria-labelledby="solution-t">
+  <div class="wrap">
+    <h2 id="solution-t">{c.solution.title}</h2>
+    <p>{c.solution.body}</p>
+    {video?.youtubeId ? (
+      <VideoFacade id={video.youtubeId} poster={video.poster} title={video.title} />
+    ) : (
+      <Picture
+        src={img(c.solution.image)}
+        alt={c.solution.imageAlt}
+        formats={['avif', 'webp']}
+        quality={60}
+        widths={[400, 800]}
+        sizes="(max-width: 640px) 100vw, 608px"
+        loading="lazy"
+        decoding="async"
+        class="sol-img"
+      />
+    )}
+  </div>
+</section>
+<style>
+  .sec :global(.sol-img){border-radius:var(--r);width:100%;aspect-ratio:16/9;object-fit:cover}
+</style>
