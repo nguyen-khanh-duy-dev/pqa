@@ -32,6 +32,25 @@ for (const f of readdirSync('src/content').filter((f) => f.endsWith('.json'))) {
   }
 }
 
+// Gói liệu trình: giá phải bằng tổng các món
+{
+  const d = JSON.parse(readFileSync('src/content/hen-suyen.json', 'utf8'));
+  for (const p of d.packages?.plans ?? []) {
+    const sum = (p.items ?? []).reduce((s, it) => s + it.qty * it.unitPrice, 0);
+    if (sum !== p.price) { console.error(`✖ Gói ${p.id}: tổng các món ${sum} ≠ giá ${p.price}`); errors++; }
+  }
+  // Sản phẩm kèm trong liệu trình phải có đủ thông tin pháp lý trước khi chạy quảng cáo
+  const a = d.addOnProduct;
+  if (a) {
+    const miss = ['type', 'xnqc', 'contraindications'].filter((k) => !(Array.isArray(a[k]) ? a[k].length : a[k]));
+    if (miss.length) {
+      const msg = `${a.name}: chưa có ${miss.join(', ')} (khối pháp lý của sản phẩm kèm đang ẩn)`;
+      if (ALLOW_TODO) console.warn(`⚠ ${msg} – KHÔNG chạy quảng cáo`);
+      else { console.error(`✖ ${msg}`); errors++; }
+    }
+  }
+}
+
 // Cảm nhận khách hàng: chỉ bật khi có đồng ý của khách và pháp chế đã duyệt
 const data = JSON.parse(readFileSync('src/content/hen-suyen.json', 'utf8'));
 if (data.feedback?.enabled) {

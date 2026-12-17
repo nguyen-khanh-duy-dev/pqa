@@ -1,43 +1,64 @@
 ---
 import Title from './Title.astro';
 import Media from './Media.astro';
-import { CONTENT as c, vnd } from '../types';
+import { CONTENT as c, vnd, planSum } from '../types';
 const p = c.packages;
+// Giá gói phải bằng tổng các món – lệch thì dừng build để không hiện sai giá cho khách
+for (const pl of p.plans) {
+  const sum = planSum(pl);
+  if (sum !== pl.price) throw new Error(`Gói ${pl.id}: tổng các món ${sum} ≠ giá ${pl.price}`);
+}
 ---
 <section aria-labelledby="pkg-t">
   <Title text={p.title} id="pkg-t" />
-  <div class="cards">
-    {p.bottles.map((b) => (
-      <div class="card">
-        <Media src={c.product.image} alt={`${c.product.name} – ${b.label}`} ratio="1:1" fit="contain" sizes="200px" />
-        <p class="lb">{b.label}</p>
-        <p class="price">{vnd(b.price)}</p>
+  {p.plans.map((pl) => (
+    <div class="plan">
+      <h3 class="plan-h">{p.plansTitle}</h3>
+      <div class="combo">
+        {pl.items.map((it, i) => (
+          <>
+            {i > 0 && <span class="plus" aria-hidden="true">+</span>}
+            <div class="it">
+              <Media src={it.image || '/images/placeholder.svg'} alt={it.name} ratio="1:1" fit="contain" sizes="140px" />
+              <span class="qty" aria-label={`Số lượng ${it.qty}`}>×{it.qty}</span>
+            </div>
+          </>
+        ))}
       </div>
-    ))}
-  </div>
-  <h3 class="t-orange center">Gói liệu trình</h3>
-  <ul class="plans">
-    {p.plans.map((pl) => (
-      <li>
-        <span>{pl.label}</span>
-        <span class="r">
-          {pl.price > 0 ? <span class="price sm">{vnd(pl.price)}</span> : <span class="cap">Giá đang cập nhật</span>}
-          {pl.freeShip && <span class="ship">Miễn ship</span>}
-        </span>
-      </li>
-    ))}
+      <h4 class="plan-n">{pl.label}</h4>
+      <ul class="plan-l">
+        {pl.items.map((it) => <li>+ Dùng {it.qty} hộp {it.short}</li>)}
+      </ul>
+      <p class="plan-t">Tổng chi phí liệu trình: <span class="price">{vnd(pl.price)}</span></p>
+      <p class="plan-note">{pl.note}</p>
+      <button type="button" class="btn-red pulse up" data-open-plan={pl.id} data-price={pl.price}>Đặt liệu trình này</button>
+    </div>
+  ))}
+  {p.plansFootnote && <p class="foot">{p.plansFootnote}</p>}
+  <ul class="retail">
+    {p.bottles.map((b) => <li><span>{b.label}</span><span class="price sm">{vnd(b.price)}</span></li>)}
   </ul>
   <a class="cta pulse" href="#tu-van">Nhận tư vấn</a>
 </section>
 <style>
-  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,240px));justify-content:center;gap:12px;margin-bottom:20px}
-  .card{background:#fff;text-align:center}
-  .card p{margin:0}
-  .lb{font-weight:700}
-  .price{font-size:28px}
-  .plans{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-  .plans li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:18px;line-height:26px}
-  .r{text-align:right;flex:none;max-width:42%}
-  .sm{font-size:20px}
-  .ship{display:block;font-size:14px;font-weight:700;color:var(--green-check)}
+  .plan{background:#FFF3B0;border-radius:10px;padding:0 12px 16px;overflow:hidden;margin-bottom:14px}
+  .plan-h{margin:0 -12px 14px;background:var(--green-dark);color:#fff;font-size:26px;line-height:1.3;font-weight:700;
+    text-transform:uppercase;text-align:center;padding:10px 8px}
+  .combo{display:flex;align-items:center;justify-content:center;gap:6px}
+  .it{position:relative;width:140px;max-width:40%}
+  .it :global(.media){margin:0}
+  .it :global(img){background:#fff;border-radius:8px}
+  .qty{position:absolute;top:-6px;right:-6px;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--green-dark);
+    color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #FFF3B0}
+  .plus{font-size:40px;line-height:1;font-weight:700;color:var(--green-dark)}
+  .plan-n{font-size:26px;line-height:1.3;font-weight:700;color:#000;text-align:center;margin:14px 0 6px}
+  .plan-l{list-style:none;padding:0;margin:0 0 6px;font-size:20px;line-height:1.45;color:var(--green-dark)}
+  .plan-t{font-size:20px;line-height:1.4;margin:6px 0 2px;font-weight:700}
+  .plan-t .price{font-size:28px;color:var(--red-price)}
+  .plan-note{font-size:16px;font-style:italic;color:#5B635E;margin:0 0 12px}
+  .up{text-transform:uppercase;font-size:20px;font-weight:700}
+  .foot{font-size:16px;line-height:1.5;color:#5B635E;text-align:center;margin:0 0 12px}
+  .retail{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .retail li{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:18px}
+  .sm{font-size:22px}
 </style>

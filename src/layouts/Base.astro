@@ -6,6 +6,7 @@ import { CONTENT } from '../types';
 import StickyConsult from '../components/StickyConsult.astro';
 import FloatButtons from '../components/FloatButtons.astro';
 import LiveNotice from '../components/LiveNotice.astro';
+import PopupPlan from '../components/PopupPlan.astro';
 import PopupThanks from '../components/PopupThanks.astro';
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
@@ -40,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </div>
     <FloatButtons />
     <LiveNotice />
+    <PopupPlan />
     <StickyConsult />
     <PopupThanks />
     <script>

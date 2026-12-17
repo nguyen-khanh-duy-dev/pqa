@@ -1,0 +1,74 @@
+---
+import Popup from './Popup.astro';
+import { CONTENT as c, vnd, bottleId, MAX_QTY } from '../types';
+const p = c.packages;
+---
+<Popup id="pp-plan" title="Đặt liệu trình">
+  <p class="pp-sub">Chọn gói và để lại số điện thoại. Tư vấn viên PQA sẽ gọi xác nhận, chưa cần thanh toán.</p>
+  <form data-lead-form data-source="popup-lieu-trinh" novalidate>
+    <fieldset class="opts">
+      <legend class="visually-hidden">Chọn gói</legend>
+      {p.plans.map((pl, i) => (
+        <label class="opt-row">
+          <input type="radio" name="pkg" value={pl.id} data-price={pl.price} checked={i === 0} />
+          <span><b>{pl.label} – {vnd(pl.price)}</b><small>{pl.items.map((it) => `${it.qty} ${it.short}`).join(' + ')}</small></span>
+        </label>
+      ))}
+      {p.bottles.map((b) => (
+        <label class="opt-row">
+          <input type="radio" name="pkg" value={bottleId(b.label)} data-price={b.price} data-retail="1" />
+          <span><b>Mua lẻ {b.label.toLowerCase()} – {vnd(b.price)}/chai</b>
+            <small class="q">Số lượng
+              <select name="qty" aria-label="Số lượng chai">
+                {Array.from({ length: MAX_QTY }, (_, k) => <option value={k + 1}>{k + 1}</option>)}
+              </select>
+            </small>
+          </span>
+        </label>
+      ))}
+    </fieldset>
+    <div class="fld">
+      <label for="pp-name">Họ và tên</label>
+      <input class="inp" id="pp-name" name="name" type="text" autocomplete="name" maxlength="60" required />
+      <p class="err" data-err="name"></p>
+    </div>
+    <div class="fld">
+      <label for="pp-phone">Số điện thoại</label>
+      <input class="inp" id="pp-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required />
+      <p class="err" data-err="phone"></p>
+    </div>
+    <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+    <p class="err" data-fail hidden>Chưa gửi được, vui lòng thử lại hoặc gọi hotline {c.contact.hotline}.</p>
+    <button class="btn-red" type="submit" data-submit>Đặt liệu trình</button>
+  </form>
+</Popup>
+<style>
+  .opts{border:0;padding:0;margin:0 0 12px;display:grid;gap:8px}
+  .opt-row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;font-size:17px;line-height:1.4}
+  .opt-row:has(input:checked){border-color:var(--green-check);background:#F1FAF3}
+  .opt-row input[type=radio]{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--green-check)}
+  .opt-row small{display:block;font-size:15px;color:#5B635E;margin-top:2px}
+  .q select{margin-left:6px;font-size:16px;padding:2px 6px;border:1px solid #999;border-radius:4px}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+<script>
+  import { track } from '../scripts/pixel';
+  const dlg = document.getElementById('pp-plan') as HTMLDialogElement | null;
+  if (dlg) {
+    document.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      const b = t.closest<HTMLElement>('[data-open-plan]');
+      if (b) {
+        const r = dlg.querySelector<HTMLInputElement>(`input[name=pkg][value="${b.dataset.openPlan}"]`);
+        if (r) r.checked = true;
+        track('InitiateCheckout', { value: Number(b.dataset.price) || 0, currency: 'VND', content_name: b.dataset.openPlan });
+        dlg.showModal();
+        return;
+      }
+      if (t === dlg || t.closest('#pp-plan [data-close]')) dlg.close();
+    });
+    // Chọn số lượng → tự chọn luôn dòng "mua lẻ"
+    dlg.querySelectorAll('select[name=qty]').forEach((s) =>
+      s.addEventListener('change', () => { const r = s.closest('label')?.querySelector<HTMLInputElement>('input[type=radio]'); if (r) r.checked = true; }));
+  }
+</script>

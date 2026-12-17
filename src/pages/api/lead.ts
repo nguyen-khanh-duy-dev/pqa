@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
-import { CONTENTS, leadValue } from '../../types';
+import { CONTENTS, leadValue, pkgLabel, validPkg, vnd } from '../../types';
 
 export const prerender = false; // chạy server trên Vercel Function (region sin1 theo vercel.json)
 
@@ -13,7 +13,7 @@ const toE164 = (p: string) => clean(p).replace(/^\+?84/, '0').replace(/^0/, '84'
 const env = (k: string): string =>
   String(process.env[k] ?? (import.meta.env as Record<string, string>)[k] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
 const str = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
-const SOURCE: Record<string, string> = { 'thanh-day': 'Thanh đáy', 'form-cuoi': 'Form cuối trang' };
+const SOURCE: Record<string, string> = { 'thanh-day': 'Thanh đáy', 'form-cuoi': 'Form cuối trang', 'popup-lieu-trinh': 'Popup liệu trình' };
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   let d: any;
@@ -27,7 +27,12 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!c || name.length < 2 || !PHONE.test(phone) || !/^[\w-]{8,64}$/.test(eventId))
     return json({ ok: false, error: 'invalid' }, 422);
 
-  const source = SOURCE[d.source] ? d.source : 'trang';
+  const src0 = SOURCE[d.source] ? d.source : 'trang';
+  // Gói khách chọn trong popup liệu trình (nếu có). Mã lạ → bỏ, giá trị tính lại ở server.
+  const pkg = typeof d.package === 'string' && validPkg(c, d.package) ? d.package : '';
+  const value = leadValue(c, pkg || undefined);
+  // Ghi gói vào cột source để không phải đổi cấu trúc Sheet: "popup-lieu-trinh | Liệu trình nửa tháng"
+  const source = pkg ? `${src0} | ${pkgLabel(c, pkg)}` : src0;
   const lead = {
     time: new Date().toISOString(), slug: c.slug, source, name, phone,
     utm: typeof d.utm === 'object' && d.utm ? d.utm : {}, pageUrl: str(d.pageUrl, 1000), eventId,
@@ -65,7 +70,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     env('TELEGRAM_BOT_TOKEN')
       ? fetch(`https://api.telegram.org/bot${env('TELEGRAM_BOT_TOKEN')}/sendMessage`, opt({
           chat_id: env('TELEGRAM_CHAT_ID'),
-          text: `Khách cần tư vấn – ${c.slug} (${SOURCE[source] ?? source})\n${name} – ${phone}`,
+          text: `Khách cần tư vấn – ${c.slug} (${SOURCE[src0] ?? src0})${pkg ? `\nGói: ${pkgLabel(c, pkg)} – ${vnd(value)}` : ''}\n${name} – ${phone}`,
         }))
       : skip('thiếu TELEGRAM_BOT_TOKEN'),
     env('META_CAPI_TOKEN') && env('PUBLIC_META_PIXEL_ID')
@@ -81,7 +86,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
                 client_user_agent: request.headers.get('user-agent') ?? '',
                 fbp: d.fbp || undefined, fbc: d.fbc || undefined,
               },
-              custom_data: { content_name: c.slug, content_category: source, value: leadValue(c), currency: 'VND' },
+              custom_data: { content_name: pkg || c.slug, content_category: src0, value, currency: 'VND' },
             }],
             ...(env('META_TEST_EVENT_CODE') ? { test_event_code: env('META_TEST_EVENT_CODE') } : {}),
           }),

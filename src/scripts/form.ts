@@ -50,7 +50,19 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
     if (errBox) { errBox.textContent = errs.join(' '); errBox.hidden = !errs.length; }
     if (errs.length) { form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(); return; }
 
-    if (sent.has(sentKey(name, phone))) { form.reset(); thanks?.showModal(); return; }
+
+    // Popup liệu trình: radio "pkg" (mã gói, hoặc mã mua lẻ cần ghép số lượng) + ô "qty"
+    const pkgInput = form.querySelector<HTMLInputElement>('input[name=pkg]:checked');
+    let pkg = '';
+    let value = 0;
+    if (pkgInput) {
+      const qty = Math.min(10, Math.max(1, Number(fd.get('qty') || 1)));
+      pkg = pkgInput.dataset.retail ? `${pkgInput.value}-x${qty}` : pkgInput.value;
+      value = Number(pkgInput.dataset.price || 0) * (pkgInput.dataset.retail ? qty : 1);
+    }
+
+    // Đã gửi đúng tên + SĐT + gói này rồi → không tạo lead trùng
+    if (sent.has(sentKey(name, phone) + "|" + pkg)) { form.reset(); form.closest("dialog")?.close(); thanks?.showModal(); return; }
 
     sending = true;
     btn.disabled = true;
@@ -62,7 +74,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
       const res = await fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug, source, eventId, name, phone, pageUrl: location.href, fbp: getFbp(), fbc: getFbc(), utm }),
+        body: JSON.stringify({ slug, source, eventId, name, phone, package: pkg || undefined, pageUrl: location.href, fbp: getFbp(), fbc: getFbc(), utm }),
       });
       ok = res.ok;
     } catch { ok = false; }
@@ -75,9 +87,10 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
       else if (errBox) { errBox.textContent = 'Chưa gửi được, vui lòng thử lại hoặc bấm nút gọi.'; errBox.hidden = false; }
       return;
     }
-    sent.add(sentKey(name, phone));
-    track('Lead', { content_name: slug, content_category: source, currency: 'VND' }, { eventID: eventId });
+    sent.add(sentKey(name, phone) + "|" + pkg);
+    track('Lead', { content_name: pkg || slug, content_category: source, currency: 'VND', ...(value ? { value } : {}) }, { eventID: eventId });
     form.reset();
+    form.closest('dialog')?.close();
     thanks?.showModal();
   });
 });

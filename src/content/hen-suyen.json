@@ -153,6 +153,23 @@
     ],
     "usageNote": "Liều 20ml × 3 lần = 60ml/ngày → chai 250ml dùng khoảng 4 ngày; 1 tháng cần khoảng 8 chai"
   },
+  "courseSteps": {
+    "title": "Dùng đủ đợt 3 tháng",
+    "steps": [
+      {
+        "label": "Tuần đầu",
+        "text": "Uống đúng liều 20ml × 3 lần/ngày, thêm 1 lần trước khi ngủ nếu khó thở về đêm. Lắc đều trước khi dùng."
+      },
+      {
+        "label": "Trong đợt dùng",
+        "text": "Tư vấn viên PQA gọi hỏi thăm, hướng dẫn cách dùng và lưu ý khi thời tiết thay đổi."
+      },
+      {
+        "label": "Đủ 3 tháng",
+        "text": "Dùng đều đặn theo hướng dẫn của nhà sản xuất."
+      }
+    ]
+  },
   "packages": {
     "title": "Giá sản phẩm",
     "bottles": [
@@ -161,27 +178,32 @@
         "price": 287000
       }
     ],
+    "plansTitle": "Liệu trình khuyên dùng",
     "plans": [
       {
-        "id": "goi-dung-thu",
-        "label": "CẦN XÁC NHẬN – gói dùng thử (ví dụ 2 chai 250ml)",
-        "price": 0,
-        "freeShip": true
-      },
-      {
-        "id": "goi-1-thang",
-        "label": "CẦN XÁC NHẬN – liệu trình 1 tháng (khoảng 8 chai 250ml)",
-        "price": 0,
-        "freeShip": true
-      },
-      {
-        "id": "goi-3-thang",
-        "label": "CẦN XÁC NHẬN – liệu trình 3 tháng (1 đợt)",
-        "price": 0,
-        "freeShip": true
+        "id": "lieu-trinh-nua-thang",
+        "label": "Liệu trình nửa tháng",
+        "items": [
+          {
+            "name": "Siro PQA Dùng Cho Người Hen Suyễn 250ml",
+            "short": "PQA Hen Suyễn 250ml",
+            "qty": 4,
+            "unitPrice": 287000,
+            "image": "san-pham-2.jpg"
+          },
+          {
+            "name": "PQA Thập Toàn Đại Bổ (hộp 30 viên)",
+            "short": "PQA Thập Toàn Đại Bổ",
+            "qty": 1,
+            "unitPrice": 221000,
+            "image": ""
+          }
+        ],
+        "price": 1369000,
+        "note": "4 chai siro dùng khoảng 16 ngày theo liều người lớn 20ml × 3 lần/ngày."
       }
     ],
-    "plansNote": "Giá niêm yết 8 chai = 2.296.000đ, 1 đợt 3 tháng khoảng 22 chai = 6.314.000đ. Xin công ty giá combo"
+    "plansFootnote": "Tư vấn viên sẽ gọi lại hỏi tình trạng, bệnh nền và hướng dẫn cách dùng phù hợp."
   },
   "callBox": {
     "title": "Cần tư vấn cách dùng?",
@@ -400,5 +422,15 @@
       }
     ],
     "leads": []
+  },
+  "addOnProduct": {
+    "name": "PQA Thập Toàn Đại Bổ",
+    "_note": "Điền đủ type, xnqc, contraindications theo nhãn/XNQC thì khối pháp lý mới hiện. Chưa đủ: không chạy quảng cáo.",
+    "type": "",
+    "spec": "Hộp 30 viên",
+    "price": 221000,
+    "xnqc": "",
+    "benefit": "",
+    "contraindications": []
   }
 }
