@@ -5,12 +5,15 @@ import { CONTENT as c } from '../types';
 <header class="fixed-col hd">
   <a href={`/${c.slug}`} class="logo" aria-label={c.header.brand}>
     <Pic src={c.header.logo} alt={`Logo ${c.header.brand}`} width={70} />
+    <span class="brand">Siro PQA<br />Hen suyễn</span>
   </a>
   <a href="#tu-van" class="hd-btn pulse">Nhận tư vấn ngay</a>
 </header>
 <style>
   .hd{top:0;height:var(--header-h);background:var(--green-dark);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
-  .logo{display:flex}.logo :global(img){height:36px;width:auto;display:block}
+  .logo{display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0}
+  .brand{color:var(--yellow-title);font:400 19px/1.05 var(--f-brand);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.35)}.logo :global(img){height:36px;width:auto;display:block}
   .hd-btn{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:4px;
     background:linear-gradient(90deg,#F97316,#EF4444);color:#fff;font:700 14px/1 var(--f-body);text-transform:uppercase;text-decoration:none}
+  @media (max-width:380px){.brand{font-size:16px}.hd-btn{padding:0 10px;font-size:12px}}
 </style>

@@ -4,7 +4,6 @@ import { CONTENT as c, vnd } from '../types';
 const h = c.hero;
 ---
 <section class="hero">
-  <p class="brand">Dược phẩm PQA</p>
   <h1 class="t-brand">{h.title}</h1>
   <p class="t-sub">{h.audienceLine}</p>
   <ul class="checks">{h.checks.map((t) => <li>{t}</li>)}</ul>
@@ -17,7 +16,6 @@ const h = c.hero;
 <style>
   .hero{background:linear-gradient(180deg,#EAF5E6 0,#fff 70%);padding-top:20px}
   .hero :global(.hero-img img){background:transparent}
-  .brand{margin:0 0 6px;text-align:center;font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green-dark)}
   .prices{list-style:none;padding:0;margin:0;text-align:center}
   .prices li{padding:2px 0}
 </style>
