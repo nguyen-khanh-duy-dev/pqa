@@ -82,3 +82,13 @@ select.inp{appearance:auto}
 .err{color:var(--err);font-size:14px;line-height:1.4;margin:4px 0 0}
 .err:empty{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Nút "Nhận tư vấn": nhấp nháy nhẹ (phóng to + vòng sáng lan ra) để thu hút bấm */
+.pulse{position:relative;animation:pulse-scale 1.6s ease-in-out infinite;will-change:transform}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 0 rgba(255,214,0,.75);animation:pulse-ring 1.6s ease-out infinite}
+@keyframes pulse-scale{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(255,214,0,.75)}80%,100%{box-shadow:0 0 0 10px rgba(255,214,0,0)}}
+.pulse:hover,.pulse:focus-visible,.pulse[disabled]{animation:none}
+.pulse[disabled]::after{animation:none}
+@media (prefers-reduced-motion:reduce){.pulse,.pulse::after{animation:none}}

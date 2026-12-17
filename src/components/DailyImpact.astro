@@ -6,7 +6,7 @@ const d = c.dailyImpact;
 <section aria-labelledby="impact-t">
   <Title text={d.title} id="impact-t" />
   <ul class="checks">{d.items.map((t) => <li>{t}</li>)}</ul>
-  <p class="note"><b>{d.note}</b></p>
+  {(d as any).note && <p class="note"><b>{(d as any).note}</b></p>}
 </section>
 <style>
   .note{background:var(--soft);border-radius:6px;padding:12px 14px;font-size:18px;line-height:27px;margin:0}

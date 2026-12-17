@@ -25,13 +25,9 @@
       {
         "label": "Chai 250ml",
         "price": 287000
-      },
-      {
-        "label": "Chai 125ml",
-        "price": 144000
       }
     ],
-    "priceFrom": 144000,
+    "priceFrom": 287000,
     "cta": "Gọi tư vấn ngay"
   },
   "signs": {
@@ -49,8 +45,7 @@
       "Giấc ngủ chập chờn, ban ngày mệt mỏi",
       "Ngại đi xa, ngại đi chơi cùng con cháu",
       "Lo lắng mỗi lần thời tiết thay đổi"
-    ],
-    "note": "Hãy tiếp tục điều trị theo chỉ định. Khi khó thở tăng nhanh, cần đến cơ sở y tế ngay."
+    ]
   },
   "banners": [
     {
@@ -158,25 +153,12 @@
     ],
     "usageNote": "Liều 20ml × 3 lần = 60ml/ngày → chai 250ml dùng khoảng 4 ngày; 1 tháng cần khoảng 8 chai"
   },
-  "notFor": {
-    "title": "Không dùng cho",
-    "items": [
-      "Người cao huyết áp",
-      "Phụ nữ có thai",
-      "Người mẫn cảm với bất kỳ thành phần nào của sản phẩm"
-    ],
-    "hint": "Nếu bạn hoặc người thân bị cao huyết áp, hãy để lại số điện thoại để được tư vấn sản phẩm phù hợp."
-  },
   "packages": {
     "title": "Giá sản phẩm",
     "bottles": [
       {
         "label": "Chai 250ml",
         "price": 287000
-      },
-      {
-        "label": "Chai 125ml",
-        "price": 144000
       }
     ],
     "plans": [
@@ -330,19 +312,11 @@
   "faq": [
     {
       "q": "Giá bao nhiêu?",
-      "a": "Chai 250ml giá 287.000đ, chai 125ml giá 144.000đ. Giá các gói xem ở phần Giá sản phẩm."
+      "a": "Chai 250ml giá 287.000đ. Giá các gói xem ở phần Giá sản phẩm."
     },
     {
       "q": "Một chai 250ml dùng được bao lâu?",
       "a": "Người lớn uống 20ml mỗi lần, ngày 3 lần, nên một chai 250ml dùng được khoảng 4 ngày."
-    },
-    {
-      "q": "Người cao huyết áp dùng được không?",
-      "a": "Không. Sản phẩm không dùng cho người cao huyết áp. Hãy để lại số điện thoại để được tư vấn sản phẩm phù hợp."
-    },
-    {
-      "q": "Dùng cùng thuốc bác sĩ kê được không?",
-      "a": "Sản phẩm không thay thế thuốc chữa bệnh. Hãy tiếp tục điều trị theo chỉ định và hỏi ý kiến bác sĩ trước khi dùng kèm."
     },
     {
       "q": "Nên dùng trong bao lâu?",

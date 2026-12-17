@@ -15,7 +15,7 @@ import { CONTENT as c } from '../types';
       <p class="err" data-err="phone"></p>
     </div>
     <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-    <button class="btn-red" type="submit" data-submit>{c.consultForm.submit}</button>
+    <button class="btn-red pulse" type="submit" data-submit>{c.consultForm.submit}</button>
     <div data-fail hidden>
       <p class="err">Chưa gửi được. Bạn có thể bấm gửi lại hoặc gọi trực tiếp:</p>
       <a class="btn-line" href={`tel:${c.contact.hotline}`} data-contact="call">Gọi ngay {c.contact.hotline}</a>
