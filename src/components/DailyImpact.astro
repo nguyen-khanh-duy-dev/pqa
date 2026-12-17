@@ -1,10 +1,13 @@
 ---
+import Title from './Title.astro';
 import { CONTENT as c } from '../types';
+const d = c.dailyImpact;
 ---
-<section class="sec" aria-labelledby="impact-t">
-  <div class="wrap">
-    <h2 id="impact-t">{c.dailyImpact.title}</h2>
-    <ul class="list">{c.dailyImpact.items.map((t) => <li>{t}</li>)}</ul>
-    <p class="card">{c.dailyImpact.note}</p>
-  </div>
+<section aria-labelledby="impact-t">
+  <Title text={d.title} id="impact-t" />
+  <ul class="checks">{d.items.map((t) => <li>{t}</li>)}</ul>
+  <p class="note"><b>{d.note}</b></p>
 </section>
+<style>
+  .note{background:var(--soft);border-radius:6px;padding:12px 14px;font-size:18px;line-height:27px;margin:0}
+</style>

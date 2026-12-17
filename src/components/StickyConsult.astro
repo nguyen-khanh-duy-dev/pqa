@@ -1,0 +1,31 @@
+---
+import { CONTENT as c } from '../types';
+---
+<div class="fixed-col sc-wrap">
+  <p class="sc-err" data-sc-err role="alert" hidden></p>
+  <form class="sc" data-quick-form data-slug={c.slug} novalidate>
+    <img src={c.product.image} alt={c.product.name} width="125" height="89" class="sc-img" />
+    <div class="sc-in">
+      <label class="visually-hidden" for="sc-name">Họ và tên</label>
+      <input id="sc-name" name="name" type="text" placeholder="Họ và tên" autocomplete="name" maxlength="60" required />
+      <label class="visually-hidden" for="sc-phone">Điện thoại</label>
+      <input id="sc-phone" name="phone" type="tel" inputmode="numeric" placeholder="Điện thoại" autocomplete="tel" maxlength="13" required />
+    </div>
+    <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+    <button type="submit" class="sc-btn">Đặt ngay</button>
+  </form>
+</div>
+<style>
+  .sc-wrap{bottom:0;padding-bottom:env(safe-area-inset-bottom);background:var(--green-dark)}
+  .sc{display:grid;grid-template-columns:minmax(0,125px) 1fr 87px;align-items:center;gap:8px;height:var(--bar-h);
+    background:var(--green-dark);border:1.6px solid #AEAEAE;border-radius:10px;padding-right:8px;overflow:hidden}
+  .sc-img{width:100%;height:var(--bar-h);object-fit:cover;background:#EEF0ED}
+  .sc-in{display:grid;gap:6px;min-width:0}
+  .sc-in input{width:100%;max-width:186px;height:28px;padding:0 8px;border:1px solid #000;border-radius:6px;background:#fff;
+    font:16px/1 var(--f-body);color:#000}
+  .sc-btn{width:87px;height:39px;border:0;border-radius:6px;background:var(--red);color:#fff;font:700 15px/1 var(--f-body);
+    text-transform:uppercase;cursor:pointer}
+  .sc-err{position:absolute;left:8px;right:8px;bottom:calc(100% + 6px);margin:0;padding:8px 12px;border-radius:6px;
+    background:#fff;color:var(--err);font-size:14px;line-height:1.4;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>

@@ -1,22 +1,21 @@
 ---
+import Title from './Title.astro';
 import { CONTENT as c } from '../types';
 ---
-<section class="sec" aria-labelledby="faq-t">
-  <div class="wrap">
-    <h2 id="faq-t">Câu hỏi thường gặp</h2>
-    {c.faq.map((f) => (
-      <details>
-        <summary>{f.q}</summary>
-        <p>{f.a}</p>
-      </details>
-    ))}
-  </div>
+<section aria-labelledby="faq-t">
+  <Title text="Câu hỏi thường gặp" id="faq-t" />
+  {c.faq.map((f) => (
+    <details>
+      <summary>{f.q}</summary>
+      <p>{f.a}</p>
+    </details>
+  ))}
 </section>
 <style>
-  details{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
-  summary{cursor:pointer;padding:14px 44px 14px 16px;font-weight:700;list-style:none;position:relative}
+  details{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;padding:12px 36px 12px 0;font-weight:700;list-style:none;position:relative}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";position:absolute;right:16px;top:9px;font-size:24px;color:var(--pqa-green-dark)}
+  summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:26px;color:var(--green-title)}
   details[open] summary::after{content:"–"}
-  details p{padding:0 16px 14px;margin:0}
+  details p{margin:0 0 12px}
 </style>

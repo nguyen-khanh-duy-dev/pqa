@@ -1,0 +1,27 @@
+---
+import Popup from './Popup.astro';
+import AddressFields from './AddressFields.astro';
+import ConditionField from './ConditionField.astro';
+import { CONTENT as c, FLAGGED, DISCLAIMER } from '../types';
+---
+<Popup id="pp-address" title="Hoàn tất đơn hàng">
+  <p class="pp-sub">Vui lòng điền đầy đủ thông tin để nhận hàng</p>
+  <form data-address-form data-warn={JSON.stringify(FLAGGED)} novalidate>
+    <AddressFields prefix="pa" />
+    <ConditionField prefix="pa" />
+    <div class="fld">
+      <label for="pa-note">Ghi chú (không bắt buộc)</label>
+      <textarea class="inp" id="pa-note" name="note" rows="2" maxlength="300"></textarea>
+    </div>
+    <button class="btn-red" type="submit" data-submit>Đặt hàng</button>
+    <div data-fail hidden>
+      <p class="err">Chưa gửi được. Bạn có thể bấm gửi lại hoặc gọi trực tiếp:</p>
+      <a class="btn-line" href={`tel:${c.contact.hotline}`} data-contact="call">Gọi ngay {c.contact.hotline}</a>
+    </div>
+    <p class="disc">{DISCLAIMER}</p>
+  </form>
+</Popup>
+<style>
+  [data-fail]{margin-top:10px}
+  [data-fail] .err{margin:0 0 8px}
+</style>

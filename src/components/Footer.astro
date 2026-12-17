@@ -1,21 +1,36 @@
 ---
+import Media from './Media.astro';
 import { CONTENT as c } from '../types';
 const i = c.companyInfo, k = c.contact;
 ---
 <footer class="ft">
-  <div class="wrap">
-    <p><strong>{i.name}</strong></p>
-    <p>Trụ sở: {i.address}</p>
-    <p>Văn phòng Hà Nội: {i.hanoiOffice}</p>
-    <p>
-      Tổng đài: <a href={`tel:${k.hotline}`} data-contact="call">{k.hotline}</a> ·
-      <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">Zalo</a> ·
-      <a href={k.messenger} target="_blank" rel="noopener" data-contact="messenger">Messenger</a>
-    </p>
-    <p class="muted">© {new Date().getFullYear()} {i.name}</p>
-  </div>
+  <p class="name">{c.product.name}</p>
+  <p><b>{i.name}</b></p>
+  <p>Trụ sở: {i.address}</p>
+  <p>Văn phòng Hà Nội: {i.hanoiOffice}</p>
+  <p>Tổng đài: <a href={`tel:${k.hotline}`} data-contact="call">{k.hotline}</a> (miễn phí)</p>
+  <p>Website: <a href="https://pqa.com.vn" target="_blank" rel="noopener">pqa.com.vn</a></p>
+  <a class="map" href={c.map.link} target="_blank" rel="noopener" aria-label="Mở bản đồ Google Maps">
+    <Media src={c.map.image} alt="Bản đồ đường đến Dược phẩm PQA" ratio="16:9" label={c.map.label} />
+  </a>
+  <h2 class="ct">Chúng tôi cam kết</h2>
+  <ul class="cards">
+    {c.commitCards.map((cc) => (
+      <li><img src={cc.icon} alt="" width="48" height="36" loading="lazy" /><b>{cc.text}</b></li>
+    ))}
+  </ul>
 </footer>
 <style>
-  .ft{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size:15px}
+  .ft{background:var(--green-dark);color:#fff;padding:28px 16px 8px;font-size:17px;line-height:26px}
   .ft p{margin:0 0 6px}
+  .ft b{color:#fff}
+  .ft a{color:#fff}
+  .name{font-family:var(--f-brand);font-size:28px;line-height:1.2;color:var(--yellow-title)!important;margin-bottom:12px!important}
+  .map{display:block;margin-top:14px}
+  .map :global(figcaption){color:#DDE8DD}
+  .ct{font-size:24px;font-weight:700;text-transform:uppercase;text-align:center;color:var(--yellow-title);margin:18px 0 12px}
+  .cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .cards li{background:#fff;border-radius:6px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .cards img{width:48px;height:36px;object-fit:cover;border-radius:4px}
+  .cards b{color:#000;font-size:14px;line-height:1.3}
 </style>

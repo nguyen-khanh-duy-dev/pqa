@@ -2,12 +2,10 @@
 import { CONTENT as c } from '../types';
 const h = c.howToUse;
 ---
-<section class="sec" aria-labelledby="use-t">
-  <div class="wrap">
-    <h2 id="use-t">{h.title}</h2>
-    <ol class="ol">{h.steps.map((t) => <li>{t}</li>)}</ol>
-    <p class="card">{h.course}</p>
-    <h3>Lưu ý</h3>
-    <ul class="list">{h.notes.map((t) => <li>{t}</li>)}</ul>
-  </div>
+<section aria-labelledby="use-t">
+  <h2 class="t-poster center" id="use-t">{h.title}</h2>
+  <ul class="checks">{h.steps.map((t) => <li>{t}</li>)}</ul>
+  <p><b>{h.course}</b></p>
+  <h3 class="t-h3">Lưu ý</h3>
+  <ul class="checks">{h.notes.map((t) => <li>{t}</li>)}</ul>
 </section>

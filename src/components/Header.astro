@@ -1,16 +1,15 @@
 ---
 import { CONTENT as c } from '../types';
 ---
-<header class="hd">
-  <div class="wrap">
-    <img src={c.header.logo} alt={`Logo ${c.header.brand}`} width="40" height="40" class="logo" />
-    <p><strong>{c.header.brand}</strong> – {c.header.tagline}</p>
-  </div>
+<header class="fixed-col hd">
+  <a href={`/${c.slug}`} class="logo" aria-label={c.header.brand}>
+    <img src={c.header.logo} alt={`Logo ${c.header.brand}`} width="48" height="36" />
+  </a>
+  <a href="#dat-hang" class="hd-btn">Nhận tư vấn ngay</a>
 </header>
 <style>
-  .hd{border-bottom:3px solid var(--pqa-yellow);background:#fff}
-  .hd .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
-  .logo{width:40px;height:40px;border-radius:8px;object-fit:cover}
-  .hd p{margin:0;font-size:15px;color:var(--text-muted)}
-  .hd strong{color:var(--pqa-green-dark)}
+  .hd{top:0;height:var(--header-h);background:var(--green-dark);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+  .logo img{height:36px;width:auto;border-radius:4px}
+  .hd-btn{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:4px;
+    background:linear-gradient(90deg,#F97316,#EF4444);color:#fff;font:700 14px/1 var(--f-body);text-transform:uppercase;text-decoration:none}
 </style>

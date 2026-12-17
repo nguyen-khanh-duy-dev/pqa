@@ -1,0 +1,19 @@
+---
+import { CONTENT as c } from '../types';
+const k = c.contact;
+---
+<div class="fixed-col fb-wrap" aria-label="Liên hệ nhanh">
+  <a class="fbtn" href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Chat Zalo">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M12 3C6.5 3 2 6.6 2 11c0 2.4 1.3 4.6 3.4 6l-.7 3.4 3.6-1.9c1.2.4 2.4.5 3.7.5 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/><text x="12" y="13.6" fill="#1BA64B" font-family="Arial" font-weight="700" font-size="6" text-anchor="middle">Zalo</text></svg>
+  </a>
+  <a class="fbtn" href={`tel:${k.hotline}`} data-contact="call" aria-label={`Gọi ${k.hotline}`}>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+  </a>
+</div>
+<style>
+  .fb-wrap{bottom:calc(var(--bar-h) + 24px + env(safe-area-inset-bottom));height:0;pointer-events:none}
+  .fbtn{pointer-events:auto;position:absolute;right:12px;display:flex;align-items:center;justify-content:center;
+    width:48px;height:48px;border-radius:50%;background:var(--green-check);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .fbtn:first-child{bottom:56px}
+  .fbtn:last-child{bottom:0}
+</style>

@@ -1,23 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
 import { CONTENT as c } from '../types';
 ---
-<Base title={`Cảm ơn bạn – ${c.header.brand}`} description="Đã gửi thông tin thành công." noindex>
-  <Header />
-  <section class="sec">
-    <div class="wrap">
-      <h1>Đã gửi thông tin thành công</h1>
-      <p class="ty" data-f="order" hidden>Cảm ơn bạn đã đặt hàng. Tư vấn viên PQA sẽ gọi lại để xác nhận đơn và hướng dẫn cách dùng.</p>
-      <p class="ty" data-f="consult">Cảm ơn bạn. Tư vấn viên PQA sẽ gọi lại trong giờ làm việc để tư vấn cách dùng.</p>
-      <p>Cần gấp? Gọi tổng đài miễn phí:</p>
-      <a class="btn" href={`tel:${c.contact.hotline}`} data-contact="call">Gọi {c.contact.hotline}</a>
-      <p style="margin-top:16px"><a href={`/${c.slug}`}>Quay lại trang sản phẩm</a></p>
-    </div>
+<Base title={`Cảm ơn bạn – ${c.header.brand}`} description="Đã nhận thông tin." noindex>
+  <section class="center">
+    <h1 class="t-sec">Cảm ơn</h1>
+    <p>Đơn hàng của bạn đã được nhận. Tư vấn viên PQA sẽ gọi cho bạn sớm, vui lòng để ý điện thoại.</p>
+    <a class="cta" href={`tel:${c.contact.hotline}`} data-contact="call">Gọi {c.contact.hotline}</a>
+    <p style="margin-top:16px"><a href={`/${c.slug}`}>Quay lại trang sản phẩm</a></p>
   </section>
 </Base>
-<script>
-  if (new URLSearchParams(location.search).get('f') === 'order') {
-    document.querySelectorAll<HTMLElement>('.ty').forEach((el) => (el.hidden = el.dataset.f !== 'order'));
-  }
-</script>

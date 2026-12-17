@@ -1,0 +1,11 @@
+---
+import { CONDITIONS, WARN_TEXT } from '../types';
+interface Props { prefix: string }
+const { prefix } = Astro.props;
+---
+<fieldset class="fld">
+  <legend>Bệnh nền của người dùng</legend>
+  {CONDITIONS.map((o) => (<label class="opt"><input type="radio" name="condition" value={o.value} required /><span>{o.label}</span></label>))}
+  <p class="err" data-err="condition"></p>
+  <p class="warn" data-warn-msg hidden id={`${prefix}-warn`}>{WARN_TEXT}</p>
+</fieldset>

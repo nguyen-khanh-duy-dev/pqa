@@ -1,0 +1,7 @@
+---
+/** Tiêu đề section kiểu trang mẫu: Roboto đậm in hoa; chữ đặt trong *…* hiển thị nét mảnh (VD: "Những *nỗi* lo…") */
+interface Props { text: string; id?: string; as?: 'h1' | 'h2' }
+const { text, id, as: Tag = 'h2' } = Astro.props;
+const parts = text.split(/(\*[^*]+\*)/).filter(Boolean);
+---
+<Tag class="t-sec" id={id}>{parts.map((p) => (p.startsWith('*') ? <span class="thin">{p.slice(1, -1)}</span> : p))}</Tag>

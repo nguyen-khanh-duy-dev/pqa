@@ -14,8 +14,25 @@
     "subtitle": "Giúp giải cảm hàn, hóa thấp, thông phế, bình suyễn, hỗ trợ thông thoáng đường thở cho người hen suyễn.",
     "image": "/images/placeholder.svg",
     "label": "Ảnh hộp + chai 250ml – 4:3",
+    "audienceLine": "Dùng cho người hen suyễn, hen phế quản, viêm phế quản mạn tính, COPD",
+    "checks": [
+      "Giúp giải cảm hàn, hóa thấp",
+      "Thông phế, bình suyễn",
+      "Hỗ trợ thông thoáng đường thở cho người hen suyễn",
+      "8 vị dược liệu từ bài thuốc Định Suyễn Thang"
+    ],
+    "prices": [
+      {
+        "label": "Chai 250ml",
+        "price": 287000
+      },
+      {
+        "label": "Chai 125ml",
+        "price": 144000
+      }
+    ],
     "priceFrom": 144000,
-    "cta": "Nhận tư vấn miễn phí"
+    "cta": "Gọi tư vấn ngay"
   },
   "signs": {
     "title": "Bạn hoặc bố mẹ có hay gặp?",
@@ -61,6 +78,16 @@
     ],
     "image": "/images/placeholder.svg",
     "label": "Ảnh chai và hộp – 1:1"
+  },
+  "whyChoose": {
+    "heading": "Siro PQA",
+    "title": "Lý do bạn nên chọn",
+    "items": [
+      "Bào chế dựa trên bài thuốc cổ phương Định Suyễn Thang",
+      "Sản xuất tại nhà máy đạt chuẩn GMP-WHO, kiểm nghiệm tại phòng thí nghiệm GLP",
+      "Kết hợp 8 vị dược liệu truyền thống"
+    ],
+    "itemsNote": "Ghép từ tradition.body và factory.body – không thêm công dụng mới"
   },
   "ingredients": {
     "title": "Thành phần cho 250ml",
@@ -235,6 +262,25 @@
     "enabled": false,
     "title": "Cảm nhận của khách hàng",
     "items": []
+  },
+  "commitCards": [
+    {
+      "icon": "/images/placeholder.svg",
+      "text": "Thanh toán khi nhận hàng"
+    },
+    {
+      "icon": "/images/placeholder.svg",
+      "text": "Được kiểm tra hàng trước khi thanh toán"
+    },
+    {
+      "icon": "/images/placeholder.svg",
+      "text": "Tổng đài 18006845 giải đáp thắc mắc"
+    }
+  ],
+  "map": {
+    "image": "/images/placeholder.svg",
+    "label": "Ảnh bản đồ nhà máy – 16:9",
+    "link": "https://maps.google.com/?q=Dược+phẩm+PQA+Trường+Thi+Ninh+Bình"
   },
   "commitment": {
     "title": "Mua hàng yên tâm",

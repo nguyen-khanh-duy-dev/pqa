@@ -1,0 +1,10 @@
+---
+import Media from './Media.astro';
+import { PLACEHOLDER } from '../types';
+interface Props { n: number; src?: string }
+const { n, src = PLACEHOLDER } = Astro.props;
+---
+<section class="banner" aria-label={`Banner ${n}`}>
+  <Media src={src} alt={`Banner ${n}`} ratio="3:4" label={`Banner ${n} – ảnh lớn rộng 420px, tỷ lệ 3:4`} bleed />
+</section>
+<style>.banner{padding-top:0;padding-bottom:0}</style>

@@ -1,35 +1,43 @@
 ---
+import Title from './Title.astro';
+import Media from './Media.astro';
 import { CONTENT as c, vnd } from '../types';
 const p = c.packages;
 ---
-<section class="sec" aria-labelledby="pkg-t">
-  <div class="wrap">
-    <h2 id="pkg-t">{p.title}</h2>
-    <div class="grid2 bottles">
-      {p.bottles.map((b) => (<div class="card"><p>{b.label}</p><p class="price">{vnd(b.price)}</p></div>))}
-    </div>
-    <h3>Gói liệu trình</h3>
-    <ul class="plans">
-      {p.plans.map((pl) => (
-        <li class="card">
-          <span>{pl.label}</span>
-          <span class="r">
-            {pl.price > 0 ? <span class="price">{vnd(pl.price)}</span> : <span class="muted">Giá đang cập nhật</span>}
-            {pl.freeShip && <span class="ship">Miễn phí giao hàng</span>}
-          </span>
-        </li>
-      ))}
-    </ul>
-    <a class="btn" href="#dat-hang">Đặt hàng</a>
+<section aria-labelledby="pkg-t">
+  <Title text={p.title} id="pkg-t" />
+  <div class="cards">
+    {p.bottles.map((b) => (
+      <div class="card">
+        <Media src={c.product.image} alt={`${c.product.name} – ${b.label}`} ratio="1:1" label={`Ảnh ${b.label.toLowerCase()} – 1:1`} sizes="200px" />
+        <p class="lb">{b.label}</p>
+        <p class="price">{vnd(b.price)}</p>
+      </div>
+    ))}
   </div>
+  <h3 class="t-orange center">Gói liệu trình</h3>
+  <ul class="plans">
+    {p.plans.map((pl) => (
+      <li>
+        <span>{pl.label}</span>
+        <span class="r">
+          {pl.price > 0 ? <span class="price sm">{vnd(pl.price)}</span> : <span class="cap">Giá đang cập nhật</span>}
+          {pl.freeShip && <span class="ship">Miễn ship</span>}
+        </span>
+      </li>
+    ))}
+  </ul>
+  <a class="cta" href="#dat-hang">Đặt ngay</a>
 </section>
 <style>
-  .bottles{margin-bottom:20px}
-  .bottles .card{border-color:var(--pqa-green);text-align:center}
-  .bottles p{margin:0}
-  .bottles .price{font-size:20px}
-  .plans{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
-  .plans li{display:flex;justify-content:space-between;gap:12px}
-  .r{text-align:right;flex:none;max-width:45%}
-  .ship{display:block;font-size:14px;color:var(--pqa-green-dark)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+  .card{background:#fff;text-align:center}
+  .card p{margin:0}
+  .lb{font-weight:700}
+  .price{font-size:28px}
+  .plans{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .plans li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:18px;line-height:26px}
+  .r{text-align:right;flex:none;max-width:42%}
+  .sm{font-size:20px}
+  .ship{display:block;font-size:14px;font-weight:700;color:var(--green-check)}
 </style>

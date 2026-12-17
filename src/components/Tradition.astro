@@ -1,11 +1,11 @@
 ---
+import Title from './Title.astro';
 import Media from './Media.astro';
 import { CONTENT as c } from '../types';
+const t = c.tradition;
 ---
-<section class="sec" aria-labelledby="trad-t">
-  <div class="wrap">
-    <h2 id="trad-t">{c.tradition.title}</h2>
-    <p>{c.tradition.body}</p>
-    <Media src={c.tradition.image} alt="Dược liệu trong bài thuốc Định Suyễn Thang" ratio="4:3" label={c.tradition.label} />
-  </div>
+<section aria-labelledby="trad-t">
+  <Title text={t.title} id="trad-t" />
+  <p>{t.body}</p>
+  <Media src={t.image} alt="Dược liệu trong bài thuốc Định Suyễn Thang" ratio="4:3" label={t.label} />
 </section>

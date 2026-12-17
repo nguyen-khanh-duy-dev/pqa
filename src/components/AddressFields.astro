@@ -1,0 +1,26 @@
+---
+// Địa giới 2 cấp theo danh mục hiện hành (từ 01/07/2025 không còn cấp quận/huyện). Dữ liệu: /data/dvhc.json
+interface Props { prefix: string }
+const { prefix } = Astro.props;
+const id = (n: string) => `${prefix}-${n}`;
+---
+<div class="fld">
+  <label for={id('province')}>Tỉnh / Thành phố</label>
+  <select class="inp" id={id('province')} name="province" required data-dvhc-province>
+    <option value="">Chọn Tỉnh / Thành phố</option>
+  </select>
+  <p class="err" data-err="province"></p>
+</div>
+<div class="fld">
+  <label for={id('ward')}>Phường / Xã</label>
+  <select class="inp" id={id('ward')} name="ward" required data-dvhc-ward disabled>
+    <option value="">Chọn Phường / Xã</option>
+  </select>
+  <p class="err" data-err="ward"></p>
+</div>
+<div class="fld">
+  <label for={id('address')}>Địa chỉ cụ thể</label>
+  <input class="inp" id={id('address')} name="address" type="text" autocomplete="street-address" maxlength="200"
+    placeholder="Số nhà, tên đường, thôn/xóm" required />
+  <p class="err" data-err="address"></p>
+</div>

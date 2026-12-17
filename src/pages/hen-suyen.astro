@@ -1,46 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Signs from '../components/Signs.astro';
 import DailyImpact from '../components/DailyImpact.astro';
+import Banner from '../components/Banner.astro';
 import Tradition from '../components/Tradition.astro';
-import Product from '../components/Product.astro';
 import Ingredients from '../components/Ingredients.astro';
+import Product from '../components/Product.astro';
+import WhyChoose from '../components/WhyChoose.astro';
 import HowToUse from '../components/HowToUse.astro';
 import NotFor from '../components/NotFor.astro';
 import Packages from '../components/Packages.astro';
-import CallBox from '../components/CallBox.astro';
+import Feedback from '../components/Feedback.astro';
 import Certificates from '../components/Certificates.astro';
-import Factory from '../components/Factory.astro';
 import Company from '../components/Company.astro';
 import Awards from '../components/Awards.astro';
-import Feedback from '../components/Feedback.astro';
-import Commitment from '../components/Commitment.astro';
-import ConsultForm from '../components/ConsultForm.astro';
+import BrandBanner from '../components/BrandBanner.astro';
 import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
 import OrderForm from '../components/OrderForm.astro';
 import { CONTENT as c } from '../types';
 ---
 <Base title={c.seo.title} description={c.seo.description}>
-  <Header />
   <Hero />
-  <Signs />
   <DailyImpact />
+  <Banner n={1} />
+  <Banner n={2} />
   <Tradition />
-  <Product />
   <Ingredients />
+  <Product />
+  <WhyChoose />
   <HowToUse />
   <NotFor />
   <Packages />
-  <CallBox />
+  <Feedback />
   <Certificates />
-  <Factory />
   <Company />
   <Awards />
-  <Feedback />
-  <Commitment />
-  <ConsultForm />
+  <BrandBanner />
   <Faq />
+  <Footer />
   <OrderForm />
 </Base>
