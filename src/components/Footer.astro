@@ -8,7 +8,7 @@ const i = c.companyInfo, k = c.contact;
   <p><b>{i.name}</b></p>
   <p>Trụ sở: {i.address}</p>
   <p>Văn phòng Hà Nội: {i.hanoiOffice}</p>
-  <p>Tổng đài: <a href={`tel:${k.hotline}`} data-contact="call">{k.hotline}</a> (miễn phí)</p>
+  <p>Hotline: <a href={`tel:${k.hotline}`} data-contact="call">{k.hotline}</a> · Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zalo}</a></p>
   <p>Website: <a href="https://pqa.com.vn" target="_blank" rel="noopener">pqa.com.vn</a></p>
   <a class="map" href={c.map.link} target="_blank" rel="noopener" aria-label="Mở bản đồ Google Maps">
     <Media src={c.map.image} alt="Bản đồ đường đến Dược phẩm PQA" ratio="16:9" label={c.map.label} />

@@ -81,6 +81,4 @@ select.inp{appearance:auto}
 .opt input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--green-title)}
 .err{color:var(--err);font-size:14px;line-height:1.4;margin:4px 0 0}
 .err:empty{display:none}
-.warn{color:var(--err);font-size:14px;line-height:1.4;margin:6px 0 0}
-.disc{font-size:14px;line-height:1.45;margin:10px 0 0;color:#000}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}

@@ -190,7 +190,7 @@
   "callBox": {
     "title": "Cần tư vấn cách dùng?",
     "body": "Tư vấn viên PQA sẽ hỏi tình trạng, bệnh nền và hướng dẫn cách dùng phù hợp.",
-    "phone": "18006845"
+    "phone": "0367352792"
   },
   "certificates": {
     "title": "Giấy chứng nhận",
@@ -274,7 +274,7 @@
     },
     {
       "icon": "/images/placeholder.svg",
-      "text": "Tổng đài 18006845 giải đáp thắc mắc"
+      "text": "Hotline 0367352792 giải đáp thắc mắc"
     }
   ],
   "map": {
@@ -289,7 +289,7 @@
       "Hàng lô sản xuất mới nhất",
       "Trong thùng có phiếu xuất kho và tờ hướng dẫn sử dụng",
       "Tư vấn viên gọi lại hỏi bệnh nền và hướng dẫn cách dùng",
-      "Gọi tổng đài 18006845 để xác minh hàng chính hãng"
+      "Gọi hotline 0367352792 để xác minh hàng chính hãng"
     ]
   },
   "consultForm": {
@@ -319,16 +319,12 @@
     },
     {
       "q": "Mua ở đâu để đúng hàng chính hãng?",
-      "a": "Đặt tại trang này hoặc gọi tổng đài 18006845. Được kiểm tra hàng trước khi thanh toán."
+      "a": "Đặt tại trang này hoặc gọi hotline 0367352792. Được kiểm tra hàng trước khi thanh toán."
     }
   ],
-  "orderForm": {
-    "title": "Đặt hàng",
-    "submit": "Đặt hàng"
-  },
   "contact": {
-    "hotline": "18006845",
-    "zalo": "0915742369",
+    "hotline": "0367352792",
+    "zalo": "0904032499",
     "messenger": "https://m.me/PQAofficialVN"
   },
   "companyInfo": {

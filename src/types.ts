@@ -41,18 +41,6 @@ export const leadValue = (c: Content, pkgId?: string) => {
   return p && p.price > 0 ? p.price : minBottle(c);
 };
 
-export const CONDITIONS = [
-  { value: 'cao-huyet-ap', label: 'Cao huyết áp' },
-  { value: 'tieu-duong', label: 'Tiểu đường' },
-  { value: 'co-thai', label: 'Đang mang thai' },
-  { value: 'khong', label: 'Không có bệnh nền' },
-  { value: 'khong-ro', label: 'Không rõ' },
-];
-/** Bệnh nền không dùng được siro → vẫn nhận đơn, gắn cờ trong Sheet */
-export const FLAGGED = ['cao-huyet-ap', 'co-thai'];
-export const WARN_TEXT = 'Siro không dùng cho tình trạng này. Tư vấn viên sẽ gọi để giới thiệu sản phẩm phù hợp.';
-export const DISCLAIMER = 'Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.';
-
 /** Cảm nhận chỉ hiển thị khi khách đã đồng ý và pháp chế đã duyệt */
 export const validFeedback = (c: Content) =>
   c.feedback.enabled ? c.feedback.items.filter((i) => i.consent && i.approvedBy && i.approvedDate) : [];

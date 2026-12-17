@@ -1,0 +1,31 @@
+---
+import { CONTENT as c } from '../types';
+---
+<section class="cf" id="tu-van" aria-labelledby="cf-t">
+  <form class="card" data-lead-form data-source="form-cuoi" novalidate>
+    <h2 id="cf-t">{c.consultForm.title}</h2>
+    <div class="fld">
+      <label for="cf-name">Họ và tên</label>
+      <input class="inp" id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" required />
+      <p class="err" data-err="name"></p>
+    </div>
+    <div class="fld">
+      <label for="cf-phone">Số điện thoại</label>
+      <input class="inp" id="cf-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required />
+      <p class="err" data-err="phone"></p>
+    </div>
+    <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+    <button class="btn-red" type="submit" data-submit>{c.consultForm.submit}</button>
+    <div data-fail hidden>
+      <p class="err">Chưa gửi được. Bạn có thể bấm gửi lại hoặc gọi trực tiếp:</p>
+      <a class="btn-line" href={`tel:${c.contact.hotline}`} data-contact="call">Gọi ngay {c.contact.hotline}</a>
+    </div>
+  </form>
+</section>
+<style>
+  .cf{background:var(--green-dark);padding-top:8px;padding-bottom:28px}
+  .card{background:#fff;border-radius:10px;padding:18px 16px}
+  h2{font-size:24px;line-height:1.25;font-weight:700;text-transform:uppercase;text-align:center;color:var(--green-title);margin:0 0 14px}
+  [data-fail]{margin-top:10px}
+  [data-fail] .err{margin:0 0 8px}
+</style>

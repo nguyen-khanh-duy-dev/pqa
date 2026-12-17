@@ -1,7 +1,10 @@
-import type { ImageMetadata } from 'astro';
+import type { ImageMetadata } from "astro";
 
 // Ảnh đặt trong src/assets (khai báo trong JSON bằng tên file, không có "/" đầu) → Astro tự tối ưu AVIF/WebP
-const files = import.meta.glob<{ default: ImageMetadata }>('./assets/*.{jpg,jpeg,png,webp}', { eager: true });
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  "./assets/*.{jpg,jpeg,png,webp}",
+  { eager: true },
+);
 
 export function img(name: string): ImageMetadata {
   const f = files[`./assets/${name}`];
