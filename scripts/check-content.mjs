@@ -12,6 +12,9 @@ const ALLOW = [
 ];
 const AFTER_X_DAYS = /sau\s+\d+\s+(ngày|tuần|tháng)/i;
 const TODO = 'CẦN XÁC NHẬN';
+// ALLOW_TODO=1 (chỉ dùng cho bản xem thử): ô chưa xác nhận chỉ cảnh báo, từ cấm vẫn chặn build
+const ALLOW_TODO = process.env.ALLOW_TODO === '1';
+let todos = 0;
 
 let errors = 0;
 for (const f of readdirSync('src/content').filter((f) => f.endsWith('.json'))) {
@@ -24,7 +27,11 @@ for (const f of readdirSync('src/content').filter((f) => f.endsWith('.json'))) {
   }
   if (AFTER_X_DAYS.test(text)) { console.error(`✖ ${f}: có "sau X ngày"`); errors++; }
   const todo = text.split(TODO).length - 1;
-  if (todo) { console.error(`✖ ${f}: còn ${todo} ô "${TODO}"`); errors++; }
+  if (todo) {
+    todos += todo;
+    if (ALLOW_TODO) console.warn(`⚠ ${f}: còn ${todo} ô "${TODO}" (ALLOW_TODO=1 – KHÔNG chạy quảng cáo)`);
+    else { console.error(`✖ ${f}: còn ${todo} ô "${TODO}"`); errors++; }
+  }
 }
 if (errors) { console.error(`\n${errors} lỗi nội dung – sửa trước khi build.`); process.exit(1); }
 console.log('✔ Nội dung đạt kiểm tra từ cấm.');
