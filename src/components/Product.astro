@@ -8,7 +8,6 @@ const p = c.product;
   <Media src={p.image} alt={`Chai và hộp ${p.name}`} label={p.label} fit="contain" />
   <h3 class="t-h3">Đối tượng sử dụng</h3>
   <ul class="checks">{p.targetUsers.map((t) => <li>{t}</li>)}</ul>
-  <p class="cap">{p.name} – {p.type}. Số ĐKSP: {p.registration} · Số XNQC: {p.xnqc}</p>
 </section>
 <style>
   .benefit{font-size:24px;line-height:1.4;font-weight:700;color:var(--red-sub);text-align:center;margin:0 0 16px}

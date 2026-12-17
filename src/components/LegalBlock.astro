@@ -7,8 +7,6 @@ const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const addOnReady = !!(a && a.type && a.xnqc && a.contraindications.length);
 ---
 <aside class="legal" aria-label="Thông tin pháp lý">
-  <p><b>{p.name}</b> – {p.type}</p>
-  <p>Số ĐKSP: {p.registration} · Số XNQC: {p.xnqc}</p>
   <p>Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</p>
   <p>Không dùng cho {p.contraindications.map(lower).join(', ')}.</p>
   {addOnReady && (
