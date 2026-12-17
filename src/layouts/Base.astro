@@ -1,19 +1,11 @@
 ---
 import '../styles/global.css';
-import type { Content } from '../types';
 import LegalBlock from '../components/LegalBlock.astro';
+import Footer from '../components/Footer.astro';
 import StickyBar from '../components/StickyBar.astro';
-interface Props {
-  title: string;
-  description: string;
-  /** Sản phẩm hiển thị trong khối pháp lý (trang LP: 1 SP; trang chung: tất cả) */
-  legal: Content[];
-  noindex?: boolean;
-  orderHref?: string;
-}
-const { title, description, legal, noindex = false, orderHref = '#dat-hang' } = Astro.props;
+interface Props { title: string; description: string; noindex?: boolean }
+const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const contact = legal[0]!.contact;
 ---
 <!doctype html>
 <html lang="vi">
@@ -28,15 +20,16 @@ const contact = legal[0]!.contact;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#0b6b3a" />
+    <meta name="theme-color" content="#007A3D" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
     <main>
       <slot />
     </main>
-    <LegalBlock contents={legal} />
-    <StickyBar hotline={contact.hotline} zalo={contact.zalo} orderHref={orderHref} />
+    <LegalBlock />
+    <Footer />
+    <StickyBar />
     <script>
       import '../scripts/pixel';
     </script>

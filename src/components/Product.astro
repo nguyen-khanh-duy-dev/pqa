@@ -1,0 +1,16 @@
+---
+import Media from './Media.astro';
+import { CONTENT as c } from '../types';
+const p = c.product;
+---
+<section class="sec" aria-labelledby="prod-t">
+  <div class="wrap">
+    <h2 id="prod-t">{p.name}</h2>
+    <Media src={p.image} alt={`Chai và hộp ${p.name}`} ratio="1:1" label={p.label} />
+    <h3>Công dụng</h3>
+    <p>{p.benefit}</p>
+    <h3>Đối tượng sử dụng</h3>
+    <ul class="list">{p.targetUsers.map((t) => <li>{t}</li>)}</ul>
+    <p class="muted">{p.type} · Số ĐKSP: {p.registration} · Số XNQC: {p.xnqc}</p>
+  </div>
+</section>

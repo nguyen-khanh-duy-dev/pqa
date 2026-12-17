@@ -1,0 +1,32 @@
+---
+import Media from './Media.astro';
+import VideoFacade from './VideoFacade.astro';
+import { CONTENT as c, validFeedback } from '../types';
+// Chỉ hiển thị khi feedback.enabled = true và có ít nhất 1 cảm nhận đã có đồng ý + đã duyệt
+const items = validFeedback(c);
+---
+{items.length > 0 && (
+  <section class="sec" aria-labelledby="fb-t">
+    <div class="wrap">
+      <h2 id="fb-t">{c.feedback.title}</h2>
+      <ul class="fb">
+        {items.map((i) => (
+          <li class="card">
+            <div class="row">
+              <Media src={i.photo} alt={i.displayName} ratio="1:1" sizes="64px" class="ph" />
+              <div><strong>{i.displayName}</strong><p>{i.quote}</p></div>
+            </div>
+            {i.videoYoutubeId && <VideoFacade youtubeId={i.videoYoutubeId} cover={i.photo} label="" title={`Chia sẻ của ${i.displayName}`} />}
+          </li>
+        ))}
+      </ul>
+      <p class="muted">Cảm nhận cá nhân, hiệu quả có thể khác nhau tùy cơ địa.</p>
+    </div>
+  </section>
+)}
+<style>
+  .fb{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:12px}
+  .row{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+  .row :global(.ph){margin:0;width:64px}
+  .row p{margin:4px 0 0}
+</style>

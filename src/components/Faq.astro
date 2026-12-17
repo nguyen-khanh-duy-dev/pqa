@@ -1,11 +1,9 @@
 ---
-import type { Content } from '../types';
-interface Props { c: Content }
-const { c } = Astro.props;
+import { CONTENT as c } from '../types';
 ---
 <section class="sec" aria-labelledby="faq-t">
   <div class="wrap">
-    <h2 id="faq-t">{c.labels.faq}</h2>
+    <h2 id="faq-t">Câu hỏi thường gặp</h2>
     {c.faq.map((f) => (
       <details>
         <summary>{f.q}</summary>
@@ -15,10 +13,10 @@ const { c } = Astro.props;
   </div>
 </section>
 <style>
-  details{border-bottom:1px solid var(--c-line)}
-  summary{cursor:pointer;padding:14px 28px 14px 0;font-weight:600;list-style:none;position:relative}
+  details{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+  summary{cursor:pointer;padding:14px 44px 14px 16px;font-weight:700;list-style:none;position:relative}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";position:absolute;right:4px;top:10px;font-size:1.4rem;color:var(--c-brand)}
+  summary::after{content:"+";position:absolute;right:16px;top:9px;font-size:24px;color:var(--pqa-green-dark)}
   details[open] summary::after{content:"–"}
-  details p{margin:0 0 14px}
+  details p{padding:0 16px 14px;margin:0}
 </style>

@@ -9,4 +9,5 @@ export default defineConfig({
   build: { inlineStylesheets: 'always' }, // nhúng CSS vào HTML → bớt 1 request chặn render
   compressHTML: true,
   image: { responsiveStyles: true },
+  redirects: { '/': '/hen-suyen' },
 });

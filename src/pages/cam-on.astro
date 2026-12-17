@@ -1,25 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CONTENTS } from '../types';
-const all = Object.values(CONTENTS);
-const c0 = all[0]!;
+import Header from '../components/Header.astro';
+import { CONTENT as c } from '../types';
 ---
-<Base title="Cảm ơn bạn – Dược phẩm PQA" description="Đăng ký thành công." legal={all} noindex orderHref="/">
+<Base title={`Cảm ơn bạn – ${c.header.brand}`} description="Đã gửi thông tin thành công." noindex>
+  <Header />
   <section class="sec">
     <div class="wrap">
-      <h1>Đăng ký thành công</h1>
-      {all.map((c) => <p class="ty" data-sp={c.slug} hidden>{c.form.thankYou}</p>)}
-      <p class="ty-default">Tư vấn viên PQA sẽ gọi lại cho bạn trong giờ làm việc.</p>
+      <h1>Đã gửi thông tin thành công</h1>
+      <p class="ty" data-f="order" hidden>Cảm ơn bạn đã đặt hàng. Tư vấn viên PQA sẽ gọi lại để xác nhận đơn và hướng dẫn cách dùng.</p>
+      <p class="ty" data-f="consult">Cảm ơn bạn. Tư vấn viên PQA sẽ gọi lại trong giờ làm việc để tư vấn cách dùng.</p>
       <p>Cần gấp? Gọi tổng đài miễn phí:</p>
-      <a class="btn" href={`tel:${c0.contact.hotline}`} data-contact="call">Gọi {c0.contact.hotline}</a>
+      <a class="btn" href={`tel:${c.contact.hotline}`} data-contact="call">Gọi {c.contact.hotline}</a>
+      <p style="margin-top:16px"><a href={`/${c.slug}`}>Quay lại trang sản phẩm</a></p>
     </div>
   </section>
 </Base>
 <script>
-  const sp = new URLSearchParams(location.search).get('sp');
-  const el = sp ? document.querySelector<HTMLElement>(`.ty[data-sp="${CSS.escape(sp)}"]`) : null;
-  if (el) {
-    el.hidden = false;
-    document.querySelector<HTMLElement>('.ty-default')!.hidden = true;
+  if (new URLSearchParams(location.search).get('f') === 'order') {
+    document.querySelectorAll<HTMLElement>('.ty').forEach((el) => (el.hidden = el.dataset.f !== 'order'));
   }
 </script>

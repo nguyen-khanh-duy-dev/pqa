@@ -1,0 +1,12 @@
+---
+import Media from './Media.astro';
+import { CONTENT as c } from '../types';
+---
+<section class="sec" aria-labelledby="cert-t">
+  <div class="wrap">
+    <h2 id="cert-t">{c.certificates.title}</h2>
+    <div class="grid3">
+      {c.certificates.items.map((i) => <Media src={i.image} alt={i.label.replace(/\s–\s\d+:\d+$/, '')} ratio="3:4" label={i.label} sizes="150px" />)}
+    </div>
+  </div>
+</section>

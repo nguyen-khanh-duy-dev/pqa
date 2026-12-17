@@ -1,0 +1,17 @@
+---
+import { CONTENT as c } from '../types';
+const b = c.callBox;
+---
+<section class="sec" aria-labelledby="call-t">
+  <div class="wrap">
+    <div class="card cb">
+      <h2 id="call-t">{b.title}</h2>
+      <p>{b.body}</p>
+      <a class="btn" href={`tel:${b.phone}`} data-contact="call">Gọi {b.phone} (miễn phí)</a>
+    </div>
+  </div>
+</section>
+<style>
+  .cb{border:2px solid var(--pqa-green);text-align:center}
+  .cb h2::after{margin-left:auto;margin-right:auto}
+</style>

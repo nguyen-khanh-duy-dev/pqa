@@ -1,0 +1,20 @@
+---
+import { CONTENT as c } from '../types';
+const n = c.notFor;
+---
+<section class="sec" aria-labelledby="notfor-t">
+  <div class="wrap">
+    <div class="box">
+      <h2 id="notfor-t">{n.title}</h2>
+      <ul>{n.items.map((t) => <li>{t}</li>)}</ul>
+      <p>{n.hint}</p>
+      <a class="btn btn--line" href="#tu-van">Để lại số điện thoại</a>
+    </div>
+  </div>
+</section>
+<style>
+  .box{background:var(--pqa-yellow-soft);border-left:4px solid var(--pqa-yellow);border-radius:8px;padding:18px 18px 18px 20px}
+  .box h2::after{display:none}
+  ul{margin:0 0 12px;padding-left:22px;font-weight:700}
+  li{padding:3px 0}
+</style>

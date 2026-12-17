@@ -1,0 +1,21 @@
+---
+import { CONTENT as c } from '../types';
+const i = c.companyInfo, k = c.contact;
+---
+<footer class="ft">
+  <div class="wrap">
+    <p><strong>{i.name}</strong></p>
+    <p>Trụ sở: {i.address}</p>
+    <p>Văn phòng Hà Nội: {i.hanoiOffice}</p>
+    <p>
+      Tổng đài: <a href={`tel:${k.hotline}`} data-contact="call">{k.hotline}</a> ·
+      <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">Zalo</a> ·
+      <a href={k.messenger} target="_blank" rel="noopener" data-contact="messenger">Messenger</a>
+    </p>
+    <p class="muted">© {new Date().getFullYear()} {i.name}</p>
+  </div>
+</footer>
+<style>
+  .ft{background:#fff;border-top:1px solid var(--line);padding:24px 0;font-size:15px}
+  .ft p{margin:0 0 6px}
+</style>

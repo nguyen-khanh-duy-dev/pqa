@@ -2,125 +2,292 @@
   "slug": "hen-suyen",
   "seo": {
     "title": "Siro PQA Dùng Cho Người Hen Suyễn – Chính hãng Dược phẩm PQA",
-    "description": "⚠ CẦN XÁC NHẬN – mô tả ngắn theo đúng công dụng XNQC"
+    "description": "Siro PQA Dùng Cho Người Hen Suyễn giúp giải cảm hàn, hóa thấp, thông phế, bình suyễn, hỗ trợ thông thoáng đường thở cho người hen suyễn."
+  },
+  "header": {
+    "logo": "/images/placeholder.svg",
+    "brand": "Dược phẩm PQA",
+    "tagline": "Vì sức khỏe của người Việt"
+  },
+  "hero": {
+    "title": "Siro PQA Dùng Cho Người Hen Suyễn",
+    "subtitle": "Giúp giải cảm hàn, hóa thấp, thông phế, bình suyễn, hỗ trợ thông thoáng đường thở cho người hen suyễn.",
+    "image": "/images/placeholder.svg",
+    "label": "Ảnh hộp + chai 250ml – 4:3",
+    "priceFrom": 144000,
+    "cta": "Nhận tư vấn miễn phí"
+  },
+  "signs": {
+    "title": "Bạn hoặc bố mẹ có hay gặp?",
+    "items": [
+      "Khó thở, hụt hơi khi đi bộ hay leo cầu thang",
+      "Thở khò khè, nhất là khi trời trở lạnh",
+      "Đêm khó thở, phải ngồi dậy cho dễ chịu"
+    ],
+    "itemsNote": "Chỉ giữ biểu hiện nằm trong đối tượng sử dụng: khó thở, thở khò khè, hen suyễn, hen phế quản, viêm phế quản mạn tính, COPD"
+  },
+  "dailyImpact": {
+    "title": "Những việc nhỏ cũng thành khó",
+    "items": [
+      "Giấc ngủ chập chờn, ban ngày mệt mỏi",
+      "Ngại đi xa, ngại đi chơi cùng con cháu",
+      "Lo lắng mỗi lần thời tiết thay đổi"
+    ],
+    "note": "Hãy tiếp tục điều trị theo chỉ định. Khi khó thở tăng nhanh, cần đến cơ sở y tế ngay."
+  },
+  "tradition": {
+    "title": "Từ bài thuốc Định Suyễn Thang",
+    "body": "Siro PQA Dùng Cho Người Hen Suyễn được bào chế dựa trên bài thuốc cổ phương Định Suyễn Thang, kết hợp 8 vị dược liệu truyền thống, sản xuất tại nhà máy đạt chuẩn GMP-WHO của Dược phẩm PQA.",
+    "image": "/images/placeholder.svg",
+    "label": "Ảnh dược liệu (tô tử, hạnh nhân…) – 4:3"
   },
   "product": {
     "name": "Siro PQA Dùng Cho Người Hen Suyễn",
     "type": "Thực phẩm bảo vệ sức khỏe",
+    "registration": "2810/2018/ĐKSP",
     "xnqc": "00227/2019/ATTP-XNQC",
-    "benefit": "⚠ CẦN XÁC NHẬN – câu công dụng nguyên văn trong XNQC",
-    "targetUsers": ["⚠ CẦN XÁC NHẬN – đối tượng sử dụng theo XNQC"],
+    "benefit": "Giúp giải cảm hàn, hóa thấp, thông phế, bình suyễn, hỗ trợ thông thoáng đường thở cho người hen suyễn.",
+    "benefitNote": "Lấy câu đầu ở mục Công dụng trên trang pqa.com.vn, bỏ câu thứ hai. Đối chiếu nguyên văn với bản XNQC 00227/2019 trước khi chạy ads",
+    "targetUsers": [
+      "Người bị khó thở, thở khò khè",
+      "Người hen suyễn, hen phế quản",
+      "Người viêm phế quản mạn tính",
+      "Người viêm phổi tắc nghẽn mạn tính (COPD)"
+    ],
     "contraindications": [
-      "Không dùng cho người cao huyết áp",
-      "Không dùng cho phụ nữ có thai",
+      "Người cao huyết áp",
+      "Phụ nữ có thai",
       "Người mẫn cảm với bất kỳ thành phần nào của sản phẩm"
     ],
-    "sizes": [
-      { "label": "Chai 250ml", "price": 287000 },
-      { "label": "Chai 125ml", "price": 144000 }
-    ],
-    "alternative": {
-      "show": false,
-      "note": "Người cao huyết áp/tiểu đường: tham khảo Cốm PQA Hen Suyễn – ⚠ CẦN XÁC NHẬN với công ty"
-    }
+    "image": "/images/placeholder.svg",
+    "label": "Ảnh chai và hộp – 1:1"
   },
-  "hero": {
-    "headline": "Hít thở nhẹ nhàng hơn mỗi ngày",
-    "subheadline": "⚠ CẦN XÁC NHẬN – công dụng theo XNQC",
-    "image": "hero-hen-suyen.jpg",
-    "imageAlt": "Hộp và chai Siro PQA Dùng Cho Người Hen Suyễn",
-    "cta": "Nhận tư vấn miễn phí"
-  },
-  "problem": {
-    "title": "Bạn hoặc bố mẹ có đang gặp?",
+  "ingredients": {
+    "title": "Thành phần cho 250ml",
     "items": [
-      "Leo vài bậc cầu thang đã phải dừng lại thở",
-      "Sáng ra ho, vướng đờm",
-      "Đêm phải ngồi dậy vì khó chịu",
-      "Lo lắng mỗi khi trời trở lạnh"
+      {
+        "name": "Hạnh nhân",
+        "amount": "42,0g"
+      },
+      {
+        "name": "Hoàng cầm",
+        "amount": "28,8g"
+      },
+      {
+        "name": "Tô tử",
+        "amount": "24,0g"
+      },
+      {
+        "name": "Khoản đông hoa",
+        "amount": "24,0g"
+      },
+      {
+        "name": "Tang bạch bì",
+        "amount": "24,0g"
+      },
+      {
+        "name": "Hậu phác",
+        "amount": "19,2g"
+      },
+      {
+        "name": "Cam thảo",
+        "amount": "9,6g"
+      },
+      {
+        "name": "Chích thảo",
+        "amount": "9,6g"
+      }
     ],
-    "_note": "Chỉ giữ triệu chứng nằm trong danh sách đối tượng đã duyệt"
+    "image": "/images/placeholder.svg",
+    "label": "Ảnh mặt sau hộp (bảng thành phần) – 4:3"
   },
-  "impact": {
-    "title": "Những điều nhỏ cũng thành khó",
-    "items": ["Giấc ngủ chập chờn, ban ngày mệt mỏi", "Ngại đi chơi xa cùng con cháu", "Ngại làm phiền người thân"]
+  "howToUse": {
+    "title": "Cách dùng cho người lớn",
+    "steps": [
+      "Ngày uống 3 lần, mỗi lần 20ml",
+      "Nếu khó thở về đêm, uống thêm 1 lần trước khi đi ngủ",
+      "Lắc đều trước khi dùng"
+    ],
+    "course": "Mỗi đợt dùng 3 tháng. Người bị lâu năm có thể dùng 2–3 đợt.",
+    "notes": [
+      "Dùng hết trong vòng 4 tuần sau khi mở nắp",
+      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
+      "Hạn dùng 3 năm kể từ ngày sản xuất",
+      "Đang dùng thuốc bác sĩ kê: tiếp tục điều trị theo chỉ định, hỏi ý kiến bác sĩ trước khi dùng kèm"
+    ],
+    "usageNote": "Liều 20ml × 3 lần = 60ml/ngày → chai 250ml dùng khoảng 4 ngày; 1 tháng cần khoảng 8 chai"
   },
-  "solution": {
-    "title": "Từ bài thuốc Định Suyễn Thang",
-    "body": "Sản phẩm của Dược phẩm PQA – thành lập năm 2011, sản xuất tại nhà máy đạt chuẩn GMP-WHO, kiểm nghiệm tại phòng thí nghiệm GLP.",
-    "image": "nha-may.jpg",
-    "imageAlt": "Nhà máy sản xuất Dược phẩm PQA đạt chuẩn GMP-WHO"
+  "notFor": {
+    "title": "Không dùng cho",
+    "items": [
+      "Người cao huyết áp",
+      "Phụ nữ có thai",
+      "Người mẫn cảm với bất kỳ thành phần nào của sản phẩm"
+    ],
+    "hint": "Nếu bạn hoặc người thân bị cao huyết áp, hãy để lại số điện thoại để được tư vấn sản phẩm phù hợp."
   },
-  "ingredients": [
-    { "name": "Hạnh nhân", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" },
-    { "name": "Hoàng cầm", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" },
-    { "name": "Tô tử", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" },
-    { "name": "Khoản đông hoa", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" },
-    { "name": "Tang bạch bì", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" },
-    { "name": "Cam thảo", "amount": "⚠ CẦN XÁC NHẬN theo nhãn" }
-  ],
-  "usage": {
-    "dose": "⚠ CẦN XÁC NHẬN – liều theo nhãn (web ghi người lớn 20ml × 3 lần/ngày)",
-    "packages": [
-      { "id": "goi-1", "label": "⚠ CẦN XÁC NHẬN – gói dùng thử", "price": 0, "freeShip": true },
-      { "id": "goi-15n", "label": "⚠ CẦN XÁC NHẬN – liệu trình nửa tháng", "price": 0, "freeShip": true },
-      { "id": "goi-30n", "label": "⚠ CẦN XÁC NHẬN – liệu trình 1 tháng", "price": 0, "freeShip": true }
+  "packages": {
+    "title": "Giá sản phẩm",
+    "bottles": [
+      {
+        "label": "Chai 250ml",
+        "price": 287000
+      },
+      {
+        "label": "Chai 125ml",
+        "price": 144000
+      }
+    ],
+    "plans": [
+      {
+        "id": "goi-dung-thu",
+        "label": "CẦN XÁC NHẬN – gói dùng thử (ví dụ 2 chai 250ml)",
+        "price": 0,
+        "freeShip": true
+      },
+      {
+        "id": "goi-1-thang",
+        "label": "CẦN XÁC NHẬN – liệu trình 1 tháng (khoảng 8 chai 250ml)",
+        "price": 0,
+        "freeShip": true
+      },
+      {
+        "id": "goi-3-thang",
+        "label": "CẦN XÁC NHẬN – liệu trình 3 tháng (1 đợt)",
+        "price": 0,
+        "freeShip": true
+      }
+    ],
+    "plansNote": "Giá niêm yết 8 chai = 2.296.000đ, 1 đợt 3 tháng khoảng 22 chai = 6.314.000đ. Xin công ty giá combo"
+  },
+  "callBox": {
+    "title": "Cần tư vấn cách dùng?",
+    "body": "Tư vấn viên PQA sẽ hỏi tình trạng, bệnh nền và hướng dẫn cách dùng phù hợp.",
+    "phone": "18006845"
+  },
+  "certificates": {
+    "title": "Giấy chứng nhận",
+    "items": [
+      {
+        "image": "/images/placeholder.svg",
+        "label": "Giấy chứng nhận ATTP – 3:4"
+      },
+      {
+        "image": "/images/placeholder.svg",
+        "label": "Giấy chứng nhận GMP-WHO – 3:4"
+      },
+      {
+        "image": "/images/placeholder.svg",
+        "label": "Giấy XNQC 00227/2019 – 3:4"
+      }
     ]
   },
-  "trust": [
-    { "value": "2011", "label": "Năm thành lập" },
-    { "value": "GMP-WHO", "label": "Nhà máy sản xuất" },
-    { "value": "160.000+", "label": "Khách hàng" },
-    { "value": "4.900+", "label": "Nhà thuốc phân phối" }
-  ],
-  "awards": ["Giải thưởng Lê Hữu Trác", "Top 10 thương hiệu đông dược nổi tiếng", "Sản phẩm vàng – Thương hiệu vàng"],
-  "commitment": [
-    "Được kiểm tra hàng trước khi thanh toán",
-    "Hàng lô mới, có tờ hướng dẫn sử dụng",
-    "Gọi tổng đài 18006845 để xác minh hàng chính hãng"
-  ],
+  "factory": {
+    "title": "Sản xuất tại nhà máy đạt chuẩn GMP-WHO",
+    "body": "Sản phẩm được sản xuất tại nhà máy GMP-WHO, kiểm nghiệm tại phòng thí nghiệm GLP và bảo quản tại kho GSP của Dược phẩm PQA.",
+    "video": {
+      "youtubeId": "",
+      "cover": "/images/placeholder.svg",
+      "label": "Video quy trình sản xuất – 16:9"
+    }
+  },
+  "company": {
+    "title": "Về Dược phẩm PQA",
+    "body": "Công ty Cổ phần Dược phẩm PQA thành lập năm 2011, nghiên cứu và sản xuất sản phẩm từ dược liệu. Bài thuốc được Cục Sở hữu trí tuệ bảo hộ độc quyền.",
+    "video": {
+      "youtubeId": "",
+      "cover": "/images/placeholder.svg",
+      "label": "Video giới thiệu công ty – 16:9"
+    },
+    "stats": [
+      {
+        "value": "2011",
+        "label": "Năm thành lập"
+      },
+      {
+        "value": "160.000+",
+        "label": "Khách hàng"
+      },
+      {
+        "value": "4.900+",
+        "label": "Nhà thuốc"
+      }
+    ]
+  },
+  "awards": {
+    "title": "Giải thưởng",
+    "items": [
+      {
+        "name": "Top 10 thương hiệu đông dược nổi tiếng",
+        "image": "/images/placeholder.svg"
+      },
+      {
+        "name": "Giải thưởng Lê Hữu Trác",
+        "image": "/images/placeholder.svg"
+      },
+      {
+        "name": "Sản phẩm vàng – Thương hiệu vàng",
+        "image": "/images/placeholder.svg"
+      }
+    ]
+  },
+  "feedback": {
+    "enabled": false,
+    "title": "Cảm nhận của khách hàng",
+    "items": []
+  },
+  "commitment": {
+    "title": "Mua hàng yên tâm",
+    "items": [
+      "Được kiểm tra sản phẩm trước khi thanh toán",
+      "Hàng lô sản xuất mới nhất",
+      "Trong thùng có phiếu xuất kho và tờ hướng dẫn sử dụng",
+      "Tư vấn viên gọi lại hỏi bệnh nền và hướng dẫn cách dùng",
+      "Gọi tổng đài 18006845 để xác minh hàng chính hãng"
+    ]
+  },
+  "consultForm": {
+    "title": "Để lại số điện thoại để được tư vấn",
+    "submit": "Gửi yêu cầu tư vấn"
+  },
   "faq": [
-    { "q": "Giá bao nhiêu?", "a": "Chai 250ml 287.000đ, chai 125ml 144.000đ. Liệu trình theo bảng ở trên." },
-    { "q": "Dùng cùng thuốc bác sĩ kê được không?", "a": "Sản phẩm không thay thế thuốc chữa bệnh. Hãy tiếp tục điều trị theo chỉ định và hỏi ý kiến bác sĩ trước khi dùng kèm." },
-    { "q": "Người cao huyết áp dùng được không?", "a": "Không. Siro không dùng cho người cao huyết áp. Để lại số điện thoại để được tư vấn sản phẩm phù hợp." },
-    { "q": "Một chai dùng được bao lâu?", "a": "⚠ CẦN XÁC NHẬN – tính theo liều trên nhãn" },
-    { "q": "Mua ở đâu để đúng hàng chính hãng?", "a": "Đặt tại trang này hoặc gọi tổng đài 18006845. Được kiểm tra hàng trước khi thanh toán." }
+    {
+      "q": "Giá bao nhiêu?",
+      "a": "Chai 250ml giá 287.000đ, chai 125ml giá 144.000đ. Giá các gói xem ở phần Giá sản phẩm."
+    },
+    {
+      "q": "Một chai 250ml dùng được bao lâu?",
+      "a": "Người lớn uống 20ml mỗi lần, ngày 3 lần, nên một chai 250ml dùng được khoảng 4 ngày."
+    },
+    {
+      "q": "Người cao huyết áp dùng được không?",
+      "a": "Không. Sản phẩm không dùng cho người cao huyết áp. Hãy để lại số điện thoại để được tư vấn sản phẩm phù hợp."
+    },
+    {
+      "q": "Dùng cùng thuốc bác sĩ kê được không?",
+      "a": "Sản phẩm không thay thế thuốc chữa bệnh. Hãy tiếp tục điều trị theo chỉ định và hỏi ý kiến bác sĩ trước khi dùng kèm."
+    },
+    {
+      "q": "Nên dùng trong bao lâu?",
+      "a": "Mỗi đợt dùng 3 tháng theo hướng dẫn của nhà sản xuất."
+    },
+    {
+      "q": "Mua ở đâu để đúng hàng chính hãng?",
+      "a": "Đặt tại trang này hoặc gọi tổng đài 18006845. Được kiểm tra hàng trước khi thanh toán."
+    }
   ],
+  "orderForm": {
+    "title": "Đặt hàng",
+    "submit": "Đặt hàng"
+  },
   "contact": {
     "hotline": "18006845",
     "zalo": "0915742369",
-    "zaloOA": "⚠ CẦN XÁC NHẬN – link Zalo OA",
     "messenger": "https://m.me/PQAofficialVN"
   },
-  "company": {
+  "companyInfo": {
     "name": "Công ty Cổ phần Dược phẩm PQA",
     "address": "Thửa 99, đường 10, P. Trường Thi, Ninh Bình",
     "hanoiOffice": "07-TT5.1, KĐT Ao Sào, Thịnh Liệt, Hoàng Mai, Hà Nội"
-  },
-  "labels": {
-    "priceFrom": "Giá từ",
-    "ingredients": "Thành phần dược liệu",
-    "whoCanUse": "Ai nên dùng?",
-    "whoCannotUse": "Ai không nên dùng?",
-    "doctorNote": "Nếu đang dùng thuốc theo chỉ định của bác sĩ, hãy hỏi ý kiến bác sĩ trước khi dùng kèm.",
-    "usage": "Cách dùng & liệu trình",
-    "trust": "Dược phẩm PQA",
-    "commitment": "Cam kết khi mua hàng",
-    "faq": "Câu hỏi thường gặp"
-  },
-  "form": {
-    "title": "Đặt hàng / Nhận tư vấn miễn phí",
-    "intro": "Để lại số điện thoại, tư vấn viên PQA sẽ gọi lại cho bạn.",
-    "conditionQuestion": "Người dùng có bệnh nền nào không?",
-    "conditions": [
-      { "value": "cao-huyet-ap", "label": "Cao huyết áp", "warn": true },
-      { "value": "tieu-duong", "label": "Tiểu đường", "warn": false },
-      { "value": "co-thai", "label": "Đang mang thai", "warn": true },
-      { "value": "khong", "label": "Không có", "warn": false },
-      { "value": "khong-ro", "label": "Không rõ", "warn": false }
-    ],
-    "warnText": "Siro không phù hợp với tình trạng này. Tư vấn viên sẽ gọi để giới thiệu sản phẩm phù hợp.",
-    "submit": "Gửi đăng ký",
-    "thankYou": "Cảm ơn bạn đã đăng ký. Tư vấn viên PQA sẽ gọi lại cho bạn trong giờ làm việc."
   }
 }

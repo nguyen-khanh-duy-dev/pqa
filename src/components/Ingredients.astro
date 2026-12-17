@@ -1,18 +1,20 @@
 ---
-import type { Content } from '../types';
-interface Props { c: Content }
-const { c } = Astro.props;
+import Media from './Media.astro';
+import { CONTENT as c } from '../types';
+const ing = c.ingredients;
 ---
-<section class="sec sec--soft" aria-labelledby="ing-t">
+<section class="sec" aria-labelledby="ing-t">
   <div class="wrap">
-    <h2 id="ing-t">{c.labels.ingredients}</h2>
-    <dl class="ing">
-      {c.ingredients.map((i) => (<div><dt>{i.name}</dt><dd>{i.amount}</dd></div>))}
-    </dl>
+    <h2 id="ing-t">{ing.title}</h2>
+    <table class="tbl">
+      <tbody>{ing.items.map((i) => (<tr><th scope="row">{i.name}</th><td>{i.amount}</td></tr>))}</tbody>
+    </table>
+    <Media src={ing.image} alt="Mặt sau hộp sản phẩm, bảng thành phần" ratio="4:3" label={ing.label} />
   </div>
 </section>
 <style>
-  .ing{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}
-  .ing div{background:#fff;border:1px solid var(--c-line);border-radius:var(--r);padding:12px}
-  dt{font-weight:700}dd{margin:0;font-size:15px;color:var(--c-muted)}
+  .tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:16px}
+  th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+  td{text-align:right;font-weight:700;white-space:nowrap}
+  tr:last-child th,tr:last-child td{border-bottom:0}
 </style>

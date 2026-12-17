@@ -1,0 +1,21 @@
+---
+import VideoFacade from './VideoFacade.astro';
+import { CONTENT as c } from '../types';
+const co = c.company;
+---
+<section class="sec" aria-labelledby="co-t">
+  <div class="wrap">
+    <h2 id="co-t">{co.title}</h2>
+    <p>{co.body}</p>
+    <ul class="grid3 stats">
+      {co.stats.map((s) => (<li><strong>{s.value}</strong><span>{s.label}</span></li>))}
+    </ul>
+    <VideoFacade youtubeId={co.video.youtubeId} cover={co.video.cover} label={co.video.label} title="Giới thiệu Dược phẩm PQA" />
+  </div>
+</section>
+<style>
+  .stats{list-style:none;padding:0;margin:0 0 16px}
+  .stats li{background:#fff;border:1px solid var(--line);border-top:3px solid var(--pqa-green);border-radius:8px;padding:12px 6px;text-align:center}
+  .stats strong{display:block;font-size:19px;color:var(--pqa-green-dark)}
+  .stats span{font-size:14px;color:var(--text-muted)}
+</style>

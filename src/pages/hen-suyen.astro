@@ -1,5 +1,46 @@
 ---
-import Landing from '../components/Landing.astro';
-import c from '../content/hen-suyen.json';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Signs from '../components/Signs.astro';
+import DailyImpact from '../components/DailyImpact.astro';
+import Tradition from '../components/Tradition.astro';
+import Product from '../components/Product.astro';
+import Ingredients from '../components/Ingredients.astro';
+import HowToUse from '../components/HowToUse.astro';
+import NotFor from '../components/NotFor.astro';
+import Packages from '../components/Packages.astro';
+import CallBox from '../components/CallBox.astro';
+import Certificates from '../components/Certificates.astro';
+import Factory from '../components/Factory.astro';
+import Company from '../components/Company.astro';
+import Awards from '../components/Awards.astro';
+import Feedback from '../components/Feedback.astro';
+import Commitment from '../components/Commitment.astro';
+import ConsultForm from '../components/ConsultForm.astro';
+import Faq from '../components/Faq.astro';
+import OrderForm from '../components/OrderForm.astro';
+import { CONTENT as c } from '../types';
 ---
-<Landing c={c} />
+<Base title={c.seo.title} description={c.seo.description}>
+  <Header />
+  <Hero />
+  <Signs />
+  <DailyImpact />
+  <Tradition />
+  <Product />
+  <Ingredients />
+  <HowToUse />
+  <NotFor />
+  <Packages />
+  <CallBox />
+  <Certificates />
+  <Factory />
+  <Company />
+  <Awards />
+  <Feedback />
+  <Commitment />
+  <ConsultForm />
+  <Faq />
+  <OrderForm />
+</Base>

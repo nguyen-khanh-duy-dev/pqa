@@ -1,0 +1,11 @@
+---
+import Media from './Media.astro';
+import { CONTENT as c } from '../types';
+---
+<section class="sec" aria-labelledby="trad-t">
+  <div class="wrap">
+    <h2 id="trad-t">{c.tradition.title}</h2>
+    <p>{c.tradition.body}</p>
+    <Media src={c.tradition.image} alt="Dược liệu trong bài thuốc Định Suyễn Thang" ratio="4:3" label={c.tradition.label} />
+  </div>
+</section>

@@ -1,28 +1,19 @@
 ---
-import type { Content } from '../types';
-interface Props { contents: Content[] }
-const { contents } = Astro.props;
-const co = contents[0]!.company;
-const hotline = contents[0]!.contact.hotline;
+import { CONTENT as c } from '../types';
+const p = c.product;
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 ---
-<footer class="legal">
+<aside class="legal" aria-label="Thông tin pháp lý">
   <div class="wrap">
-    {contents.map((c) => (
-      <div class="item">
-        <p><strong>{c.product.name}</strong> – {c.product.type}</p>
-        <p>Số XNQC: {c.product.xnqc}</p>
-        <p>Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</p>
-        <p>Không dùng cho: {c.product.contraindications.join('; ')}.</p>
-        <p>Đọc kỹ hướng dẫn sử dụng trước khi dùng.</p>
-      </div>
-    ))}
-    <p class="co">{co.name} · {co.address} · Tổng đài <a href={`tel:${hotline}`} data-contact="call">{hotline}</a></p>
-    <p class="co">Văn phòng Hà Nội: {co.hanoiOffice}</p>
+    <p><strong>{p.name}</strong> – {p.type}</p>
+    <p>Số ĐKSP: {p.registration} · Số XNQC: {p.xnqc}</p>
+    <p>Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</p>
+    <p>Không dùng cho {p.contraindications.map(lower).join(', ')}.</p>
+    <p>Đọc kỹ hướng dẫn sử dụng trước khi dùng.</p>
+    <p>{c.companyInfo.name} · {c.companyInfo.address} · Tổng đài <a href={`tel:${c.contact.hotline}`} data-contact="call">{c.contact.hotline}</a></p>
   </div>
-</footer>
+</aside>
 <style>
-  .legal{background:#eef2ef;color:#1d1d1f;font-size:15px;padding:24px 0;border-top:1px solid var(--c-line)}
-  .legal p{margin:0 0 4px}
-  .item{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--c-line)}
-  .co{font-size:14px}
+  .legal{background:var(--pqa-green-soft);border-top:3px solid var(--pqa-green);padding:24px 0;font-size:15px;color:var(--text)}
+  .legal p{margin:0 0 6px}
 </style>

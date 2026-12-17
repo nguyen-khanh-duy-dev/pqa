@@ -1,0 +1,12 @@
+---
+import VideoFacade from './VideoFacade.astro';
+import { CONTENT as c } from '../types';
+const f = c.factory;
+---
+<section class="sec" aria-labelledby="fac-t">
+  <div class="wrap">
+    <h2 id="fac-t">{f.title}</h2>
+    <p>{f.body}</p>
+    <VideoFacade youtubeId={f.video.youtubeId} cover={f.video.cover} label={f.video.label} title="Quy trình sản xuất tại nhà máy PQA" />
+  </div>
+</section>

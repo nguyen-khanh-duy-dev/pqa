@@ -1,0 +1,35 @@
+---
+import { CONTENT as c, vnd } from '../types';
+const p = c.packages;
+---
+<section class="sec" aria-labelledby="pkg-t">
+  <div class="wrap">
+    <h2 id="pkg-t">{p.title}</h2>
+    <div class="grid2 bottles">
+      {p.bottles.map((b) => (<div class="card"><p>{b.label}</p><p class="price">{vnd(b.price)}</p></div>))}
+    </div>
+    <h3>Gói liệu trình</h3>
+    <ul class="plans">
+      {p.plans.map((pl) => (
+        <li class="card">
+          <span>{pl.label}</span>
+          <span class="r">
+            {pl.price > 0 ? <span class="price">{vnd(pl.price)}</span> : <span class="muted">Giá đang cập nhật</span>}
+            {pl.freeShip && <span class="ship">Miễn phí giao hàng</span>}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <a class="btn" href="#dat-hang">Đặt hàng</a>
+  </div>
+</section>
+<style>
+  .bottles{margin-bottom:20px}
+  .bottles .card{border-color:var(--pqa-green);text-align:center}
+  .bottles p{margin:0}
+  .bottles .price{font-size:20px}
+  .plans{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+  .plans li{display:flex;justify-content:space-between;gap:12px}
+  .r{text-align:right;flex:none;max-width:45%}
+  .ship{display:block;font-size:14px;color:var(--pqa-green-dark)}
+</style>

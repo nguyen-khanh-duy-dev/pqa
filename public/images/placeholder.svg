@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#EEF0ED"/>
+  <rect x="1" y="1" width="798" height="598" fill="none" stroke="#C9CEC8" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="400" y="310" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#7C847E">Ảnh sẽ thêm sau</text>
+</svg>

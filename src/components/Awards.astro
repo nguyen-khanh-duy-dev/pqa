@@ -1,0 +1,19 @@
+---
+import Media from './Media.astro';
+import { CONTENT as c } from '../types';
+---
+<section class="sec" aria-labelledby="aw-t">
+  <div class="wrap">
+    <h2 id="aw-t">{c.awards.title}</h2>
+    <ul class="aw">
+      {c.awards.items.map((a) => (
+        <li><Media src={a.image} alt={a.name} ratio="4:3" sizes="120px" /><span>{a.name}</span></li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .aw{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .aw li{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;font-weight:700}
+  .aw :global(.media){margin:0}
+</style>
