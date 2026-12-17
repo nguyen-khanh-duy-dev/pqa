@@ -7,7 +7,7 @@ export const prerender = false;
 const env = (k: string): string =>
   String(process.env[k] ?? (import.meta.env as Record<string, string>)[k] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
 
-type Item = { n: string; t: string; o: boolean };
+type Item = { n: string; t: string; o: boolean; p: string; x: string };
 
 export const GET: APIRoute = async () => {
   const url = env('SHEETS_WEBHOOK_URL');
@@ -24,7 +24,12 @@ export const GET: APIRoute = async () => {
         items = data
           .filter((x) => x && typeof x.n === 'string' && /^\p{L}\*\*\*$/u.test(x.n) && !isNaN(Date.parse(x.t)))
           .slice(0, 15)
-          .map((x) => ({ n: x.n, t: x.t, o: !!x.o }));
+          .map((x) => ({
+            n: x.n, t: x.t, o: !!x.o,
+            // Gói khách chọn: chỉ nhận đúng các mẫu do /api/lead ghi, tránh chèn nội dung lạ
+            p: typeof x.p === 'string' && /^(Liệu trình [\p{L} ]{1,30}|Mua lẻ chai \d{2,4}ml × \d{1,2})$/u.test(x.p) ? x.p : '',
+            x: typeof x.x === 'string' && /^(Chú|Cô|Anh|Chị|Bác|Ông|Bà)$/.test(x.x) ? x.x : '',
+          }));
       }
     } catch (e) {
       console.error('recent:', String(e).slice(0, 200));

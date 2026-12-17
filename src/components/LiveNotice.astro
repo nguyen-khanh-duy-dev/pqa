@@ -52,13 +52,21 @@ const icons: Record<string, string> = { phone: '📞', gift: '🎁', box: '🚚'
       const m = Math.max(1, Math.round((Date.now() - Date.parse(iso)) / 60000));
       return m < 60 ? `${m} phút trước` : m < 1440 ? `${Math.round(m / 60)} giờ trước` : 'hôm qua';
     };
+    // "Mua lẻ chai 250ml × 3" → "đã mua 3 chai 250ml"; "Liệu trình nửa tháng" → "đã đặt liệu trình nửa tháng"
+    const action = (x: { o: boolean; p: string }) => {
+      if (!x.o) return 'vừa đăng ký nhận tư vấn';
+      const m = x.p.match(/^Mua lẻ (chai \d+ml) × (\d+)$/);
+      if (m) return `đã mua ${m[2]} ${m[1]}`;
+      if (x.p) return `đã đặt ${x.p.charAt(0).toLowerCase() + x.p.slice(1)}`;
+      return 'đã đặt hàng';
+    };
     fetch('/api/recent')
       .then((r) => r.json())
-      .then(({ items }: { items: { n: string; t: string; o: boolean }[] }) => {
+      .then(({ items }: { items: { n: string; t: string; o: boolean; p: string; x: string }[] }) => {
         if (!items?.length) return;
         const real = items.map((x) => ({
           i: x.o ? '🛒' : '👤',
-          t: `<b>Khách hàng ${x.n}</b> ${x.o ? 'đã đặt hàng' : 'vừa đăng ký nhận tư vấn'}<small>${ago(x.t)}</small>`,
+          t: `<b>${x.x || 'Khách hàng'} ${x.n}</b> ${action(x)}<small>${ago(x.t)}</small>`,
         }));
         const base = list.filter((m) => m.i !== '👤');
         const mixed: typeof list = [];
