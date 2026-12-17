@@ -7,7 +7,7 @@ const h = c.hero;
   <h1 class="t-brand">{h.title}</h1>
   <p class="t-sub">{h.audienceLine}</p>
   <ul class="checks">{h.checks.map((t) => <li>{t}</li>)}</ul>
-  <Media src={h.image} alt={`Hộp và chai ${c.product.name}`} ratio="4:3" label={h.label} eager />
+  <Media src={h.image} alt={`Hộp và chai ${c.product.name}`} label={h.label} fit="contain" eager class="hero-img" />
   <ul class="prices">
     {h.prices.map((p) => (<li><span>{p.label}:</span> <span class="price">{vnd(p.price)}</span></li>))}
   </ul>
@@ -15,6 +15,7 @@ const h = c.hero;
 </section>
 <style>
   .hero{background:linear-gradient(180deg,#EAF5E6 0,#fff 70%);padding-top:20px}
+  .hero :global(.hero-img img){background:transparent}
   .prices{list-style:none;padding:0;margin:0;text-align:center}
   .prices li{padding:2px 0}
 </style>

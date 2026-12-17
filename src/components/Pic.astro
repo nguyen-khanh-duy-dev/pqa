@@ -1,0 +1,14 @@
+---
+/** Ảnh cỡ cố định (logo, ảnh nhỏ ở thanh đáy): ảnh src/assets được nén AVIF/WebP, bản 1x và 2x */
+import { Picture } from 'astro:assets';
+import { img } from '../images';
+interface Props { src: string; alt: string; width: number; class?: string }
+const { src, alt, width, class: cls } = Astro.props;
+const meta = src && !src.startsWith('/') ? img(src) : null;
+const height = meta ? Math.round((width * meta.height) / meta.width) : width;
+---
+{meta ? (
+  <Picture src={meta} alt={alt} width={width} height={height} densities={[1, 2]} formats={['avif', 'webp']} quality={75} class={cls} />
+) : src ? (
+  <img src={src} alt={alt} width={width} height={height} class={cls} />
+) : null}

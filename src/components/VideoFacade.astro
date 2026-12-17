@@ -9,7 +9,7 @@ const { youtubeId, cover, label, title } = Astro.props;
     <button type="button" class="vf-play" aria-label={`Xem video: ${title}`}><span></span></button>
   </div>
 ) : (
-  <Media src={cover} alt={title} ratio="16:9" label={label} />
+  <Media src={cover} alt={title} label={label} />
 )}
 <style>
   .vf{position:relative;margin-bottom:12px}

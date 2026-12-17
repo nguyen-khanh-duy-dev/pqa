@@ -1,15 +1,16 @@
 ---
+import Pic from './Pic.astro';
 import { CONTENT as c } from '../types';
 ---
 <header class="fixed-col hd">
   <a href={`/${c.slug}`} class="logo" aria-label={c.header.brand}>
-    <img src={c.header.logo} alt={`Logo ${c.header.brand}`} width="48" height="36" />
+    <Pic src={c.header.logo} alt={`Logo ${c.header.brand}`} width={70} />
   </a>
   <a href="#tu-van" class="hd-btn">Nhận tư vấn ngay</a>
 </header>
 <style>
   .hd{top:0;height:var(--header-h);background:var(--green-dark);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
-  .logo img{height:36px;width:auto;border-radius:4px}
+  .logo{display:flex}.logo :global(img){height:36px;width:auto;display:block}
   .hd-btn{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:4px;
     background:linear-gradient(90deg,#F97316,#EF4444);color:#fff;font:700 14px/1 var(--f-body);text-transform:uppercase;text-decoration:none}
 </style>

@@ -5,14 +5,14 @@
     "description": "Siro PQA Dùng Cho Người Hen Suyễn giúp giải cảm hàn, hóa thấp, thông phế, bình suyễn, hỗ trợ thông thoáng đường thở cho người hen suyễn."
   },
   "header": {
-    "logo": "/images/placeholder.svg",
+    "logo": "logo.png",
     "brand": "Dược phẩm PQA",
     "tagline": "Vì sức khỏe của người Việt"
   },
   "hero": {
     "title": "Siro PQA Dùng Cho Người Hen Suyễn",
     "subtitle": "Giúp giải cảm hàn, hóa thấp, thông phế, bình suyễn, hỗ trợ thông thoáng đường thở cho người hen suyễn.",
-    "image": "/images/placeholder.svg",
+    "image": "hero.png",
     "label": "Ảnh hộp + chai 250ml – 4:3",
     "audienceLine": "Dùng cho người hen suyễn, hen phế quản, viêm phế quản mạn tính, COPD",
     "checks": [
@@ -52,11 +52,24 @@
     ],
     "note": "Hãy tiếp tục điều trị theo chỉ định. Khi khó thở tăng nhanh, cần đến cơ sở y tế ngay."
   },
+  "banners": [
+    {
+      "image": "banner-2-giai-thuong.jpg",
+      "alt": "Công ty Cổ phần Dược phẩm PQA – Tự hào tinh hoa y học cổ truyền",
+      "label": ""
+    },
+    {
+      "image": "danh-hieu.jpeg",
+      "alt": "Các danh hiệu và chứng nhận của Dược phẩm PQA",
+      "label": ""
+    }
+  ],
   "tradition": {
     "title": "Từ bài thuốc Định Suyễn Thang",
     "body": "Siro PQA Dùng Cho Người Hen Suyễn được bào chế dựa trên bài thuốc cổ phương Định Suyễn Thang, kết hợp 8 vị dược liệu truyền thống, sản xuất tại nhà máy đạt chuẩn GMP-WHO của Dược phẩm PQA.",
-    "image": "/images/placeholder.svg",
-    "label": "Ảnh dược liệu (tô tử, hạnh nhân…) – 4:3"
+    "image": "",
+    "label": "Ảnh dược liệu (tô tử, hạnh nhân…) – 4:3",
+    "imageNote": "Ảnh dược liệu cũ có chữ gán tác dụng cho từng vị – không dùng. Cần ảnh dược liệu khô không kèm chữ tác dụng"
   },
   "product": {
     "name": "Siro PQA Dùng Cho Người Hen Suyễn",
@@ -76,7 +89,7 @@
       "Phụ nữ có thai",
       "Người mẫn cảm với bất kỳ thành phần nào của sản phẩm"
     ],
-    "image": "/images/placeholder.svg",
+    "image": "san-pham-2.jpg",
     "label": "Ảnh chai và hộp – 1:1"
   },
   "whyChoose": {
@@ -125,8 +138,9 @@
         "amount": "9,6g"
       }
     ],
-    "image": "/images/placeholder.svg",
-    "label": "Ảnh mặt sau hộp (bảng thành phần) – 4:3"
+    "image": "",
+    "label": "Ảnh mặt sau hộp (bảng thành phần) – 4:3",
+    "imageNote": "Chưa có ảnh mặt sau hộp (bảng thành phần)"
   },
   "howToUse": {
     "title": "Cách dùng cho người lớn",
@@ -196,16 +210,19 @@
     "title": "Giấy chứng nhận",
     "items": [
       {
-        "image": "/images/placeholder.svg",
-        "label": "Giấy chứng nhận ATTP – 3:4"
+        "image": "cn-attp.jpg",
+        "alt": "Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm – đạt GMP thực phẩm bảo vệ sức khỏe",
+        "label": "Chứng nhận ATTP – GMP"
       },
       {
-        "image": "/images/placeholder.svg",
-        "label": "Giấy chứng nhận GMP-WHO – 3:4"
+        "image": "san-pham.jpg",
+        "alt": "Giấy chứng nhận đạt tiêu chuẩn Thực hành tốt sản xuất thuốc (GMP) và các chứng nhận kèm theo",
+        "label": "Chứng nhận GMP-WHO"
       },
       {
-        "image": "/images/placeholder.svg",
-        "label": "Giấy XNQC 00227/2019 – 3:4"
+        "image": "cn-xnqc.jpg",
+        "alt": "Giấy xác nhận nội dung quảng cáo 00227/2019/ATTP-XNQC",
+        "label": "Giấy XNQC 00227/2019"
       }
     ]
   },
@@ -214,16 +231,22 @@
     "body": "Sản phẩm được sản xuất tại nhà máy GMP-WHO, kiểm nghiệm tại phòng thí nghiệm GLP và bảo quản tại kho GSP của Dược phẩm PQA.",
     "video": {
       "youtubeId": "",
-      "cover": "/images/placeholder.svg",
+      "cover": "nha-may.jpg",
       "label": "Video quy trình sản xuất – 16:9"
-    }
+    },
+    "images": [
+      {
+        "image": "kho-gsp.jpg",
+        "alt": "Kho bảo quản đạt chuẩn GSP của Dược phẩm PQA"
+      }
+    ]
   },
   "company": {
     "title": "Về Dược phẩm PQA",
     "body": "Công ty Cổ phần Dược phẩm PQA thành lập năm 2011, nghiên cứu và sản xuất sản phẩm từ dược liệu. Bài thuốc được Cục Sở hữu trí tuệ bảo hộ độc quyền.",
     "video": {
       "youtubeId": "",
-      "cover": "/images/placeholder.svg",
+      "cover": "nha-may-2.jpg",
       "label": "Video giới thiệu công ty – 16:9"
     },
     "stats": [
@@ -245,16 +268,24 @@
     "title": "Giải thưởng",
     "items": [
       {
-        "name": "Top 10 thương hiệu đông dược nổi tiếng",
-        "image": "/images/placeholder.svg"
-      },
-      {
         "name": "Giải thưởng Lê Hữu Trác",
-        "image": "/images/placeholder.svg"
+        "image": "giai-1.jpg"
       },
       {
-        "name": "Sản phẩm vàng – Thương hiệu vàng",
-        "image": "/images/placeholder.svg"
+        "name": "Top 10 thương hiệu đông dược nổi tiếng",
+        "image": "giai-2.jpg"
+      },
+      {
+        "name": "Top 20 Sản phẩm chất lượng vàng 2022",
+        "image": "giai-3.jpg"
+      },
+      {
+        "name": "Thương hiệu vàng",
+        "image": "giai-4-thuong-hieu-vang.jpg"
+      },
+      {
+        "name": "Sản phẩm chất lượng vàng",
+        "image": "giai-5-san-pham-vang.jpg"
       }
     ]
   },
@@ -265,21 +296,21 @@
   },
   "commitCards": [
     {
-      "icon": "/images/placeholder.svg",
+      "icon": "",
       "text": "Thanh toán khi nhận hàng"
     },
     {
-      "icon": "/images/placeholder.svg",
+      "icon": "",
       "text": "Được kiểm tra hàng trước khi thanh toán"
     },
     {
-      "icon": "/images/placeholder.svg",
+      "icon": "",
       "text": "Hotline 0367352792 giải đáp thắc mắc"
     }
   ],
   "map": {
-    "image": "/images/placeholder.svg",
-    "label": "Ảnh bản đồ nhà máy – 16:9",
+    "image": "",
+    "label": "",
     "link": "https://maps.google.com/?q=Dược+phẩm+PQA+Trường+Thi+Ninh+Bình"
   },
   "commitment": {

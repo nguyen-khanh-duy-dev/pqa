@@ -8,7 +8,7 @@ const ing = c.ingredients;
   <table>
     <tbody>{ing.items.map((i) => (<tr><th scope="row">{i.name}</th><td>{i.amount}</td></tr>))}</tbody>
   </table>
-  <Media src={ing.image} alt="Mặt sau hộp sản phẩm, bảng thành phần" ratio="4:3" label={ing.label} />
+  <Media src={ing.image} alt="Mặt sau hộp sản phẩm, bảng thành phần" label={ing.label} />
   <a class="cta cta--orange" href="#tu-van">Tư vấn sản phẩm</a>
 </section>
 <style>

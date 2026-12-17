@@ -1,35 +1,63 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import { PLACEHOLDER } from '../types';
 import { img } from '../images';
 
-type Ratio = '16:9' | '4:3' | '1:1' | '3:4' | `${number}:${number}`;
 interface Props {
-  src: string; alt: string; ratio: Ratio; label?: string; eager?: boolean; sizes?: string;
+  /** Tên file trong src/assets (tự nén AVIF/WebP), đường dẫn /… trong public, hoặc "" để ẩn */
+  src: string;
+  alt: string;
+  /** Bỏ trống = giữ đúng tỷ lệ gốc của ảnh (không cắt) */
+  ratio?: `${number}:${number}`;
+  label?: string;
+  eager?: boolean;
+  sizes?: string;
   /** Ảnh banner: rộng đúng cột 420px, không bo góc, không khoảng trắng hai bên */
-  bleed?: boolean; class?: string;
+  bleed?: boolean;
+  /** contain: hiện trọn ảnh trong khung (dùng cho giấy tờ, sản phẩm) */
+  fit?: 'cover' | 'contain';
+  /** Bấm để mở ảnh lớn (giấy chứng nhận) */
+  zoom?: boolean;
+  class?: string;
 }
-const { src, alt, ratio, label, eager = false, bleed = false, sizes = '(max-width: 420px) 100vw, 420px', class: cls } = Astro.props;
+const { src, alt, ratio, label, eager = false, bleed = false, fit = 'cover', zoom = false,
+  sizes = '(max-width: 420px) 100vw, 420px', class: cls } = Astro.props;
 
-const [rw, rh] = ratio.split(':').map(Number) as [number, number];
-const w = 800, h = Math.round((800 * rh) / rw);
-const isPlaceholder = !src || src === PLACEHOLDER || src.endsWith('/placeholder.svg');
+const isPlaceholder = src === PLACEHOLDER || src.endsWith('/placeholder.svg');
 const isPublic = !isPlaceholder && src.startsWith('/');
+const meta = src && !isPlaceholder && !isPublic ? img(src) : null;
+
+const [rw, rh] = ratio
+  ? (ratio.split(':').map(Number) as [number, number])
+  : meta ? [meta.width, meta.height] : [4, 3];
+const w = 800, h = Math.round((800 * rh) / rw);
+const widths = meta ? [420, 840].filter((x) => x <= meta.width).concat(meta.width < 420 ? [meta.width] : []) : [];
 const load = eager ? { loading: 'eager' as const, fetchpriority: 'high' as const } : { loading: 'lazy' as const };
+const big = meta && zoom ? (await getImage({ src: meta, width: Math.min(meta.width, 1400), format: 'webp', quality: 75 })).src : '';
 ---
-<figure class:list={['media', { bleed }, cls]} style={`--ar:${rw}/${rh}`}>
-  {isPlaceholder || isPublic ? (
-    <img src={isPlaceholder ? PLACEHOLDER : src} alt={alt} width={w} height={h} decoding="async" {...load} />
-  ) : (
-    <Picture src={img(src)} alt={alt} formats={['avif', 'webp']} quality={60} widths={[420, 840]} sizes={sizes} decoding="async" {...load} />
-  )}
-  {isPlaceholder && label && <figcaption class="cap">{label}</figcaption>}
-</figure>
+{src && (
+  <figure class:list={['media', { bleed, contain: fit === 'contain' }, cls]} style={`--ar:${rw}/${rh}`}>
+    {meta ? (
+      big ? (
+        <a href={big} target="_blank" rel="noopener" aria-label={`${alt} – xem ảnh lớn`}>
+          <Picture src={meta} alt={alt} formats={['avif', 'webp']} quality={70} widths={widths} sizes={sizes} decoding="async" {...load} />
+        </a>
+      ) : (
+        <Picture src={meta} alt={alt} formats={['avif', 'webp']} quality={70} widths={widths} sizes={sizes} decoding="async" {...load} />
+      )
+    ) : (
+      <img src={isPlaceholder ? PLACEHOLDER : src} alt={alt} width={w} height={h} decoding="async" {...load} />
+    )}
+    {isPlaceholder && label && <figcaption class="cap">{label}</figcaption>}
+  </figure>
+)}
 <style>
   .media{margin:0 0 14px}
-  .media :global(img){width:100%;aspect-ratio:var(--ar);object-fit:cover;border-radius:6px;background:#EEF0ED}
+  .media :global(img){width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;border-radius:6px;background:#EEF0ED}
+  .contain :global(img){object-fit:contain;background:#F4F6F3}
   .bleed{margin-left:-16px;margin-right:-16px}
   .bleed :global(img){border-radius:0}
+  .media a{display:block}
   figcaption{text-align:center;color:#5B635E;margin-top:4px}
   .bleed figcaption{padding:0 16px}
 </style>

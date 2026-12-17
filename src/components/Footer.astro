@@ -10,13 +10,13 @@ const i = c.companyInfo, k = c.contact;
   <p>Văn phòng Hà Nội: {i.hanoiOffice}</p>
   <p>Hotline: <a href={`tel:${k.hotline}`} data-contact="call">{k.hotline}</a> · Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zalo}</a></p>
   <p>Website: <a href="https://pqa.com.vn" target="_blank" rel="noopener">pqa.com.vn</a></p>
-  <a class="map" href={c.map.link} target="_blank" rel="noopener" aria-label="Mở bản đồ Google Maps">
+  {c.map.image && <a class="map" href={c.map.link} target="_blank" rel="noopener" aria-label="Mở bản đồ Google Maps">
     <Media src={c.map.image} alt="Bản đồ đường đến Dược phẩm PQA" ratio="16:9" label={c.map.label} />
-  </a>
+  </a>}
   <h2 class="ct">Chúng tôi cam kết</h2>
   <ul class="cards">
     {c.commitCards.map((cc) => (
-      <li><img src={cc.icon} alt="" width="48" height="36" loading="lazy" /><b>{cc.text}</b></li>
+      <li>{cc.icon && <img src={cc.icon} alt="" width="48" height="36" loading="lazy" />}<b>{cc.text}</b></li>
     ))}
   </ul>
 </footer>

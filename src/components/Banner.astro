@@ -1,10 +1,13 @@
 ---
 import Media from './Media.astro';
-import { PLACEHOLDER } from '../types';
-interface Props { n: number; src?: string }
-const { n, src = PLACEHOLDER } = Astro.props;
+import { CONTENT as c } from '../types';
+interface Props { n: number }
+const { n } = Astro.props;
+const b = c.banners[n - 1];
 ---
-<section class="banner" aria-label={`Banner ${n}`}>
-  <Media src={src} alt={`Banner ${n}`} ratio="3:4" label={`Banner ${n} – ảnh lớn rộng 420px, tỷ lệ 3:4`} bleed />
-</section>
+{b && b.image && (
+  <section class="banner" aria-label={b.alt}>
+    <Media src={b.image} alt={b.alt} label={b.label} bleed />
+  </section>
+)}
 <style>.banner{padding-top:0;padding-bottom:0}</style>

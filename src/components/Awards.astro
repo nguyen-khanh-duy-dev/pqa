@@ -6,14 +6,14 @@ import { CONTENT as c } from '../types';
   <h3 class="t-orange center" id="aw-t">{c.awards.title}</h3>
   <ul>
     {c.awards.items.map((a) => (
-      <li><Media src={a.image} alt={a.name} ratio="4:3" label="Ảnh giải thưởng – 4:3" sizes="130px" /><b>{a.name}</b></li>
+      <li><Media src={a.image} alt={a.name} ratio="16:9" sizes="150px" /><b>{a.name}</b></li>
     ))}
   </ul>
 </section>
 <style>
   .aw{padding-top:0}
   ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-  li{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;font-size:18px;line-height:26px}
+  li{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;font-size:17px;line-height:24px}
   li :global(.media){margin:0}
   li :global(figcaption){font-size:11px;line-height:14px}
 </style>

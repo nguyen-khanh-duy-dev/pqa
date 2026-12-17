@@ -5,7 +5,7 @@ const p = c.product;
 ---
 <section aria-labelledby="prod-t">
   <h2 class="benefit" id="prod-t">{p.benefit}</h2>
-  <Media src={p.image} alt={`Chai và hộp ${p.name}`} ratio="1:1" label={p.label} />
+  <Media src={p.image} alt={`Chai và hộp ${p.name}`} label={p.label} fit="contain" />
   <h3 class="t-h3">Đối tượng sử dụng</h3>
   <ul class="checks">{p.targetUsers.map((t) => <li>{t}</li>)}</ul>
   <p class="cap">{p.name} – {p.type}. Số ĐKSP: {p.registration} · Số XNQC: {p.xnqc}</p>

@@ -9,7 +9,7 @@ const p = c.packages;
   <div class="cards">
     {p.bottles.map((b) => (
       <div class="card">
-        <Media src={c.product.image} alt={`${c.product.name} – ${b.label}`} ratio="1:1" label={`Ảnh ${b.label.toLowerCase()} – 1:1`} sizes="200px" />
+        <Media src={c.product.image} alt={`${c.product.name} – ${b.label}`} ratio="1:1" fit="contain" sizes="200px" />
         <p class="lb">{b.label}</p>
         <p class="price">{vnd(b.price)}</p>
       </div>
