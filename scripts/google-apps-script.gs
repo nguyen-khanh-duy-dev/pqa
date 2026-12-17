@@ -3,7 +3,7 @@
 //      → Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone → Deploy
 //      → copy URL (đuôi /exec) vào biến SHEETS_WEBHOOK_URL trên Vercel → Redeploy.
 // Sửa code sau này: Deploy → Manage deployments → bút chì → Version: New version → Deploy (URL giữ nguyên).
-// Kiểm tra: mở URL /exec trên trình duyệt phải thấy "PQA lead webhook v5".
+// Kiểm tra: mở URL /exec trên trình duyệt phải thấy "PQA lead webhook v6".
 //
 // Hàng 1 của sheet (đúng thứ tự):
 // time | slug | source | name | phone | utm | pageUrl | eventId | trạng thái gọi | ghi chú tư vấn | xưng hô
@@ -17,10 +17,28 @@ const SHEET_ID = 'DAN_ID_GOOGLE_SHEET_VAO_DAY';
 const RECENT_HOURS = 48; // chỉ lấy khách trong 48 giờ gần nhất
 const RECENT_MAX = 15;
 
+// ───── Sheet đơn hàng riêng (tuỳ chọn) ─────
+// Nếu bạn có Google Sheet đơn hàng khác, điền vào đây để thông báo trên trang lấy thêm đơn từ đó.
+// Sheet phải mở được bằng chính tài khoản Google đang chạy script này. Để id trống = không dùng.
+// cols: chữ cái cột trong Sheet của bạn. Cột nào không có thì để ''.
+const ORDERS = {
+  id: '',            // ID Sheet đơn hàng (đoạn giữa /d/ và /edit)
+  tab: '',           // tên tab chứa đơn, VD 'Đơn hàng'. Trống = tab đầu tiên
+  headerRows: 1,     // số dòng tiêu đề ở trên cùng
+  cols: {
+    time: 'A',       // ngày giờ đặt (bắt buộc)
+    name: 'B',       // họ tên khách (bắt buộc)
+    pkg: '',         // gói/sản phẩm, đúng mẫu: "Liệu trình nửa tháng" hoặc "Mua lẻ chai 250ml × 2"
+    title: '',       // xưng hô: Chú / Cô / Anh / Chị / Bác / Ông / Bà
+    status: '',      // trạng thái đơn; trống = coi mọi dòng là đơn đã chốt
+  },
+  okStatus: /chốt|chot|đã giao|da giao|thành công|thanh cong/i, // dòng nào được tính là đơn thật
+};
+
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'recent') {
-    if (String(p.secret || '').trim() !== SECRET.trim()) return out('forbidden v5');
+    if (String(p.secret || '').trim() !== SECRET.trim()) return out('forbidden v6');
     try {
       const sh = SpreadsheetApp.openById(SHEET_ID.trim()).getSheets()[0];
       const last = sh.getLastRow();
@@ -39,12 +57,15 @@ function doGet(e) {
         list.push({ n: mask(r[3]), t: new Date(t).toISOString(), o: /chốt|chot|đặt|dat hang/.test(status),
           p: pkg.trim().slice(0, 60), x: title ? title[1].charAt(0).toUpperCase() + title[1].slice(1).toLowerCase() : '' });
       }
+      readOrders(since).forEach((o) => list.push(o));
+      list.sort((a, b) => (a.t < b.t ? 1 : -1));
+      list.length = Math.min(list.length, RECENT_MAX);
       return json(list);
     } catch (err) {
-      return out('error v5: ' + (err && err.message ? err.message : String(err)));
+      return out('error v6: ' + (err && err.message ? err.message : String(err)));
     }
   }
-  return out('PQA lead webhook v5');
+  return out('PQA lead webhook v6');
 }
 
 function doPost(e) {
@@ -52,7 +73,7 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     const got = String(d.secret || '').trim();
     if (got !== SECRET.trim()) {
-      return out('forbidden v5: nhận ' + got.length + ' ký tự, cần ' + SECRET.trim().length + ' ký tự');
+      return out('forbidden v6: nhận ' + got.length + ' ký tự, cần ' + SECRET.trim().length + ' ký tự');
     }
     const lock = LockService.getScriptLock();
     lock.waitLock(15000);
@@ -65,7 +86,37 @@ function doPost(e) {
     }
     return out('ok');
   } catch (err) {
-    return out('error v5: ' + (err && err.message ? err.message : String(err)));
+    return out('error v6: ' + (err && err.message ? err.message : String(err)));
+  }
+}
+
+// Đọc đơn từ Sheet đơn hàng riêng (ORDERS). Lỗi ở đây không làm hỏng phần lead.
+function readOrders(since) {
+  if (!ORDERS.id.trim()) return [];
+  try {
+    const ss = SpreadsheetApp.openById(ORDERS.id.trim());
+    const sh = ORDERS.tab ? ss.getSheetByName(ORDERS.tab) : ss.getSheets()[0];
+    if (!sh) return [];
+    const last = sh.getLastRow(), first = ORDERS.headerRows + 1;
+    if (last < first) return [];
+    const n = Math.min(200, last - first + 1);
+    const rows = sh.getRange(last - n + 1, 1, n, sh.getLastColumn()).getValues();
+    const col = (letter) => (letter ? letter.toUpperCase().charCodeAt(0) - 65 : -1);
+    const c = ORDERS.cols, iT = col(c.time), iN = col(c.name), iP = col(c.pkg), iX = col(c.title), iS = col(c.status);
+    const res = [];
+    rows.forEach((r) => {
+      const t = new Date(r[iT]).getTime();
+      if (!t || t < since || !String(r[iN] || '').trim()) return;
+      if (iS >= 0 && !ORDERS.okStatus.test(String(r[iS] || ''))) return;
+      const title = iX >= 0 ? String(r[iX] || '').trim().match(/^(Chú|Cô|Anh|Chị|Bác|Ông|Bà)$/i) : null;
+      res.push({ n: mask(r[iN]), t: new Date(t).toISOString(), o: true,
+        p: iP >= 0 ? String(r[iP] || '').trim().slice(0, 60) : '',
+        x: title ? title[1].charAt(0).toUpperCase() + title[1].slice(1).toLowerCase() : '' });
+    });
+    return res;
+  } catch (err) {
+    console.error('readOrders: ' + err);
+    return [];
   }
 }
 
