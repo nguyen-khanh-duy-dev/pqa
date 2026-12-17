@@ -56,7 +56,9 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
     let pkg = '';
     let value = 0;
     if (pkgInput) {
-      const qty = Math.min(10, Math.max(1, Number(fd.get('qty') || 1)));
+      // Mỗi dòng mua lẻ có ô số lượng riêng → lấy ô nằm cùng dòng với lựa chọn đang chọn
+      const sel = pkgInput.closest('label')?.querySelector<HTMLSelectElement>('select[name=qty]');
+      const qty = Math.min(10, Math.max(1, Number(sel?.value || 1)));
       pkg = pkgInput.dataset.retail ? `${pkgInput.value}-x${qty}` : pkgInput.value;
       value = Number(pkgInput.dataset.price || 0) * (pkgInput.dataset.retail ? qty : 1);
     }

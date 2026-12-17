@@ -166,7 +166,7 @@
       },
       {
         "label": "Đủ 3 tháng",
-        "text": "Dùng đều đặn theo hướng dẫn của nhà sản xuất."
+        "text": "Dùng đều đặn theo hướng dẫn của nhà sản xuất. Tiếp tục điều trị theo chỉ định và tái khám đúng hẹn."
       }
     ]
   },
@@ -176,6 +176,10 @@
       {
         "label": "Chai 250ml",
         "price": 287000
+      },
+      {
+        "label": "Chai 125ml",
+        "price": 144000
       }
     ],
     "plansTitle": "Liệu trình khuyên dùng",
