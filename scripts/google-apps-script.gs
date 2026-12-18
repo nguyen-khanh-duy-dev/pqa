@@ -3,7 +3,7 @@
 //      → Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone → Deploy
 //      → copy URL (đuôi /exec) vào biến SHEETS_WEBHOOK_URL trên Vercel → Redeploy.
 // Sửa code sau này: Deploy → Manage deployments → bút chì → Version: New version → Deploy (URL giữ nguyên).
-// Kiểm tra: mở URL /exec trên trình duyệt phải thấy "PQA lead webhook v6".
+// Kiểm tra: mở URL /exec trên trình duyệt phải thấy "PQA lead webhook v7".
 //
 // Hàng 1 của sheet (đúng thứ tự):
 // time | slug | source | name | phone | utm | pageUrl | eventId | trạng thái gọi | ghi chú tư vấn | xưng hô
@@ -39,7 +39,7 @@ const ORDERS = {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'recent') {
-    if (String(p.secret || '').trim() !== SECRET.trim()) return out('forbidden v6');
+    if (String(p.secret || '').trim() !== SECRET.trim()) return out('forbidden v7');
     try {
       const sh = SpreadsheetApp.openById(SHEET_ID.trim()).getSheets()[0];
       const last = sh.getLastRow();
@@ -64,10 +64,10 @@ function doGet(e) {
       list.length = Math.min(list.length, RECENT_MAX);
       return json(list);
     } catch (err) {
-      return out('error v6: ' + (err && err.message ? err.message : String(err)));
+      return out('error v7: ' + (err && err.message ? err.message : String(err)));
     }
   }
-  return out('PQA lead webhook v6');
+  return out('PQA lead webhook v7');
 }
 
 function doPost(e) {
@@ -75,12 +75,16 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     const got = String(d.secret || '').trim();
     if (got !== SECRET.trim()) {
-      return out('forbidden v6: nhận ' + got.length + ' ký tự, cần ' + SECRET.trim().length + ' ký tự');
+      return out('forbidden v7: nhận ' + got.length + ' ký tự, cần ' + SECRET.trim().length + ' ký tự');
     }
     const lock = LockService.getScriptLock();
     lock.waitLock(15000);
     try {
-      SpreadsheetApp.openById(SHEET_ID.trim()).getSheets()[0].appendRow([
+      const sh = SpreadsheetApp.openById(SHEET_ID.trim()).getSheets()[0];
+      // Web gửi lại khi mạng chập chờn: eventId (cột H) đã có trong 300 dòng cuối → không ghi trùng
+      const last = sh.getLastRow(), n = Math.min(300, last - 1);
+      if (d.eventId && n > 0 && sh.getRange(last - n + 1, 8, n, 1).getValues().some((r) => r[0] === d.eventId)) return out('ok-dup');
+      sh.appendRow([
         d.time, d.slug, d.source, d.name, "'" + d.phone, JSON.stringify(d.utm || {}), d.pageUrl, d.eventId,
       ]);
     } finally {
@@ -88,7 +92,7 @@ function doPost(e) {
     }
     return out('ok');
   } catch (err) {
-    return out('error v6: ' + (err && err.message ? err.message : String(err)));
+    return out('error v7: ' + (err && err.message ? err.message : String(err)));
   }
 }
 

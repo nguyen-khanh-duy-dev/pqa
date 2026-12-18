@@ -1,10 +1,16 @@
 ---
 import Popup from './Popup.astro';
+import { CONTENT as c } from '../types';
 ---
 <Popup id="pp-thanks" title="Cảm ơn" titleClass="pp-thanks">
-  <p class="center">Cảm ơn bạn đã để lại thông tin. Tư vấn viên PQA sẽ gọi cho bạn sớm, vui lòng để ý điện thoại.</p>
+  <p class="center" data-ok>Cảm ơn bạn đã để lại thông tin. Tư vấn viên PQA sẽ gọi cho bạn sớm, vui lòng để ý điện thoại.</p>
+  <div data-stuck role="alert" hidden>
+    <p class="center">Thông tin của bạn <b>chưa gửi đi được</b>. Máy đã lưu lại và sẽ tự gửi khi có mạng hoặc khi bạn mở lại trang này. Cần gấp, bạn gọi trực tiếp:</p>
+    <a class="btn-line" href={`tel:${c.contact.hotline}`} data-contact="call">Gọi ngay {c.contact.hotline}</a>
+  </div>
   <button type="button" class="btn-red" data-close>Đóng</button>
 </Popup>
 <style>
   p{font-size:18px;line-height:27px}
+  [data-stuck]{margin-bottom:12px}
 </style>

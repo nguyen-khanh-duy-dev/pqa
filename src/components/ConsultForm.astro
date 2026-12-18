@@ -16,16 +16,10 @@ import { CONTENT as c } from '../types';
     </div>
     <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
     <button class="btn-red pulse" type="submit" data-submit>{c.consultForm.submit}</button>
-    <div data-fail hidden>
-      <p class="err">Chưa gửi được. Bạn có thể bấm gửi lại hoặc gọi trực tiếp:</p>
-      <a class="btn-line" href={`tel:${c.contact.hotline}`} data-contact="call">Gọi ngay {c.contact.hotline}</a>
-    </div>
   </form>
 </section>
 <style>
   .cf{background:var(--green-dark);padding-top:8px;padding-bottom:28px}
   .card{background:#fff;border-radius:10px;padding:18px 16px}
   h2{font-size:24px;line-height:1.25;font-weight:700;text-transform:uppercase;text-align:center;color:var(--green-title);margin:0 0 14px}
-  [data-fail]{margin-top:10px}
-  [data-fail] .err{margin:0 0 8px}
 </style>

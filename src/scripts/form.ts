@@ -1,5 +1,6 @@
 // Thanh đáy và form cuối trang: chỉ xin Họ tên + Số điện thoại → lưu lead → popup Cảm ơn. Tư vấn viên gọi lại.
 import { track, getFbc, getFbp } from './pixel';
+import { send, flush } from './outbox';
 
 const PHONE = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
 const cleanPhone = (p: string) => p.replace(/[\s.\-]/g, '');
@@ -7,11 +8,19 @@ const slug = document.body.dataset.slug || 'hen-suyen';
 const utm: Record<string, string> = {};
 new URLSearchParams(location.search).forEach((v, k) => { if (k.startsWith('utm_') || k === 'fbclid') utm[k] = v; });
 
-// Đã gửi thành công cặp tên + SĐT này rồi → không tạo lead trùng, chỉ hiện lại lời cảm ơn
-const sentKey = (name: string, phone: string) => `${name.toLowerCase()}|${phone}`;
+// Các bộ tên + SĐT + gói đã bấm gửi trong lượt xem này
 const sent = new Set<string>();
 
 const thanks = document.getElementById('pp-thanks') as HTMLDialogElement | null;
+const openThanks = () => { if (thanks && !thanks.open) thanks.showModal(); };
+let stuckId = ''; // lead gần nhất chưa gửi được
+const setStuck = (id: string) => {
+  stuckId = id;
+  const title = document.getElementById('pp-thanks-t');
+  if (title) title.textContent = id ? 'Chưa gửi được' : 'Cảm ơn';
+  thanks?.querySelector<HTMLElement>('[data-ok]')?.toggleAttribute('hidden', !!id);
+  thanks?.querySelector<HTMLElement>('[data-stuck]')?.toggleAttribute('hidden', !id);
+};
 document.addEventListener('click', (e) => {
   const t = e.target as HTMLElement;
   if (thanks && (t === thanks || t.closest('[data-close]'))) thanks.close();
@@ -19,11 +28,7 @@ document.addEventListener('click', (e) => {
 
 document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
   const source = form.dataset.source || 'trang';
-  const btn = form.querySelector<HTMLButtonElement>('[data-submit], button[type=submit]')!;
-  const btnText = btn.textContent;
-  const fail = form.querySelector<HTMLElement>('[data-fail]');
   const errBox = form.parentElement?.querySelector<HTMLElement>('[data-sc-err]') ?? null; // thanh đáy: 1 ô báo lỗi chung
-  let sending = false;
 
   const showErr = (field: 'name' | 'phone', msg: string) => {
     const input = form.querySelector(`[name=${field}]`);
@@ -37,9 +42,8 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
     if (errBox) errBox.hidden = true;
   });
 
-  form.addEventListener('submit', async (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (sending) return;
     const fd = new FormData(form);
     if (fd.get('website')) return; // honeypot
     const name = String(fd.get('name') || '').trim();
@@ -63,36 +67,34 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
       value = Number(pkgInput.dataset.price || 0) * (pkgInput.dataset.retail ? qty : 1);
     }
 
-    // Đã gửi đúng tên + SĐT + gói này rồi → không tạo lead trùng
-    if (sent.has(sentKey(name, phone) + "|" + pkg)) { form.reset(); form.closest("dialog")?.close(); thanks?.showModal(); return; }
-
-    sending = true;
-    btn.disabled = true;
-    btn.textContent = 'Đang gửi…';
-    if (fail) fail.hidden = true;
+    // Đã gửi đúng tên + SĐT + gói này rồi → không tạo lead trùng; nếu lần trước còn kẹt thì gửi lại
+    const key = `${name.toLowerCase()}|${phone}|${pkg}`;
+    const again = sent.has(key);
+    sent.add(key);
     const eventId = crypto.randomUUID();
-    let ok = false;
-    try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug, source, eventId, name, phone, package: pkg || undefined, pageUrl: location.href, fbp: getFbp(), fbc: getFbc(), utm }),
-      });
-      ok = res.ok;
-    } catch { ok = false; }
-    sending = false;
-    btn.disabled = false;
-    btn.textContent = btnText;
+    const lead = { slug, source, eventId, at: Date.now(), name, phone, package: pkg || undefined, pageUrl: location.href, fbp: getFbp(), fbc: getFbc(), utm };
 
-    if (!ok) {
-      if (fail) fail.hidden = false;
-      else if (errBox) { errBox.textContent = 'Chưa gửi được, vui lòng thử lại hoặc bấm nút gọi.'; errBox.hidden = false; }
-      return;
-    }
-    sent.add(sentKey(name, phone) + "|" + pkg);
-    track('Lead', { content_name: pkg || slug, content_category: source, currency: 'VND', ...(value ? { value } : {}) }, { eventID: eventId });
+    // Cảm ơn ngay, không chờ mạng. Việc gửi chạy ngầm (xem outbox.ts).
     form.reset();
     form.closest('dialog')?.close();
-    thanks?.showModal();
+    if (again) { openThanks(); void resend(0); return; }
+    setStuck('');
+    openThanks();
+    void send(lead).then((ok) => {
+      if (ok) {
+        track('Lead', { content_name: pkg || slug, content_category: source, currency: 'VND', ...(value ? { value } : {}) }, { eventID: eventId });
+      } else {
+        // Không để khách ngồi chờ cuộc gọi sẽ không đến: báo lại và đưa số gọi trực tiếp
+        setStuck(eventId);
+        openThanks();
+      }
+    });
   });
 });
+
+async function resend(minAge?: number) {
+  const done = await flush(minAge);
+  if (stuckId && done.includes(stuckId)) setStuck('');
+}
+addEventListener('online', () => void resend(0));
+void resend(); // lead còn kẹt từ lần ghé trước

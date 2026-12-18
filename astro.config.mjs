@@ -5,7 +5,7 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: 'https://chinhhang.pqa.com.vn',
   output: 'static', // mọi trang là HTML tĩnh; chỉ /api/lead chạy server
-  adapter: vercel(),
+  adapter: vercel({ maxDuration: 60 }), // /api/lead tự thử lại Sheet, lâu nhất ~50 giây
   build: { inlineStylesheets: 'always' }, // nhúng CSS vào HTML → bớt 1 request chặn render
   compressHTML: true,
   image: { responsiveStyles: true },
