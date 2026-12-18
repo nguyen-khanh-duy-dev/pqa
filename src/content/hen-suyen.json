@@ -92,11 +92,7 @@
     "title": "Từ bài thuốc cổ phương Định Suyễn Thang",
     "body": "Siro PQA Dùng Cho Người Hen Suyễn kết hợp 8 vị dược liệu truyền thống, sản xuất tại nhà máy đạt chuẩn GMP-WHO của Dược phẩm PQA.",
     "image": "hen-suyen/dinh-suyen-thang-8-vi.png",
-    "alt": "Định Suyễn Thang, 8 vị cho 250ml: Hạnh nhân 42,0g; Hoàng cầm 28,8g; Tô tử 24,0g; Khoản đông hoa 24,0g; Tang bạch bì 24,0g; Hậu phác 19,2g; Cam thảo 9,6g; Chích thảo 9,6g",
-    "story": {
-      "title": "Câu chuyện vị Tô tử",
-      "text": "Tô tử là một trong 8 vị dược liệu của Định Suyễn Thang. Theo Đông y, Tô tử có tác dụng trừ đờm."
-    }
+    "alt": "Định Suyễn Thang, 8 vị cho 250ml: Hạnh nhân 42,0g; Hoàng cầm 28,8g; Tô tử 24,0g; Khoản đông hoa 24,0g; Tang bạch bì 24,0g; Hậu phác 19,2g; Cam thảo 9,6g; Chích thảo 9,6g"
   },
   "product": {
     "name": "Siro PQA Dùng Cho Người Hen Suyễn",
@@ -218,11 +214,9 @@
             "unit": "hộp"
           }
         ],
-        "price": 1369000,
-        "note": "4 chai dùng khoảng 16 ngày theo liều người lớn"
+        "price": 1369000
       }
     ],
-    "addOnNote": "PQA Thập Toàn Đại Bổ không dùng cho phụ nữ có thai, người mẫn cảm với bất kỳ thành phần nào của sản phẩm.",
     "commits": [
       "Thanh toán khi nhận hàng",
       "Được kiểm tra hàng trước khi thanh toán"

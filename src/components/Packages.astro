@@ -28,7 +28,6 @@ for (const pl of p.plans) {
       </div>
       <ul class="l">{pl.items.map((it, i) => <li>{i > 0 ? '+ ' : ''}{it.qty} {it.unit} {it.short}</li>)}</ul>
       <p class="sum">Tổng: <b>{vnd(pl.price)}</b></p>
-      <p class="small">{pl.note}</p>
       <button type="button" class="cta" data-open-plan={pl.id} data-price={pl.price}>Đặt liệu trình này</button>
     </div>
   ))}
@@ -37,7 +36,6 @@ for (const pl of p.plans) {
       <li><Media src={b.image} alt={b.alt} ratio="1:1" fit="contain" sizes="150px" /><span>{b.name}<br />{b.spec}</span><b>{vnd(b.price)}</b></li>
     ))}
   </ul>
-  <p class="small">{p.addOnNote}</p>
   <ul class="checks">
     {p.commits.map((t) => <li>{t}</li>)}
     <li>Tư vấn <a href={`tel:${k.hotline}`} data-contact="call">{phoneText(k.hotline)}</a> · Zalo <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{phoneText(k.zalo)}</a></li>
@@ -54,10 +52,9 @@ for (const pl of p.plans) {
   section :global(.media img){height:130px;aspect-ratio:auto;background:#fff;border-radius:0}
   .qty{position:absolute;top:0;right:0;background:var(--red-price);color:#fff;font-weight:700;font-size:16px;line-height:1.4;border-radius:14px;padding:2px 9px}
   .plus{font:400 30px/1 var(--f-brand);color:var(--green-dark)}
-  .l{list-style:none;padding:0;margin:0;font-size:17px}
-  .sum{margin:10px 0 4px}
+  .l{list-style:none;padding:0;margin:0;font-size:20px;font-weight:700;line-height:1.45}
+  .sum{margin:10px 0 14px}
   .sum b{color:var(--red-price);font-size:28px;line-height:1.2}
-  .small{font-size:14px;line-height:1.45;color:#555;margin:0 0 14px}
   .retail{list-style:none;padding:0;margin:0 0 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .retail li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;font-size:16px}
   .retail li :global(.media){margin-bottom:6px}
