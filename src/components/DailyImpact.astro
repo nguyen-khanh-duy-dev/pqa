@@ -5,7 +5,7 @@ import Cards from './Cards.astro';
 import { CONTENT as c } from '../types';
 const d = c.dailyImpact;
 ---
-<section aria-labelledby="impact-t">
+<section data-section="viec-nho" aria-labelledby="impact-t">
   <Title text={d.title} id="impact-t" />
   <Media src={d.image} alt={d.alt} />
   <Cards items={d.cards} />

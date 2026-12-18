@@ -4,7 +4,7 @@ import Media from './Media.astro';
 import { CONTENT as c } from '../types';
 const t = c.tradition;
 ---
-<section aria-labelledby="trad-t">
+<section data-section="bai-thuoc" aria-labelledby="trad-t">
   <Title text={t.title} id="trad-t" />
   <p>{t.body}</p>
   <p class="use"><b>Công dụng:</b> {c.product.benefit}</p>

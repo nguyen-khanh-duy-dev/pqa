@@ -7,7 +7,7 @@ const html = (a: string) => a
   .replace('{hotline}', `<a href="tel:${k.hotline}" data-contact="call">${phoneText(k.hotline)}</a>`)
   .replace('{zalo}', `<a href="https://zalo.me/${k.zalo}" target="_blank" rel="noopener" data-contact="zalo">${phoneText(k.zalo)}</a>`);
 ---
-<section aria-labelledby="faq-t">
+<section data-section="faq" aria-labelledby="faq-t">
   <Title text="Câu hỏi thường gặp" id="faq-t" />
   {c.faq.map((f) => (
     <div class="card">

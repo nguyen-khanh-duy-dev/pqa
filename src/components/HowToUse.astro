@@ -4,7 +4,7 @@ import Media from './Media.astro';
 import { CONTENT as c } from '../types';
 const h = c.howToUse, r = c.roadmap;
 ---
-<section aria-labelledby="use-t">
+<section data-section="lo-trinh" aria-labelledby="use-t">
   <Title text={h.title} id="use-t" />
   <ul class="checks">{h.steps.map((t) => <li>{t}</li>)}</ul>
   <h3 class="rt">{r.title}</h3>

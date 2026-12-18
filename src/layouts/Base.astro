@@ -11,6 +11,7 @@ import PopupThanks from '../components/PopupThanks.astro';
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
 const GA_ID = import.meta.env.PUBLIC_GA_ID;
+const CLARITY_ID = import.meta.env.PUBLIC_CLARITY_ID;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -49,6 +50,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       import '../scripts/pixel';
       import '../scripts/form';
       import '../scripts/ga';
+      import '../scripts/track.js';
     </script>
     {GA_ID && (
       <script is:inline define:vars={{ GA_ID }}>
@@ -67,6 +69,27 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         ['pointerdown','scroll','keydown'].forEach(function(e){
           window.addEventListener(e, loadGA, { once: true, passive: true });
         });
+      </script>
+    )}
+    {CLARITY_ID && (
+      <script is:inline define:vars={{ CLARITY_ID }}>
+        (function(c,l,a,r,i){
+          c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+          function load(){
+            if (c.__clarityLoaded) return; c.__clarityLoaded = true;
+            var t=l.createElement(r); t.async=1; t.src="https://www.clarity.ms/tag/"+i;
+            l.head.appendChild(t);
+          }
+          c.addEventListener('load', function(){ setTimeout(load, 1500); });
+          ['pointerdown','scroll','keydown'].forEach(function(e){
+            c.addEventListener(e, load, { once: true, passive: true });
+          });
+          // Nhãn để lọc video phiên theo quảng cáo
+          var p = new URLSearchParams(location.search);
+          ['utm_campaign','utm_content','utm_source'].forEach(function(k){
+            var v = p.get(k); if (v) c[a]('set', k, v.slice(0, 100));
+          });
+        })(window, document, "clarity", "script", CLARITY_ID);
       </script>
     )}
   </body>

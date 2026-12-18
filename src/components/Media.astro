@@ -39,7 +39,7 @@ const big = meta && zoom ? (await getImage({ src: meta, width: Math.min(meta.wid
   <figure class:list={['media', { bleed, contain: fit === 'contain' }, cls]} style={`--ar:${rw}/${rh}`}>
     {meta ? (
       big ? (
-        <a href={big} target="_blank" rel="noopener" aria-label={`${alt} – xem ảnh lớn`}>
+        <a href={big} data-cert target="_blank" rel="noopener" aria-label={`${alt} – xem ảnh lớn`}>
           <Picture src={meta} alt={alt} formats={['avif', 'webp']} quality={70} widths={widths} sizes={sizes} decoding="async" {...load} />
         </a>
       ) : (

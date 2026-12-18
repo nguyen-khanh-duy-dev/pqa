@@ -3,16 +3,18 @@ import Title from './Title.astro';
 import Media from './Media.astro';
 import { CONTENT as c, vnd, planSum, phoneText } from '../types';
 const p = c.packages, k = c.contact;
+// Tên gói dùng cho sự kiện cta_click (track.js)
+const trackName: Record<string, string> = { 'lieu-trinh-nua-thang': 'combo-nua-thang', 'le-250ml': 'chai-250' };
 // Giá gói phải bằng tổng các món – lệch thì dừng build để không hiện sai giá cho khách
 for (const pl of p.plans) {
   const sum = planSum(pl);
   if (sum !== pl.price) throw new Error(`Gói ${pl.id}: tổng các món ${sum} ≠ giá ${pl.price}`);
 }
 ---
-<section aria-labelledby="pkg-t">
+<section data-section="gia" aria-labelledby="pkg-t">
   <Title text={p.title} id="pkg-t" />
   {p.plans.map((pl) => (
-    <div class="plan">
+    <div class="plan" data-package={trackName[pl.id] ?? pl.id}>
       <span class="tag">{p.plansTitle}</span>
       <h3>{pl.label}</h3>
       <div class="combo">
@@ -33,7 +35,7 @@ for (const pl of p.plans) {
   ))}
   <ul class="retail">
     {p.bottles.map((b) => (
-      <li><Media src={b.image} alt={b.alt} ratio="1:1" fit="contain" sizes="150px" /><span>{b.name}<br />{b.spec}</span><b>{vnd(b.price)}</b></li>
+      <li data-package={trackName[b.id] ?? b.id}><Media src={b.image} alt={b.alt} ratio="1:1" fit="contain" sizes="150px" /><span>{b.name}<br />{b.spec}</span><b>{vnd(b.price)}</b></li>
     ))}
   </ul>
   <ul class="checks">

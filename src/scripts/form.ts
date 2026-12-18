@@ -1,6 +1,7 @@
 // Thanh đáy và form cuối trang: chỉ xin Họ tên + Số điện thoại → lưu lead → popup Cảm ơn. Tư vấn viên gọi lại.
 import { track, getFbc, getFbp } from './pixel';
 import { send, flush } from './outbox';
+import { send as sendEvent } from './track.js';
 
 const PHONE = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
 const cleanPhone = (p: string) => p.replace(/[\s.\-]/g, '');
@@ -52,6 +53,8 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
     if (name.length < 2) { showErr('name', 'Vui lòng nhập họ tên.'); errs.push('Vui lòng nhập họ tên.'); } else showErr('name', '');
     if (!PHONE.test(phone)) { showErr('phone', 'Số điện thoại chưa đúng (ví dụ 0912345678).'); errs.push('Số điện thoại chưa đúng (ví dụ 0912345678).'); } else showErr('phone', '');
     if (errBox) { errBox.textContent = errs.join(' '); errBox.hidden = !errs.length; }
+    // Chỉ gửi tên ô bị lỗi, không gửi nội dung khách gõ
+    form.querySelectorAll<HTMLInputElement>('[aria-invalid="true"]').forEach((i) => sendEvent('form_error', { form_source: source, field: i.name }));
     if (errs.length) { form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(); return; }
 
 

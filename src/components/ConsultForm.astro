@@ -4,10 +4,10 @@ import { CONTENT as c, vnd } from '../types';
 const f = c.consultForm, p = c.packages;
 // Ô "Gói quan tâm" mặc định là "Chưa chắc": khách không chọn thì không bị ghi nhầm là đặt gói
 ---
-<section class="cf" id="tu-van" aria-labelledby="cf-t">
+<section class="cf" id="tu-van" data-section="tu-van" aria-labelledby="cf-t">
   <Title text={f.title} id="cf-t" />
   <p class="intro">{f.intro}</p>
-  <form data-lead-form data-source="form-cuoi" novalidate>
+  <form data-lead-form data-source="form-cuoi" data-clarity-mask="true" novalidate>
     <div class="fld">
       <label for="cf-name">Họ và tên</label>
       <input class="inp" id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" required />

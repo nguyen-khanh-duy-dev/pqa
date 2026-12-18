@@ -10,7 +10,7 @@ const videos = validVideos(c);
 const star = (n = 0) => '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n);
 ---
 {(items.length > 0 || videos.length > 0) && (
-  <section aria-labelledby="fb-t">
+  <section data-section="chia-se" aria-labelledby="fb-t">
     <Title text={c.feedback.title} id="fb-t" />
     {videos.length > 0 && (
       <div class="vids">

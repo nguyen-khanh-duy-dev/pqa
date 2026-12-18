@@ -17,7 +17,7 @@ const icons: Record<string, string> = { phone: '📞', gift: '🎁', box: '🚚'
 ---
 {list.length > 0 && (
   <div class="ln fixed-col" aria-live="polite" data-show={n!.showMs} data-gap={n!.gapMs}>
-    <div class="ln-box" hidden>
+    <div class="ln-box" data-clarity-mask="true" hidden>
       <span class="ln-ic" aria-hidden="true"></span>
       <span class="ln-tx"></span>
       <button type="button" class="ln-x" aria-label="Ẩn thông báo">×</button>

@@ -5,7 +5,7 @@ const p = c.packages;
 ---
 <Popup id="pp-plan" title="Đặt liệu trình">
   <p class="pp-sub">Chọn gói và để lại số điện thoại. Tư vấn viên PQA sẽ gọi xác nhận, chưa cần thanh toán.</p>
-  <form data-lead-form data-source="popup-lieu-trinh" novalidate>
+  <form data-lead-form data-source="popup-lieu-trinh" data-clarity-mask="true" novalidate>
     <fieldset class="opts">
       <legend class="visually-hidden">Chọn gói</legend>
       {p.plans.map((pl, i) => (
@@ -52,6 +52,7 @@ const p = c.packages;
 </style>
 <script>
   import { track } from '../scripts/pixel';
+  import { send } from '../scripts/track.js';
   const dlg = document.getElementById('pp-plan') as HTMLDialogElement | null;
   if (dlg) {
     document.addEventListener('click', (e) => {
@@ -62,6 +63,7 @@ const p = c.packages;
         if (r) r.checked = true;
         track('InitiateCheckout', { value: Number(b.dataset.price) || 0, currency: 'VND', content_name: b.dataset.openPlan });
         dlg.showModal();
+        send('popup_view', { popup: 'chon-goi' });
         return;
       }
       if (t === dlg || t.closest('#pp-plan [data-close]')) dlg.close();
