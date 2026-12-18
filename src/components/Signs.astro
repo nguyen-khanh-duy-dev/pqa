@@ -1,0 +1,15 @@
+---
+import Title from './Title.astro';
+import Media from './Media.astro';
+import { CONTENT as c } from '../types';
+const s = c.signs;
+---
+<section aria-labelledby="signs-t">
+  <Title text={s.title} id="signs-t" />
+  <Media src={s.image} alt={s.alt} />
+  <ul class="checks">{s.items.map((t) => <li>{t}</li>)}</ul>
+  <p class="end">{s.closing}</p>
+</section>
+<style>
+  .end{margin:14px 0 0;font-weight:700;color:var(--green-dark);text-align:center}
+</style>

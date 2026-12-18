@@ -1,14 +1,25 @@
 ---
-import Media from './Media.astro';
+import Title from './Title.astro';
 import { CONTENT as c } from '../types';
 const p = c.product;
 ---
 <section aria-labelledby="prod-t">
-  <h2 class="benefit" id="prod-t">{p.benefit}</h2>
-  <Media src={p.image} alt={`Chai và hộp ${p.name}`} label={p.label} fit="contain" />
-  <h3 class="t-h3">Đối tượng sử dụng</h3>
-  <ul class="checks">{p.targetUsers.map((t) => <li>{t}</li>)}</ul>
+  <Title text={p.fitTitle} id="prod-t" />
+  <div class="card fit">
+    <h3>Dùng cho</h3>
+    <ul>{p.targetUsers.map((t) => <li>{t}</li>)}</ul>
+  </div>
+  <div class="card fit no">
+    <h3>Không dùng cho</h3>
+    <ul>{p.contraindications.map((t) => <li>{t}</li>)}</ul>
+  </div>
+  <p class="safe">{p.safetyNote}</p>
 </section>
 <style>
-  .benefit{font-size:24px;line-height:1.4;font-weight:700;color:var(--red-sub);text-align:center;margin:0 0 16px}
+  .fit{background:#fff!important;border:2px solid var(--green-check)}
+  .no{border-color:var(--red-price)}
+  h3{margin:0 0 8px;font-size:19px;line-height:1.4;color:var(--green-dark)}
+  .no h3{color:#B31414}
+  ul{margin:0;padding-left:20px;font-size:17px}
+  .safe{margin:0;font-size:15px;color:#444}
 </style>

@@ -1,51 +1,25 @@
 ---
-import Media from './Media.astro';
-import { CONTENT as c } from '../types';
-const i = c.companyInfo, k = c.contact;
-const svg = (p: string) => `<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const ICONS = {
-  // tiền mặt: thanh toán khi nhận hàng
-  cash: svg('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>'),
-  // hộp hàng + dấu tích: kiểm tra hàng
-  box: svg('<path d="M21 8l-9-5-9 5v8l9 5 4-2.2"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="M16 18l2 2 4-4"/>'),
-  // tai nghe: tư vấn
-  phone: svg('<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 01-3 2h-3"/>'),
-};
-const pickIcon = (t: string) => {
-  const s = t.toLowerCase();
-  if (s.includes('tư vấn') || s.includes('giải đáp')) return ICONS.phone;
-  if (s.includes('kiểm tra')) return ICONS.box;
-  return ICONS.cash;
-};
+import { CONTENT as c, phoneText } from '../types';
+const i = c.companyInfo, k = c.contact, p = c.product, a = c.addOnProduct;
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 ---
 <footer class="ft">
-  <p class="name">{c.product.name}</p>
-  <p><b>{i.name}</b></p>
+  <p><b class="name">{i.name}</b></p>
   <p>Trụ sở: {i.address}</p>
   <p>Văn phòng Hà Nội: {i.hanoiOffice}</p>
-  <p>Tư vấn: <a href={`tel:${k.hotline}`} data-contact="call">{k.hotline}</a> · Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zalo}</a></p>
-  {c.map.image && <a class="map" href={c.map.link} target="_blank" rel="noopener" aria-label="Mở bản đồ Google Maps">
-    <Media src={c.map.image} alt="Bản đồ đường đến Dược phẩm PQA" ratio="16:9" label={c.map.label} />
-  </a>}
-  <h2 class="ct">Chúng tôi cam kết</h2>
-  <ul class="cards">
-    {c.commitCards.map((cc) => (
-      <li>{cc.icon ? <img src={cc.icon} alt="" width="48" height="36" loading="lazy" /> : <span class="ico" aria-hidden="true" set:html={pickIcon(cc.text)} />}<b>{cc.text}</b></li>
-    ))}
-  </ul>
+  <p>Tư vấn: <a href={`tel:${k.hotline}`} data-contact="call">{phoneText(k.hotline)}</a> · Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{phoneText(k.zalo)}</a></p>
+  <div class="reg">
+    <p>Siro PQA Hen Suyễn: {p.registration} · {p.xnqc}</p>
+    <p>{a.name}: {a.registration} · {a.xnqc}</p>
+    <p>Siro PQA Hen Suyễn không dùng cho {p.contraindications.map(lower).join(', ')}. Đọc kỹ hướng dẫn sử dụng trước khi dùng.</p>
+  </div>
+  <p class="warn">Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</p>
 </footer>
 <style>
-  .ft{background:var(--green-dark);color:#fff;padding:28px 16px 8px;font-size:17px;line-height:26px}
-  .ft p{margin:0 0 6px}
-  .ft b{color:#fff}
-  .ft a{color:#fff}
-  .name{font-family:var(--f-brand);font-size:28px;line-height:1.2;color:var(--yellow-title)!important;margin-bottom:12px!important}
-  .map{display:block;margin-top:14px}
-  .map :global(figcaption){color:#DDE8DD}
-  .ct{font-size:24px;font-weight:700;text-transform:uppercase;text-align:center;color:var(--yellow-title);margin:18px 0 12px}
-  .cards{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .cards li{background:#fff;border-radius:6px;padding:10px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
-  .cards img{width:48px;height:36px;object-fit:cover;border-radius:4px}
-  .ico{display:flex;width:36px;height:36px;color:var(--green-dark)}
-  .cards b{color:#000;font-size:14px;line-height:1.3}
+  .ft{background:#F3F8F3;color:#333;padding:24px 20px;font-size:15px;line-height:1.6}
+  .ft p{margin:0}
+  .name{color:var(--green-dark)}
+  .ft a{color:inherit;font-weight:700;white-space:nowrap}
+  .reg{margin-top:10px;font-size:13px;color:#555}
+  .ft .warn{margin-top:8px;font-size:14px;font-weight:700;color:#B31414}
 </style>

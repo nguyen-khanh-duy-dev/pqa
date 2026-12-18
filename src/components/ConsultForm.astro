@@ -1,9 +1,13 @@
 ---
-import { CONTENT as c } from '../types';
+import Title from './Title.astro';
+import { CONTENT as c, vnd } from '../types';
+const f = c.consultForm, p = c.packages;
+// Ô "Gói quan tâm" mặc định là "Chưa chắc": khách không chọn thì không bị ghi nhầm là đặt gói
 ---
 <section class="cf" id="tu-van" aria-labelledby="cf-t">
-  <form class="card" data-lead-form data-source="form-cuoi" novalidate>
-    <h2 id="cf-t">{c.consultForm.title}</h2>
+  <Title text={f.title} id="cf-t" />
+  <p class="intro">{f.intro}</p>
+  <form data-lead-form data-source="form-cuoi" novalidate>
     <div class="fld">
       <label for="cf-name">Họ và tên</label>
       <input class="inp" id="cf-name" name="name" type="text" autocomplete="name" maxlength="60" required />
@@ -14,12 +18,25 @@ import { CONTENT as c } from '../types';
       <input class="inp" id="cf-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required />
       <p class="err" data-err="phone"></p>
     </div>
+    <div class="fld">
+      <label for="cf-pkg">{f.pkgLabel}</label>
+      <select class="inp" id="cf-pkg" name="pkg">
+        {p.plans.map((pl) => <option value={pl.id} data-price={pl.price}>{pl.label} – {vnd(pl.price)}</option>)}
+        {p.bottles.map((b) => <option value={`${b.id}-x1`} data-price={b.price}>{b.label} – {vnd(b.price)}</option>)}
+        <option value="" selected>{f.unsure}</option>
+      </select>
+    </div>
     <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-    <button class="btn-red pulse" type="submit" data-submit>{c.consultForm.submit}</button>
+    <button class="cta" type="submit" data-submit>{f.submit}</button>
   </form>
+  <p class="note">{f.note}</p>
 </section>
 <style>
-  .cf{background:var(--green-dark);padding-top:8px;padding-bottom:28px}
-  .card{background:#fff;border-radius:10px;padding:18px 16px}
-  h2{font-size:24px;line-height:1.25;font-weight:700;text-transform:uppercase;text-align:center;color:var(--green-title);margin:0 0 14px}
+  .cf{background:var(--green-dark)!important;color:#fff}
+  .cf :global(.t-sec){color:var(--yellow-title)}
+  .intro{font-size:17px;text-align:center;margin:0 0 16px}
+  .fld > label{font-size:16px!important;font-weight:400!important}
+  .inp{min-height:48px;border-radius:8px;font-size:18px}
+  .err{color:#FFD9D9}
+  .note{margin:12px 0 0;font-size:14px;color:#D7EAD7;text-align:center}
 </style>

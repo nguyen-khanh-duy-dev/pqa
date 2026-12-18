@@ -1,0 +1,13 @@
+---
+/** Danh sách thẻ: tiêu đề đậm xanh + 1 dòng chữ */
+interface Props { items: { title: string; text: string }[] }
+const { items } = Astro.props;
+---
+<ul class="cards">
+  {items.map((i) => <li class="card"><b>{i.title}</b><span>{i.text}</span></li>)}
+</ul>
+<style>
+  .cards{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .card{margin:0}
+  span{display:block;font-size:17px}
+</style>

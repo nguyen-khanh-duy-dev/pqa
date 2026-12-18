@@ -4,18 +4,21 @@ import { CONTENT as c, vnd } from '../types';
 const h = c.hero;
 ---
 <section class="hero">
-  <h1 class="t-brand">{h.title}</h1>
-  <p class="t-sub">{h.audienceLine}</p>
-  <ul class="checks">{h.checks.map((t) => <li>{t}</li>)}</ul>
+  <p class="kick">{h.kicker}</p>
+  <h1>{h.title}</h1>
+  <p class="aud">{h.audienceLine}</p>
   <Media src={h.image} alt={`Hộp và chai ${c.product.name}`} label={h.label} fit="contain" eager class="hero-img" />
-  <ul class="prices">
-    {h.prices.map((p) => (<li><span>{p.label}:</span> <span class="price">{vnd(p.price)}</span></li>))}
-  </ul>
-  <a class="cta pulse" href="#tu-van">{h.cta}</a>
+  <ul class="checks">{h.checks.map((t) => <li>{t}</li>)}</ul>
+  {h.prices.map((p) => <p class="pr">{p.label}: <b>{vnd(p.price)}</b></p>)}
+  <a class="cta" href="#tu-van">{h.cta}</a>
 </section>
 <style>
-  .hero{background:linear-gradient(180deg,#EAF5E6 0,#fff 70%);padding-top:20px}
+  .hero{background:#F3F8F3;text-align:center;padding-top:24px}
+  .kick{margin:0 0 8px;font-size:16px;font-weight:700;color:var(--green-dark);text-transform:uppercase}
+  h1{margin:0 0 10px;font:400 32px/1.15 var(--f-brand);color:var(--green-dark)}
+  .aud{margin:0 0 16px;font-size:15px;font-weight:700;color:var(--green-title);text-transform:uppercase}
   .hero :global(.hero-img img){background:transparent}
-  .prices{list-style:none;padding:0;margin:0;text-align:center}
-  .prices li{padding:2px 0}
+  .checks{text-align:left}
+  .pr{margin:12px 0 16px;font-size:20px}
+  .pr b{color:var(--red-price);font-size:26px;line-height:1.2}
 </style>

@@ -1,6 +1,6 @@
 ---
 import Popup from './Popup.astro';
-import { CONTENT as c, vnd, bottleId, MAX_QTY } from '../types';
+import { CONTENT as c, vnd, MAX_QTY } from '../types';
 const p = c.packages;
 ---
 <Popup id="pp-plan" title="Đặt liệu trình">
@@ -16,10 +16,10 @@ const p = c.packages;
       ))}
       {p.bottles.map((b) => (
         <label class="opt-row">
-          <input type="radio" name="pkg" value={bottleId(b.label)} data-price={b.price} data-retail="1" />
-          <span><b>Mua lẻ {b.label.toLowerCase()} – {vnd(b.price)}/chai</b>
+          <input type="radio" name="pkg" value={b.id} data-price={b.price} data-retail="1" />
+          <span><b>Mua lẻ {b.label.replace(/^Chai/, 'chai')} – {vnd(b.price)}/{b.unit}</b>
             <small class="q">Số lượng
-              <select name="qty" aria-label="Số lượng chai">
+              <select name="qty" aria-label={`Số lượng ${b.unit}`}>
                 {Array.from({ length: MAX_QTY }, (_, k) => <option value={k + 1}>{k + 1}</option>)}
               </select>
             </small>

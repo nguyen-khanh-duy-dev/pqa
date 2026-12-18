@@ -57,6 +57,8 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
 
     // Popup liệu trình: radio "pkg" (mã gói, hoặc mã mua lẻ cần ghép số lượng) + ô "qty"
     const pkgInput = form.querySelector<HTMLInputElement>('input[name=pkg]:checked');
+    // Form cuối trang: ô chọn "Gói quan tâm" (value rỗng = chưa chắc)
+    const pkgOpt = form.querySelector<HTMLSelectElement>('select[name=pkg]')?.selectedOptions[0];
     let pkg = '';
     let value = 0;
     if (pkgInput) {
@@ -65,6 +67,9 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
       const qty = Math.min(10, Math.max(1, Number(sel?.value || 1)));
       pkg = pkgInput.dataset.retail ? `${pkgInput.value}-x${qty}` : pkgInput.value;
       value = Number(pkgInput.dataset.price || 0) * (pkgInput.dataset.retail ? qty : 1);
+    } else if (pkgOpt?.value) {
+      pkg = pkgOpt.value;
+      value = Number(pkgOpt.dataset.price || 0);
     }
 
     // Đã gửi đúng tên + SĐT + gói này rồi → không tạo lead trùng; nếu lần trước còn kẹt thì gửi lại

@@ -18,8 +18,7 @@
     "checks": [
       "Giúp giải cảm hàn, hóa thấp",
       "Thông phế, bình suyễn",
-      "Hỗ trợ thông thoáng đường thở cho người hen suyễn",
-      "8 vị dược liệu từ bài thuốc Định Suyễn Thang"
+      "Hỗ trợ thông thoáng đường thở cho người hen suyễn"
     ],
     "prices": [
       {
@@ -28,43 +27,76 @@
       }
     ],
     "priceFrom": 287000,
-    "cta": "Gọi tư vấn ngay"
+    "cta": "Nhận tư vấn miễn phí",
+    "kicker": "Khó thở, khò khè mỗi lần thời tiết thay đổi?"
   },
   "signs": {
-    "title": "Bạn hoặc bố mẹ có hay gặp?",
+    "title": "Bạn có đang sống chung với những cơn khó thở?",
+    "image": "hen-suyen/duong-tho.jpg",
+    "alt": "Đường thở bình thường và đường thở ở người bị hen suyễn",
     "items": [
-      "Khó thở, hụt hơi khi đi bộ hay leo cầu thang",
-      "Thở khò khè, nhất là khi trời trở lạnh",
-      "Đêm khó thở, phải ngồi dậy cho dễ chịu"
+      "Khó thở, thở khò khè",
+      "Khó thở hơn mỗi khi gắng sức",
+      "Ho dai dẳng",
+      "Khó thở về đêm, ngủ không ngon giấc",
+      "Luôn lo lắng vì bệnh"
     ],
-    "itemsNote": "Chỉ giữ biểu hiện nằm trong đối tượng sử dụng: khó thở, thở khò khè, hen suyễn, hen phế quản, viêm phế quản mạn tính, COPD"
+    "closing": "Nếu bạn thấy mình trong vài dòng trên, những phần dưới đây là dành cho bạn."
   },
   "dailyImpact": {
     "title": "Những việc nhỏ cũng thành khó",
-    "items": [
-      "Giấc ngủ chập chờn, ban ngày mệt mỏi",
-      "Ngại đi xa, ngại đi chơi cùng con cháu",
-      "Lo lắng mỗi lần thời tiết thay đổi"
+    "image": "hen-suyen/nhung-viec-nho.png",
+    "alt": "Minh họa: giấc ngủ chập chờn, ngại đi xa, lo khi trời trở",
+    "cards": [
+      {
+        "title": "Giấc ngủ chập chờn",
+        "text": "Ban ngày mệt mỏi"
+      },
+      {
+        "title": "Ngại đi xa",
+        "text": "Ngại đi chơi cùng con cháu"
+      },
+      {
+        "title": "Lo khi trời trở",
+        "text": "Lo lắng mỗi lần thời tiết thay đổi"
+      }
     ]
   },
-  "banners": [
-    {
-      "image": "banner-2-giai-thuong.jpg",
-      "alt": "Công ty Cổ phần Dược phẩm PQA – Tự hào tinh hoa y học cổ truyền",
-      "label": ""
-    },
-    {
-      "image": "danh-hieu.jpeg",
-      "alt": "Các danh hiệu và chứng nhận của Dược phẩm PQA",
-      "label": ""
+  "education": {
+    "title": "Hen suyễn dưới góc nhìn Đông y",
+    "body": "Theo Đông y, hen suyễn có liên quan tới ba tạng **Phế, Tỳ, Thận** và các yếu tố bên ngoài.",
+    "cards": [
+      {
+        "title": "Ngoại tà",
+        "text": "Phong hàn, phong nhiệt phạm vào Phế."
+      },
+      {
+        "title": "Phế khí suy",
+        "text": "Phế rối loạn gây khó thở."
+      },
+      {
+        "title": "Tỳ hư",
+        "text": "Tỳ hư sinh đàm thấp, ứ đọng tại Phế."
+      },
+      {
+        "title": "Thận hư",
+        "text": "Thận hư không nhuận được Phế, không nạp được khí."
+      }
+    ],
+    "principle": {
+      "title": "Nguyên tắc theo Đông y",
+      "body": "Đông y hướng tới **giải cảm hàn, thông phế, bình suyễn**. Bài thuốc cổ phương Định Suyễn Thang được xây dựng theo nguyên tắc này."
     }
-  ],
+  },
   "tradition": {
-    "title": "Từ bài thuốc Định Suyễn Thang",
-    "body": "Siro PQA Dùng Cho Người Hen Suyễn được bào chế dựa trên bài thuốc cổ phương Định Suyễn Thang, kết hợp 8 vị dược liệu truyền thống, sản xuất tại nhà máy đạt chuẩn GMP-WHO của Dược phẩm PQA.",
-    "image": "",
-    "label": "Ảnh dược liệu (tô tử, hạnh nhân…) – 4:3",
-    "imageNote": "Ảnh dược liệu cũ có chữ gán tác dụng cho từng vị – không dùng. Cần ảnh dược liệu khô không kèm chữ tác dụng"
+    "title": "Từ bài thuốc cổ phương Định Suyễn Thang",
+    "body": "Siro PQA Dùng Cho Người Hen Suyễn kết hợp 8 vị dược liệu truyền thống, sản xuất tại nhà máy đạt chuẩn GMP-WHO của Dược phẩm PQA.",
+    "image": "hen-suyen/dinh-suyen-thang-8-vi.png",
+    "alt": "Định Suyễn Thang, 8 vị cho 250ml: Hạnh nhân 42,0g; Hoàng cầm 28,8g; Tô tử 24,0g; Khoản đông hoa 24,0g; Tang bạch bì 24,0g; Hậu phác 19,2g; Cam thảo 9,6g; Chích thảo 9,6g",
+    "story": {
+      "title": "Câu chuyện vị Tô tử",
+      "text": "Tô tử là một trong 8 vị dược liệu của Định Suyễn Thang. Theo Đông y, Tô tử có tác dụng trừ đờm."
+    }
   },
   "product": {
     "name": "Siro PQA Dùng Cho Người Hen Suyễn",
@@ -85,88 +117,58 @@
       "Người mẫn cảm với bất kỳ thành phần nào của sản phẩm"
     ],
     "image": "san-pham-2.jpg",
-    "label": "Ảnh chai và hộp – 1:1"
-  },
-  "whyChoose": {
-    "heading": "Siro PQA",
-    "title": "Lý do bạn nên chọn",
-    "items": [
-      "Bào chế dựa trên bài thuốc cổ phương Định Suyễn Thang",
-      "Sản xuất tại nhà máy đạt chuẩn GMP-WHO, kiểm nghiệm tại phòng thí nghiệm GLP",
-      "Kết hợp 8 vị dược liệu truyền thống"
-    ],
-    "itemsNote": "Ghép từ tradition.body và factory.body – không thêm công dụng mới"
-  },
-  "ingredients": {
-    "title": "Thành phần cho 250ml",
-    "items": [
-      {
-        "name": "Hạnh nhân",
-        "amount": "42,0g"
-      },
-      {
-        "name": "Hoàng cầm",
-        "amount": "28,8g"
-      },
-      {
-        "name": "Tô tử",
-        "amount": "24,0g"
-      },
-      {
-        "name": "Khoản đông hoa",
-        "amount": "24,0g"
-      },
-      {
-        "name": "Tang bạch bì",
-        "amount": "24,0g"
-      },
-      {
-        "name": "Hậu phác",
-        "amount": "19,2g"
-      },
-      {
-        "name": "Cam thảo",
-        "amount": "9,6g"
-      },
-      {
-        "name": "Chích thảo",
-        "amount": "9,6g"
-      }
-    ],
-    "image": "",
-    "label": "Ảnh mặt sau hộp (bảng thành phần) – 4:3",
-    "imageNote": "Chưa có ảnh mặt sau hộp (bảng thành phần)"
+    "label": "Ảnh chai và hộp – 1:1",
+    "fitTitle": "Sản phẩm có hợp với bạn không?",
+    "safetyNote": "Đang dùng thuốc bác sĩ kê: tiếp tục điều trị theo chỉ định, hỏi ý kiến bác sĩ trước khi dùng kèm."
   },
   "howToUse": {
     "title": "Cách dùng cho người lớn",
     "steps": [
       "Ngày uống 3 lần, mỗi lần 20ml",
-      "Nếu khó thở về đêm, uống thêm 1 lần trước khi đi ngủ",
-      "Lắc đều trước khi dùng"
-    ],
-    "course": "Mỗi đợt dùng 3 tháng. Người bị lâu năm có thể dùng 2–3 đợt.",
-    "notes": [
-      "Dùng hết trong vòng 4 tuần sau khi mở nắp",
-      "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp",
-      "Hạn dùng 3 năm kể từ ngày sản xuất",
-      "Đang dùng thuốc bác sĩ kê: tiếp tục điều trị theo chỉ định, hỏi ý kiến bác sĩ trước khi dùng kèm"
+      "Khó thở về đêm: uống thêm 1 lần trước khi ngủ",
+      "Lắc đều trước khi dùng; dùng hết trong 4 tuần sau khi mở nắp"
     ],
     "usageNote": "Liều 20ml × 3 lần = 60ml/ngày → chai 250ml dùng khoảng 4 ngày; 1 tháng cần khoảng 8 chai"
   },
-  "courseSteps": {
-    "title": "Dùng đủ đợt 3 tháng",
-    "steps": [
+  "roadmap": {
+    "title": "Lộ trình 1 đợt – 3 tháng",
+    "subtitle": "3 giai đoạn, từ ngày đầu tới khi dùng đủ đợt",
+    "stages": [
       {
-        "label": "Tuần đầu",
-        "text": "Uống đúng liều 20ml × 3 lần/ngày, thêm 1 lần trước khi ngủ nếu khó thở về đêm. Lắc đều trước khi dùng."
+        "bar": "Tuần đầu",
+        "label": "Giai đoạn 1 · Tuần đầu",
+        "title": "Bắt đầu đúng liều",
+        "image": "hen-suyen/lo-trinh-1-dung-lieu.jpg",
+        "alt": "Liều dùng 20ml × 3 lần/ngày",
+        "items": [
+          "Uống 20ml × 3 lần/ngày",
+          "Khó thở về đêm: uống thêm 1 lần trước khi ngủ",
+          "Lắc đều trước khi dùng"
+        ]
       },
       {
-        "label": "Trong đợt dùng",
-        "text": "Tư vấn viên PQA gọi hỏi thăm, hướng dẫn cách dùng và lưu ý khi thời tiết thay đổi."
+        "bar": "Trong đợt",
+        "label": "Giai đoạn 2 · Trong đợt dùng",
+        "title": "Có tư vấn viên đồng hành",
+        "image": "hen-suyen/lo-trinh-2-tu-van.png",
+        "alt": "Tư vấn viên PQA gọi hỏi thăm",
+        "items": [
+          "Tư vấn viên PQA gọi hỏi thăm",
+          "Hướng dẫn cách dùng",
+          "Nhắc lưu ý khi thời tiết thay đổi"
+        ]
       },
       {
-        "label": "Đủ 3 tháng",
-        "text": "Dùng đều đặn theo hướng dẫn của nhà sản xuất. Tiếp tục điều trị theo chỉ định và tái khám đúng hẹn."
+        "bar": "Đủ 3 tháng",
+        "label": "Giai đoạn 3 · Đủ 3 tháng",
+        "title": "Dùng đủ một đợt",
+        "image": "hen-suyen/lo-trinh-3-du-dot.png",
+        "alt": "1 đợt bằng 3 tháng",
+        "items": [
+          "Dùng đều đặn, liên tục 3 tháng theo hướng dẫn của nhà sản xuất",
+          "Người hen nhiều năm nên dùng 2–3 đợt",
+          "Tiếp tục điều trị theo chỉ định và tái khám đúng hẹn"
+        ]
       }
     ]
   },
@@ -174,12 +176,24 @@
     "title": "Giá sản phẩm",
     "bottles": [
       {
+        "id": "le-250ml",
         "label": "Chai 250ml",
-        "price": 287000
+        "name": "Siro PQA Hen Suyễn",
+        "spec": "chai 250ml",
+        "unit": "chai",
+        "price": 287000,
+        "image": "san-pham-2.jpg",
+        "alt": "Siro PQA Dùng Cho Người Hen Suyễn 250ml"
       },
       {
-        "label": "Chai 125ml",
-        "price": 144000
+        "id": "thap-toan",
+        "label": "Thập Toàn Đại Bổ",
+        "name": "PQA Thập Toàn Đại Bổ",
+        "spec": "hộp 30 viên",
+        "unit": "hộp",
+        "price": 221000,
+        "image": "thap-toan-dai-bo-768x768.jpg",
+        "alt": "PQA Thập Toàn Đại Bổ hộp 30 viên"
       }
     ],
     "plansTitle": "Liệu trình khuyên dùng",
@@ -193,21 +207,27 @@
             "short": "PQA Hen Suyễn 250ml",
             "qty": 4,
             "unitPrice": 287000,
-            "image": "san-pham-2.jpg"
+            "image": "san-pham-2.jpg",
+            "unit": "chai"
           },
           {
             "name": "PQA Thập Toàn Đại Bổ (hộp 30 viên)",
             "short": "PQA Thập Toàn Đại Bổ",
             "qty": 1,
             "unitPrice": 221000,
-            "image": "thap-toan-dai-bo-768x768.jpg"
+            "image": "thap-toan-dai-bo-768x768.jpg",
+            "unit": "hộp"
           }
         ],
         "price": 1369000,
-        "note": "4 chai siro dùng khoảng 16 ngày theo liều người lớn 20ml × 3 lần/ngày."
+        "note": "4 chai dùng khoảng 16 ngày theo liều người lớn"
       }
     ],
-    "plansFootnote": "Tư vấn viên sẽ gọi lại hỏi tình trạng, bệnh nền và hướng dẫn cách dùng phù hợp."
+    "addOnNote": "PQA Thập Toàn Đại Bổ không dùng cho phụ nữ có thai, người mẫn cảm với bất kỳ thành phần nào của sản phẩm.",
+    "commits": [
+      "Thanh toán khi nhận hàng",
+      "Được kiểm tra hàng trước khi thanh toán"
+    ]
   },
   "callBox": {
     "title": "Cần tư vấn cách dùng?",
@@ -215,47 +235,27 @@
     "phone": "0367352792"
   },
   "certificates": {
-    "title": "Giấy chứng nhận",
+    "title": "Chứng nhận & nhà máy",
     "items": [
       {
-        "image": "cn-attp.jpg",
-        "alt": "Giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm – đạt GMP thực phẩm bảo vệ sức khỏe",
-        "label": "Chứng nhận ATTP – GMP"
+        "image": "hen-suyen/cn-attp.jpg",
+        "alt": "Giấy chứng nhận ATTP – GMP",
+        "label": "ATTP – GMP"
       },
       {
-        "image": "san-pham.jpg",
-        "alt": "Giấy chứng nhận đạt tiêu chuẩn Thực hành tốt sản xuất thuốc (GMP) và các chứng nhận kèm theo",
-        "label": "Chứng nhận GMP-WHO"
+        "image": "hen-suyen/cn-gmp.jpg",
+        "alt": "Giấy chứng nhận GMP-WHO",
+        "label": "GMP-WHO"
       },
       {
-        "image": "cn-xnqc.jpg",
-        "alt": "Giấy xác nhận nội dung quảng cáo 00227/2019/ATTP-XNQC",
-        "label": "Giấy XNQC 00227/2019"
+        "image": "hen-suyen/cn-xnqc.jpg",
+        "alt": "Giấy xác nhận nội dung quảng cáo XNQC 00227/2019",
+        "label": "XNQC 00227/2019"
       }
-    ]
-  },
-  "factory": {
-    "title": "Sản xuất tại nhà máy đạt chuẩn GMP-WHO",
-    "body": "Sản phẩm được sản xuất tại nhà máy GMP-WHO, kiểm nghiệm tại phòng thí nghiệm GLP và bảo quản tại kho GSP của Dược phẩm PQA.",
-    "video": {
-      "youtubeId": "",
-      "cover": "nha-may.jpg",
-      "label": "Video quy trình sản xuất – 16:9"
-    },
-    "images": [
-      {
-        "image": "kho-gsp.jpg",
-        "alt": "Kho bảo quản đạt chuẩn GSP của Dược phẩm PQA"
-      }
-    ]
-  },
-  "company": {
-    "title": "Về Dược phẩm PQA",
-    "body": "Công ty Cổ phần Dược phẩm PQA thành lập năm 2011, nghiên cứu và sản xuất sản phẩm từ dược liệu. Bài thuốc được Cục Sở hữu trí tuệ bảo hộ độc quyền.",
-    "video": {
-      "youtubeId": "",
-      "cover": "nha-may-2.jpg",
-      "label": "Video giới thiệu công ty – 16:9"
+    ],
+    "factory": {
+      "image": "hen-suyen/nha-may.jpg",
+      "alt": "Nhà máy đạt chuẩn GMP-WHO của Dược phẩm PQA"
     },
     "stats": [
       {
@@ -270,36 +270,16 @@
         "value": "4.900+",
         "label": "Nhà thuốc"
       }
-    ]
-  },
-  "awards": {
-    "title": "Giải thưởng",
-    "items": [
-      {
-        "name": "Giải thưởng Lê Hữu Trác",
-        "image": "giai-1.jpg"
-      },
-      {
-        "name": "Top 10 thương hiệu đông dược nổi tiếng",
-        "image": "giai-2.jpg"
-      },
-      {
-        "name": "Top 20 Sản phẩm chất lượng vàng 2022",
-        "image": "giai-3.jpg"
-      },
-      {
-        "name": "Thương hiệu vàng",
-        "image": "giai-4-thuong-hieu-vang.jpg"
-      },
-      {
-        "name": "Sản phẩm chất lượng vàng",
-        "image": "giai-5-san-pham-vang.jpg"
-      }
-    ]
+    ],
+    "awards": {
+      "image": "hen-suyen/giai-thuong.jpg",
+      "alt": "Giải thưởng của Dược phẩm PQA",
+      "text": "Giải thưởng Lê Hữu Trác · Top 10 thương hiệu đông dược nổi tiếng · Sản phẩm vàng – Thương hiệu vàng"
+    }
   },
   "feedback": {
-    "enabled": true,
-    "title": "Đánh giá của khách hàng",
+    "enabled": false,
+    "title": "Chia sẻ của người đã dùng",
     "items": [
       {
         "displayName": "[Tên viết tắt, VD: Chú T. – Nam Định]",
@@ -312,7 +292,7 @@
         "approvedDate": ""
       }
     ],
-    "_note": "Mỗi mục chỉ hiện khi enabled=true, consent=true và có approvedBy + approvedDate. Ghi đúng nguyên văn lời khách, không thêm lời về công dụng.",
+    "_note": "Mỗi mục chỉ hiện khi enabled=true, consent=true và có approvedBy + approvedDate. Ghi đúng nguyên văn lời khách, không thêm lời về công dụng. Đang tắt (18/12/2026): video chưa được pháp chế duyệt. Duyệt xong thì sửa approvedBy + approvedDate rồi đặt enabled=true.",
     "videos": [
       {
         "title": "Chú Bình chia sẻ trải nghiệm dùng Siro PQA",
@@ -335,26 +315,8 @@
         "approvedBy": "Chủ trang gửi link (kênh YouTube chính thức PQA) – chờ pháp chế xác nhận",
         "approvedDate": "2026-12-17"
       }
-    ]
-  },
-  "commitCards": [
-    {
-      "icon": "",
-      "text": "Thanh toán khi nhận hàng"
-    },
-    {
-      "icon": "",
-      "text": "Được kiểm tra hàng trước khi thanh toán"
-    },
-    {
-      "icon": "",
-      "text": "Tư vấn: 0367352792 giải đáp thắc mắc"
-    }
-  ],
-  "map": {
-    "image": "",
-    "label": "",
-    "link": "https://maps.google.com/?q=Dược+phẩm+PQA+Trường+Thi+Ninh+Bình"
+    ],
+    "disclaimer": "Chia sẻ trải nghiệm cá nhân. Hiệu quả có thể khác nhau tùy cơ địa mỗi người."
   },
   "commitment": {
     "title": "Mua hàng yên tâm",
@@ -368,24 +330,36 @@
   },
   "consultForm": {
     "title": "Để lại số điện thoại để được tư vấn",
-    "submit": "Gửi yêu cầu tư vấn"
+    "intro": "Mua cho bố mẹ? Cứ để lại số của bạn, tư vấn viên sẽ hướng dẫn cách dùng cho bố mẹ.",
+    "pkgLabel": "Gói quan tâm",
+    "unsure": "Chưa chắc, cần tư vấn",
+    "submit": "Gửi yêu cầu tư vấn",
+    "note": "Tư vấn viên sẽ gọi lại hỏi tình trạng, bệnh nền và hướng dẫn cách dùng phù hợp."
   },
   "faq": [
     {
-      "q": "Giá bao nhiêu?",
-      "a": "Chai 250ml giá 287.000đ. Giá các gói xem ở phần Giá sản phẩm."
+      "q": "Người cao huyết áp dùng được không?",
+      "a": "Không. Sản phẩm không dùng cho người cao huyết áp, phụ nữ có thai và người mẫn cảm với thành phần."
+    },
+    {
+      "q": "Đang dùng thuốc bác sĩ có dùng kèm được không?",
+      "a": "Tiếp tục dùng thuốc theo chỉ định và hỏi ý kiến bác sĩ trước khi dùng kèm."
     },
     {
       "q": "Một chai 250ml dùng được bao lâu?",
-      "a": "Người lớn uống 20ml mỗi lần, ngày 3 lần, nên một chai 250ml dùng được khoảng 4 ngày."
+      "a": "Khoảng 4 ngày theo liều 20ml × 3 lần/ngày."
     },
     {
       "q": "Nên dùng trong bao lâu?",
-      "a": "Mỗi đợt dùng 3 tháng theo hướng dẫn của nhà sản xuất."
+      "a": "Mỗi đợt 3 tháng. Người bị lâu năm có thể dùng 2–3 đợt."
+    },
+    {
+      "q": "Giá bao nhiêu?",
+      "a": "Chai 250ml 287.000đ. Liệu trình nửa tháng (4 chai + 1 hộp Thập Toàn Đại Bổ) 1.369.000đ."
     },
     {
       "q": "Mua ở đâu để đúng hàng chính hãng?",
-      "a": "Đặt tại trang này hoặc gọi tư vấn: 0367352792. Được kiểm tra hàng trước khi thanh toán."
+      "a": "Đặt qua trang này, gọi {hotline} hoặc nhắn Zalo {zalo}. Được kiểm tra hàng trước khi thanh toán."
     }
   ],
   "contact": {
@@ -430,11 +404,15 @@
   "addOnProduct": {
     "name": "PQA Thập Toàn Đại Bổ",
     "_note": "Điền đủ type, xnqc, contraindications theo nhãn/XNQC thì khối pháp lý mới hiện. Chưa đủ: không chạy quảng cáo.",
-    "type": "",
+    "type": "Thực phẩm bảo vệ sức khỏe",
     "spec": "Hộp 30 viên",
     "price": 221000,
-    "xnqc": "",
+    "xnqc": "1276/2021/XNQC-ATTP",
     "benefit": "",
-    "contraindications": []
+    "contraindications": [
+      "Phụ nữ có thai",
+      "Người mẫn cảm với bất kỳ thành phần nào của sản phẩm"
+    ],
+    "registration": "1652/2021/ĐKSP"
   }
 }

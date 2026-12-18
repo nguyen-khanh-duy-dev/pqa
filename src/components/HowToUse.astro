@@ -1,11 +1,44 @@
 ---
+import Title from './Title.astro';
+import Media from './Media.astro';
 import { CONTENT as c } from '../types';
-const h = c.howToUse;
+const h = c.howToUse, r = c.roadmap;
 ---
 <section aria-labelledby="use-t">
-  <h2 class="t-poster center" id="use-t">{h.title}</h2>
+  <Title text={h.title} id="use-t" />
   <ul class="checks">{h.steps.map((t) => <li>{t}</li>)}</ul>
-  <p><b>{h.course}</b></p>
-  <h3 class="t-h3">Lưu ý</h3>
-  <ul class="checks">{h.notes.map((t) => <li>{t}</li>)}</ul>
+  <h3 class="rt">{r.title}</h3>
+  <p class="rs">{r.subtitle}</p>
+  <div class="bar" aria-hidden="true">{r.stages.map((s) => <span>{s.bar}</span>)}</div>
+  <ol class="stages">
+    {r.stages.map((s, i) => (
+      <li>
+        <Media src={s.image} alt={s.alt} />
+        <div class="in">
+          <div class="hd"><span class="n" aria-hidden="true">{i + 1}</span><h4><small>{s.label}</small>{s.title}</h4></div>
+          <ul>{s.items.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </li>
+    ))}
+  </ol>
 </section>
+<style>
+  .rt{margin:24px 0 6px;font-size:22px;line-height:1.3;color:var(--green-dark);text-align:center}
+  .rs{margin:0 0 14px;font-size:16px;color:#333;text-align:center}
+  .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:16px;font-size:14px;font-weight:700;text-align:center;color:#fff}
+  .bar span{padding:8px 4px;background:var(--green-check)}
+  .bar span:first-child{background:var(--green-dark);border-radius:20px 0 0 20px}
+  .bar span:last-child{background:var(--green-title);border-radius:0 20px 20px 0}
+  .stages{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+  .stages > li{position:relative;background:#fff;border:2px solid var(--green-check);border-radius:14px}
+  .stages > li + li::before{content:"";position:absolute;left:50%;bottom:calc(100% + 2px);width:4px;height:22px;margin-left:-2px;background:var(--green-check)}
+  .stages :global(.media){margin:0}
+  .stages :global(.media img){border-radius:12px 12px 0 0}
+  .in{padding:14px 16px 16px}
+  .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--green-dark);color:#fff;font:400 18px/1 var(--f-brand);
+    display:flex;align-items:center;justify-content:center}
+  h4{margin:0;font-size:19px;line-height:1.35;color:var(--green-dark)}
+  h4 small{display:block;font-size:14px;color:var(--green-check);text-transform:uppercase}
+  .in ul{list-style:disc;margin:0;padding-left:20px;font-size:17px}
+</style>

@@ -7,5 +7,13 @@ const t = c.tradition;
 <section aria-labelledby="trad-t">
   <Title text={t.title} id="trad-t" />
   <p>{t.body}</p>
-  <Media src={t.image} alt="Dược liệu trong bài thuốc Định Suyễn Thang" label={t.label} />
+  <p class="use"><b>Công dụng:</b> {c.product.benefit}</p>
+  <Media src={t.image} alt={t.alt} />
+  <div class="card story"><b>{t.story.title}</b><span>{t.story.text}</span></div>
 </section>
+<style>
+  .use{background:var(--green-dark);color:#fff;border-radius:12px;padding:16px;text-align:center;margin:0 0 16px}
+  .use b{color:var(--yellow-title)}
+  .story{background:#FFF9D6!important;margin:0}
+  .story span{display:block;font-size:17px}
+</style>

@@ -1,21 +1,24 @@
 ---
 import Title from './Title.astro';
-import { CONTENT as c } from '../types';
+import { CONTENT as c, phoneText } from '../types';
+const k = c.contact;
+// {hotline} và {zalo} trong câu trả lời → số bấm được, lấy từ contact
+const html = (a: string) => a
+  .replace('{hotline}', `<a href="tel:${k.hotline}" data-contact="call">${phoneText(k.hotline)}</a>`)
+  .replace('{zalo}', `<a href="https://zalo.me/${k.zalo}" target="_blank" rel="noopener" data-contact="zalo">${phoneText(k.zalo)}</a>`);
 ---
 <section aria-labelledby="faq-t">
   <Title text="Câu hỏi thường gặp" id="faq-t" />
   {c.faq.map((f) => (
-    <details>
-      <summary>{f.q}</summary>
-      <p>{f.a}</p>
-    </details>
+    <div class="card">
+      <h3>{f.q}</h3>
+      <p set:html={html(f.a)} />
+    </div>
   ))}
 </section>
 <style>
-  details{border-bottom:1px solid var(--line)}
-  summary{cursor:pointer;padding:12px 36px 12px 0;font-weight:700;list-style:none;position:relative}
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";position:absolute;right:4px;top:8px;font-size:26px;color:var(--green-title)}
-  details[open] summary::after{content:"–"}
-  details p{margin:0 0 12px}
+  .card:last-child{margin-bottom:0}
+  h3{margin:0;font-size:18px;line-height:1.5}
+  p{margin:0;font-size:17px}
+  p :global(a){color:inherit;font-weight:700;white-space:nowrap}
 </style>

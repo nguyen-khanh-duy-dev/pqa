@@ -1,0 +1,16 @@
+---
+import Title from './Title.astro';
+import Cards from './Cards.astro';
+import { CONTENT as c, bold } from '../types';
+const e = c.education;
+---
+<section aria-labelledby="edu-t">
+  <Title text={e.title} id="edu-t" />
+  <p set:html={bold(e.body)} />
+  <Cards items={e.cards} />
+</section>
+<section aria-labelledby="prin-t">
+  <Title text={e.principle.title} id="prin-t" />
+  <p class="last" set:html={bold(e.principle.body)} />
+</section>
+<style>.last{margin:0}</style>

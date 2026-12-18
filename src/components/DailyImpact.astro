@@ -1,13 +1,12 @@
 ---
 import Title from './Title.astro';
+import Media from './Media.astro';
+import Cards from './Cards.astro';
 import { CONTENT as c } from '../types';
 const d = c.dailyImpact;
 ---
 <section aria-labelledby="impact-t">
   <Title text={d.title} id="impact-t" />
-  <ul class="checks">{d.items.map((t) => <li>{t}</li>)}</ul>
-  {(d as any).note && <p class="note"><b>{(d as any).note}</b></p>}
+  <Media src={d.image} alt={d.alt} />
+  <Cards items={d.cards} />
 </section>
-<style>
-  .note{background:var(--soft);border-radius:6px;padding:12px 14px;font-size:18px;line-height:27px;margin:0}
-</style>

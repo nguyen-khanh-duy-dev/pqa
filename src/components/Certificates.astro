@@ -1,31 +1,37 @@
 ---
 import Title from './Title.astro';
 import Media from './Media.astro';
-import VideoFacade from './VideoFacade.astro';
 import { CONTENT as c } from '../types';
-const f = c.factory;
+const t = c.certificates;
 ---
 <section aria-labelledby="cert-t">
-  <Title text="Chứng nhận & nhà máy" id="cert-t" />
-  <h3 class="t-orange center">{c.certificates.title}</h3>
+  <Title text={t.title} id="cert-t" />
   <div class="grid">
-    {c.certificates.items.map((i) => (
+    {t.items.map((i) => (
       <div>
-        <Media src={i.image} alt={i.alt || i.label} ratio="3:4" fit="contain" zoom label={i.label} sizes="140px" />
+        <Media src={i.image} alt={i.alt} ratio="3:4" fit="contain" zoom sizes="140px" />
         <p class="cl">{i.label}</p>
       </div>
     ))}
   </div>
   <p class="zh">Bấm vào giấy chứng nhận để xem ảnh lớn</p>
-  <h3 class="t-orange center">{f.title}</h3>
-  <p>{f.body}</p>
-  <VideoFacade youtubeId={f.video.youtubeId} cover={f.video.cover} label={f.video.label} title="Quy trình sản xuất tại nhà máy PQA" />
-  {(f.images ?? []).map((m) => <Media src={m.image} alt={m.alt} />)}
+  <Media src={t.factory.image} alt={t.factory.alt} />
+  <ul class="stats">
+    {t.stats.map((s) => (<li><strong>{s.value}</strong><span>{s.label}</span></li>))}
+  </ul>
+  <Media src={t.awards.image} alt={t.awards.alt} class="aw" />
+  <p class="awt">{t.awards.text}</p>
 </section>
 <style>
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:6px}
   .grid :global(.media){margin:0 0 4px}
-  .grid :global(figcaption){display:none}
-  .cl{font-size:13px;line-height:17px;text-align:center;margin:0;font-weight:500}
+  .grid :global(.media img){background:#fff;border:1px solid #cfdccf;border-radius:8px}
+  .cl{font-size:13px;line-height:17px;text-align:center;margin:0;color:#333}
   .zh{font-size:13px;color:#5B635E;text-align:center;margin:0 0 14px}
+  .stats{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+  .stats strong{display:block;font:400 24px/1.3 var(--f-brand);color:var(--green-dark)}
+  .stats span{display:block;font-size:14px;line-height:1.3}
+  @media (max-width:380px){.stats strong{font-size:20px}}
+  section :global(.aw){margin-bottom:10px}
+  .awt{font-size:16px;text-align:center;margin:0}
 </style>

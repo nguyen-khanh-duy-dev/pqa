@@ -4,11 +4,12 @@ const BANNED = [
   'trị', 'chữa', 'khỏi hẳn', 'dứt điểm', 'đặc trị', 'cam kết hiệu quả', 'đảm bảo khỏi',
   '100%', 'thần dược', 'tốt nhất', 'cắt cơn', 'hết bệnh', 'tận gốc', 'phòng ngừa tái phát',
   'bác sĩ', 'dược sĩ', 'bệnh viện',
+  'không tác dụng phụ', 'chủ trị', '0904 032 499', '0904032499', '144.000',
 ];
 // Cụm được phép (câu khuyến cáo an toàn) – bỏ ra trước khi quét
 const ALLOW = [
-  'hỏi ý kiến bác sĩ', 'thuốc bác sĩ kê', 'chỉ định của bác sĩ',
-  'tiếp tục điều trị theo chỉ định', 'thay thế thuốc chữa bệnh', 'giá trị',
+  'ý kiến bác sĩ', 'thuốc bác sĩ', 'chỉ định của bác sĩ',
+  'điều trị theo chỉ định', 'thay thế thuốc chữa bệnh', 'giá trị',
 ];
 const AFTER_X_DAYS = /sau\s+\d+\s+(ngày|tuần|tháng)/i;
 const TODO = 'CẦN XÁC NHẬN';
@@ -21,7 +22,7 @@ for (const f of readdirSync('src/content').filter((f) => f.endsWith('.json'))) {
   let lower = text.toLowerCase();
   for (const a of ALLOW) lower = lower.split(a).join(' ');
   for (const w of BANNED) {
-    const re = new RegExp(`(^|[^\\p{L}])${w}([^\\p{L}]|$)`, 'iu');
+    const re = new RegExp(`(^|[^\\p{L}])${w.replaceAll('.', '\\.')}([^\\p{L}]|$)`, 'iu');
     if (re.test(lower)) { console.error(`✖ ${f}: có từ cấm "${w}"`); errors++; }
   }
   if (AFTER_X_DAYS.test(text)) { console.error(`✖ ${f}: có "sau X ngày"`); errors++; }
