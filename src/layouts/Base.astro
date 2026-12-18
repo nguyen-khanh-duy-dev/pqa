@@ -10,6 +10,7 @@ import PopupPlan from '../components/PopupPlan.astro';
 import PopupThanks from '../components/PopupThanks.astro';
 interface Props { title: string; description: string; noindex?: boolean }
 const { title, description, noindex = false } = Astro.props;
+const GA_ID = import.meta.env.PUBLIC_GA_ID;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
@@ -47,6 +48,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script>
       import '../scripts/pixel';
       import '../scripts/form';
+      import '../scripts/ga';
     </script>
+    {GA_ID && (
+      <script is:inline define:vars={{ GA_ID }}>
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){ dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', GA_ID);
+        function loadGA(){
+          if (window.__gaLoaded) return; window.__gaLoaded = true;
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+          document.head.appendChild(s);
+        }
+        window.addEventListener('load', function(){ setTimeout(loadGA, 1500); });
+        ['pointerdown','scroll','keydown'].forEach(function(e){
+          window.addEventListener(e, loadGA, { once: true, passive: true });
+        });
+      </script>
+    )}
   </body>
 </html>
