@@ -9,17 +9,9 @@ const p = c.product;
     <h3>Dùng cho</h3>
     <ul>{p.targetUsers.map((t) => <li>{t}</li>)}</ul>
   </div>
-  <div class="card fit no">
-    <h3>Không dùng cho</h3>
-    <ul>{p.contraindications.map((t) => <li>{t}</li>)}</ul>
-  </div>
-  <p class="safe">{p.safetyNote}</p>
 </section>
 <style>
-  .fit{background:#fff!important;border:2px solid var(--green-check)}
-  .no{border-color:var(--red-price)}
+  .fit{background:#fff!important;border:2px solid var(--green-check);margin:0}
   h3{margin:0 0 8px;font-size:19px;line-height:1.4;color:var(--green-dark)}
-  .no h3{color:#B31414}
   ul{margin:0;padding-left:20px;font-size:17px}
-  .safe{margin:0;font-size:15px;color:#444}
 </style>
