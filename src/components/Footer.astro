@@ -8,12 +8,12 @@ const ICONS = {
   cash: svg('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/>'),
   // hộp hàng + dấu tích: kiểm tra hàng
   box: svg('<path d="M21 8l-9-5-9 5v8l9 5 4-2.2"/><path d="M3 8l9 5 9-5M12 13v8"/><path d="M16 18l2 2 4-4"/>'),
-  // tai nghe: hotline
+  // tai nghe: tư vấn
   phone: svg('<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 01-3 2h-3"/>'),
 };
 const pickIcon = (t: string) => {
   const s = t.toLowerCase();
-  if (s.includes('hotline') || s.includes('giải đáp')) return ICONS.phone;
+  if (s.includes('tư vấn') || s.includes('giải đáp')) return ICONS.phone;
   if (s.includes('kiểm tra')) return ICONS.box;
   return ICONS.cash;
 };
@@ -23,7 +23,7 @@ const pickIcon = (t: string) => {
   <p><b>{i.name}</b></p>
   <p>Trụ sở: {i.address}</p>
   <p>Văn phòng Hà Nội: {i.hanoiOffice}</p>
-  <p>Hotline: <a href={`tel:${k.hotline}`} data-contact="call">{k.hotline}</a> · Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zalo}</a></p>
+  <p>Tư vấn: <a href={`tel:${k.hotline}`} data-contact="call">{k.hotline}</a> · Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zalo}</a></p>
   {c.map.image && <a class="map" href={c.map.link} target="_blank" rel="noopener" aria-label="Mở bản đồ Google Maps">
     <Media src={c.map.image} alt="Bản đồ đường đến Dược phẩm PQA" ratio="16:9" label={c.map.label} />
   </a>}
