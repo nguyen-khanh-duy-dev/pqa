@@ -70,7 +70,8 @@ const p = c.product;
   .qty:has(:focus-visible){outline:3px solid var(--tet-gold);outline-offset:2px}
   #of-qty{width:44px;padding:0;border-radius:0;text-align:center;font-weight:700;appearance:textfield;-moz-appearance:textfield;outline:0}
   #of-qty::-webkit-inner-spin-button,#of-qty::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-  .qty button{flex:none;width:48px;height:50px;border:0;background:var(--tet-cream-2);color:var(--tet-red-dark);font:700 24px/1 var(--f-body);cursor:pointer;touch-action:manipulation}
+  .qty button{flex:none;width:48px;height:50px;border:0;background:var(--tet-cream-2);color:var(--tet-red-dark);font:700 24px/1 var(--f-body);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .qty button:active{filter:brightness(.92)}
   .qty button:disabled{opacity:.45;cursor:default}
   button[type=submit]{width:100%;height:56px;margin-top:20px;border:0;border-radius:999px;background:var(--tet-gold);color:var(--tet-red-dark);font:800 18px/1.2 var(--f-body);cursor:pointer}
   .safe{list-style:none;margin:16px 0 0;padding:12px 14px;border:1px solid var(--tet-gold);border-radius:12px;display:grid;gap:8px;font-size:15px;line-height:1.45}
