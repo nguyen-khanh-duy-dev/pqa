@@ -1,7 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import box from '../../assets/trabinhan/tra-binh-an-hop.png';
-import { TBA as c, vnd } from '../../types';
+import { TBA as c, TBA_OFF, vnd } from '../../types';
 const p = c.product;
 ---
 <div class="fixed-col bar">
@@ -9,6 +9,7 @@ const p = c.product;
   <form data-lead-form data-source="thanh-day" data-order={p.id} data-price={p.price} data-clarity-mask="true" novalidate>
     <div class="pd">
       <Picture src={box} alt="" formats={['avif', 'webp']} width={92} height={Math.round((92 * box.height) / box.width)} densities={[1, 2]} quality={70} loading="lazy" />
+      <span class="off">{TBA_OFF}</span>
       <s>{vnd(p.compareAt)}</s>
       <b>{vnd(p.price)}</b>
     </div>
@@ -27,8 +28,9 @@ const p = c.product;
 <style>
   .bar{bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--tet-red-dark);border-top:2px solid var(--tet-gold)}
   form{display:grid;grid-template-columns:92px minmax(0,1fr) 84px;gap:8px;align-items:center}
-  .pd{display:grid;justify-items:center;text-align:center}
+  .pd{position:relative;display:grid;justify-items:center;text-align:center}
   .pd :global(img){width:92px;height:58px;object-fit:contain;background:var(--tet-cream);border-radius:8px}
+  .off{position:absolute;top:-3px;right:-3px;padding:1px 6px;border-radius:7px;background:var(--tet-gold);color:var(--tet-red-dark);font-size:12px;line-height:1.5;font-weight:800}
   .pd s{margin-top:2px;font-size:12px;line-height:1.3;color:#F3D9D0!important}
   .pd b{font-size:17px;letter-spacing:-.02em;line-height:1.3;font-weight:800;color:var(--tet-gold)!important}
   .in{display:grid;gap:4px}

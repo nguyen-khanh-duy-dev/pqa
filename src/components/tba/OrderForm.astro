@@ -1,5 +1,5 @@
 ---
-import { TBA as c, TBA_MAX_QTY, vnd } from '../../types';
+import { TBA as c, TBA_MAX_QTY, TBA_OFF, vnd } from '../../types';
 const p = c.product;
 ---
 <section class="sec dark" id="dat-hang" data-section="dat-hang" aria-labelledby="dh-t">
@@ -16,7 +16,7 @@ const p = c.product;
     <input id="of-addr" name="address" type="text" autocomplete="street-address" maxlength="200" placeholder="Số nhà, xã/phường, tỉnh/thành" required aria-describedby="of-addr-e" />
     <p class="e" id="of-addr-e" data-err="address"></p>
     <div class="last">
-      <p>Hộp 10 lọ × 20g<br /><s>{vnd(p.compareAt)}</s> <span class="cut">Giảm {vnd(p.saving)}</span><br /><b>{vnd(p.price)}</b></p>
+      <p class="pz">Hộp 10 lọ × 20g<br /><s>{vnd(p.compareAt)}</s><br /><b>{vnd(p.price)}</b><span class="cut">{TBA_OFF}</span></p>
       <div>
         <label for="of-qty">Số hộp</label>
         <input id="of-qty" name="quantity" type="number" inputmode="numeric" min="1" max={TBA_MAX_QTY} step="1" value="1" required aria-describedby="of-qty-e" />
@@ -36,7 +36,8 @@ const p = c.product;
   .e{margin-top:4px!important;font-size:14px;line-height:1.4;color:#FFD9A8}
   .e:empty{display:none}
   .last{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
-  .cut{padding:2px 8px;border-radius:6px;background:var(--tet-gold);color:var(--tet-red-dark);font-size:13px;font-weight:800;white-space:nowrap}
+  .pz{position:relative}
+  .cut{position:absolute;right:0;top:27px;padding:2px 8px;border-radius:8px;background:var(--tet-gold);color:var(--tet-red-dark);font-size:14px;line-height:1.4;font-weight:800}
   .last b{font-size:28px;line-height:1.35;font-weight:800;color:var(--tet-gold)!important}
   .last s{color:#F3D9D0!important;font-size:15px}
   #of-qty{width:92px;text-align:center}
