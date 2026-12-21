@@ -1,29 +1,46 @@
 ---
 // Tài liệu về dược liệu, tách khỏi công dụng sản phẩm. Không ghi lại tít bài báo vì có tên bệnh.
-const docs = [
-  { kind: 'Bài báo khoa học', title: 'The Pharmacological Potential of Rutin', en: true, src: 'Ganeshpurkar A, Saluja AK. Saudi Pharmaceutical Journal, 2017; 25(2): 149–164',
-    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5355559/', go: 'Xem bài báo (tiếng Anh)' },
-  { kind: 'Báo chí', title: 'Bài viết về hoạt chất Rutin', en: false, src: 'Báo Tiền Phong, ngày 24/07/2026',
-    url: 'https://tienphong.vn/rutin-hoat-chat-giup-ngan-ngua-dot-quy-dot-tu-va-benh-alzheimer-post1862155.tpo', go: 'Xem bài viết' },
-];
+import { Picture } from 'astro:assets';
+import Popup from '../Popup.astro';
+import article from '../../assets/trabinhan/bao-tien-phong-bai-viet.png';
 ---
 <section class="sec" data-section="tham-khao" aria-labelledby="tk-t">
   <p class="kick">VỀ DƯỢC LIỆU</p>
   <h2 class="t" id="tk-t">Thông tin tham khảo</h2>
   <p class="note"><b>Các tài liệu dưới đây nói về dược liệu và hoạt chất, không phải công dụng của Trà Bình An.</b> Trà Bình An là thực phẩm, không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh.</p>
-  {docs.map((d) => (
-    <a class="box doc" href={d.url} target="_blank" rel="noopener nofollow">
-      <span class="lb">{d.kind}</span>
-      <b lang={d.en ? 'en' : undefined}>{d.title}</b>
-      <span>{d.src}</span>
-      <span class="go">{d.go} ↗</span>
-    </a>
-  ))}
+  <div class="box doc">
+    <span class="lb">Bài báo khoa học</span>
+    <b lang="en">The Pharmacological Potential of Rutin</b>
+    <span>Ganeshpurkar A, Saluja AK. Saudi Pharmaceutical Journal, 2017; 25(2): 149–164</span>
+  </div>
+  <button type="button" class="box doc" data-open-article aria-haspopup="dialog">
+    <span class="lb">Báo chí</span>
+    <b>Bài viết về hoạt chất Rutin</b>
+    <span>Báo Tiền Phong, ngày 24/07/2026</span>
+    <span class="go">Xem ảnh bài báo</span>
+  </button>
 </section>
+<Popup id="pp-bao" title="Báo Tiền Phong">
+  <p class="cap"><b>Thông tin tham khảo về hoạt chất Rutin, không phải công dụng của Trà Bình An.</b> Sản phẩm không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh.</p>
+  <Picture src={article} alt="Ảnh chụp bài viết về hoạt chất Rutin trên báo Tiền Phong, ngày 24/07/2026" formats={['avif', 'webp']} quality={80} loading="lazy" class="shot" />
+  <button type="button" class="btn x" data-close>Đóng</button>
+</Popup>
 <style>
   .note{padding:14px 16px;border-left:4px solid var(--tet-red);border-radius:8px;background:var(--tet-cream-2);font-size:15px}
-  .doc{display:grid;gap:4px;margin-top:12px;color:var(--tet-text);text-decoration:none;font-size:14px;line-height:1.5}
+  .doc{display:grid;width:100%;text-align:left;font-family:inherit;gap:4px;margin-top:12px;color:var(--tet-text);text-decoration:none;font-size:14px;line-height:1.5}
   .doc b{font:700 18px/1.35 var(--f-serif);color:var(--tet-red-dark)!important}
   .lb{font-size:13px;font-weight:700;color:var(--tet-gold-text)}
   .go{font-weight:700;color:var(--tet-red);text-decoration:underline}
+  button.doc{cursor:pointer}
+  .cap{margin:0 0 12px!important;font-size:14px;line-height:1.5}
+  :global(#pp-bao .shot){display:block;width:100%;height:auto;border:1px solid var(--tet-border);border-radius:8px}
+  .x{margin-top:14px}
 </style>
+<script>
+  const d = document.getElementById('pp-bao') as HTMLDialogElement | null;
+  document.querySelector('[data-open-article]')?.addEventListener('click', () => d?.showModal());
+  d?.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t === d || t.closest('[data-close]')) d.close();
+  });
+</script>
