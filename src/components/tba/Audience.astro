@@ -1,0 +1,44 @@
+---
+import { TBA as c } from '../../types';
+const a = c.audience;
+---
+<section class="sec cream2" id="doi-tuong" data-section="doi-tuong" aria-labelledby="dt-t">
+  <p class="kick">ĐỐI TƯỢNG SỬ DỤNG</p>
+  <h2 class="t" id="dt-t">Ai nên dùng Trà Bình An?</h2>
+  <div class="c" style="--k:var(--tet-green)">
+    <h3>✓ Phù hợp với</h3>
+    <ul class="yes">
+      {a.forWho.map((x) => (
+        <li><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#2F6B3A" /><path d="m5.8 10.3 2.8 2.8 5.6-5.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>{x}</li>
+      ))}
+    </ul>
+  </div>
+  <div class="c" style="--k:var(--tet-red)">
+    <h3><svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#A3161B" /><path d="M10 4.8v6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" /><circle cx="10" cy="14.5" r="1.3" fill="#fff" /></svg>Không nên dùng</h3>
+    <ul>{a.notFor.map((x) => <li>{x}</li>)}</ul>
+  </div>
+  <div class="c" style="--k:#C8A028;--kt:var(--tet-gold-text)">
+    <h3>Hỏi ý kiến bác sĩ trước khi dùng</h3>
+    <ul>{a.askDoctor.map((x) => <li>{x}</li>)}</ul>
+  </div>
+  <div class="use">
+    <p><b>Lượng dùng:</b> {a.dailyLimit}</p>
+    <p><b>Bảo quản:</b> {a.storage}</p>
+  </div>
+  <p class="dis">{a.disclaimer}</p>
+</section>
+<style>
+  .c{padding:16px;background:#fff;border-left:4px solid var(--k);border-radius:12px}
+  .c + .c{margin-top:12px}
+  h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:800 17px/1.4 var(--f-body);color:var(--kt,var(--k))}
+  svg{flex:none}
+  ul{margin:0;padding:0 0 0 20px;font-size:15px;line-height:1.5}
+  li + li{margin-top:8px}
+  li::marker{color:var(--k)}
+  .yes{list-style:none;padding:0}
+  .yes li{display:flex;gap:10px}
+  .yes svg{margin-top:1px}
+  .use{margin-top:18px;font-size:15px;line-height:1.55}
+  .use p + p{margin-top:8px}
+  .dis{margin-top:18px!important;padding:12px;border-radius:12px;background:var(--tet-red-dark);color:var(--tet-gold);font-size:14px;line-height:1.5;font-weight:600;text-align:center}
+</style>

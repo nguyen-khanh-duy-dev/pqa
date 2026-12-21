@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../../images';
+import { TBA as c } from '../../types';
+type Herb = { key: string; name: string; alt: string; badge?: string; chips: string[]; ring: string; body: string; role: string };
+const groups: { title: string; herbs: Herb[] }[] = c.herbGroups;
+const all = groups.flatMap((g) => g.herbs);
+const src = (h: Herb) => img(`trabinhan/thao-moc/${h.key}.jpg`);
+---
+<section class="sec" id="cong-thuc" data-section="cong-thuc" aria-labelledby="ct-t">
+  <p class="kick">GIẢI MÃ CÔNG THỨC</p>
+  <h2 class="t" id="ct-t">6 vị thảo mộc trong Trà Bình An</h2>
+  <p class="lead">Mỗi vị có một vai trò riêng: tạo nguồn Rutin, bồi bổ theo Đông y, hay làm nên hương vị dễ uống.</p>
+  <div class="row" aria-hidden="true">
+    {all.map((h) => <Image src={src(h)} alt="" width={52} height={52} densities={[1, 2]} format="webp" loading="lazy" />)}
+  </div>
+  {groups.map((g) => (
+    <div class="g">
+      <h3>{g.title}</h3>
+      {g.herbs.map((h) => (
+        <article class:list={['h', { main: h.badge }]} style={`--ring:${h.ring}`}>
+          <Image src={src(h)} alt={h.alt} width={96} height={96} densities={[1, 2]} format="webp" loading="lazy" />
+          <div>
+            <h4>{h.name}{h.badge && <span class="bd">{h.badge}</span>}</h4>
+            <ul>{h.chips.map((x) => <li>{x}</li>)}</ul>
+            <p class="b">{h.body}</p>
+            <p class="r"><b>Vai trò:</b> {h.role}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  ))}
+  <div class="mk">
+    <h3>{c.making.title}</h3>
+    <p>{c.making.body}</p>
+    <p class="ex">{c.making.excipients}</p>
+  </div>
+  <p class="small">Thông tin về hoạt chất mang tính tham khảo từ các tài liệu nghiên cứu về từng dược liệu, không phải bằng chứng về tác dụng của sản phẩm.</p>
+</section>
+<style>
+  .t{margin-bottom:10px!important}
+  .lead{text-align:center;color:var(--tet-muted)}
+  .row{display:flex;justify-content:center;margin:18px 0 24px!important}
+  .row :global(img){width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#fff;box-shadow:0 1px 4px rgba(122,15,19,.18)}
+  .row :global(img + img){margin-left:-10px}
+  .g + .g{margin-top:24px}
+  .g h3{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:800 15px/1.4 var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--tet-red-dark)}
+  .g h3::before{content:"";flex:none;width:32px;height:3px;background:var(--tet-gold)}
+  .h{display:flex;gap:14px;padding:14px;background:#fff;border:1px solid var(--tet-border);border-radius:16px}
+  .h + .h{margin-top:10px}
+  .h > :global(img){flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;border:3px solid var(--ring);background:#fff}
+  .h.main > :global(img){width:96px;height:96px;border-width:4px}
+  .h > div{min-width:0}
+  h4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font:800 18px/1.35 var(--f-body);color:var(--tet-red-dark)}
+  .bd{padding:2px 9px;border-radius:999px;background:var(--tet-pink);color:#7A0F13;font-size:12px;font-weight:700;line-height:1.5}
+  ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px;padding:0}
+  li{padding:2px 10px;border:1px solid var(--tet-gold-text);border-radius:999px;color:var(--tet-gold-text);font-size:12px;line-height:1.5;font-weight:600}
+  .b{font-size:15px;line-height:1.5}
+  .r{margin-top:6px!important;font-size:14px;line-height:1.5}
+  .r b{color:var(--tet-green)!important}
+  .mk{margin-top:24px;padding:16px;border-radius:16px;background:var(--tet-cream-2)}
+  .mk h3{margin:0 0 6px;font:800 17px/1.4 var(--f-body);color:var(--tet-red-dark)}
+  .mk p{font-size:15px;line-height:1.55}
+  .mk .ex{margin-top:8px;font-size:13px;color:var(--tet-muted)}
+</style>

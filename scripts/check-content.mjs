@@ -9,7 +9,7 @@ const BANNED = [
   'tiệt trừ', 'chuyên trị', 'hàng đầu', 'đầu bảng', 'đầu tay', 'chất lượng cao', 'an toàn', 'cắt đứt', 'chặn đứng',
   'giảm ngay', 'giảm liền', 'tức thì', 'khỏi ngay', 'khỏi bệnh', 'yên tâm', 'không lo', 'khỏi lo', 'hết lo', 'khuyên dùng',
   'hotline', 'điện thoại tư vấn', 'duy nhất', 'số một', '99%', 'đột quỵ', 'đột tử', 'alzheimer', 'trầm cảm', 'tăng động',
-  'ung thư', 'khối u', 'viêm gan', 'xơ cứng', 'mất ngủ',
+  'ung thư', 'khối u', 'viêm gan', 'xơ cứng', 'mất ngủ', 'lương huyết', 'chỉ huyết', 'thanh can',
 ];
 // Cụm được phép (câu khuyến cáo an toàn) – bỏ ra trước khi quét
 const ALLOW = [
@@ -29,9 +29,21 @@ const TODO = 'CẦN XÁC NHẬN';
 const ALLOW_TODO = process.env.ALLOW_TODO === '1';
 
 let errors = 0;
+// Cảnh báo an toàn trong trabinhan.json: đúng khóa này được nhắc tên bệnh, tên thuốc. Mọi chỗ khác vẫn quét đủ.
+const SAFETY_KEYS = ['audience.askDoctor'];
+const SAFETY_WORDS = /đột quỵ|warfarin|aspirin|clopidogrel|đông máu/giu;
+const maskSafety = (f, raw) => {
+  if (f !== 'trabinhan.json') return raw;
+  const walk = (v, path) =>
+    typeof v === 'string' ? (SAFETY_KEYS.includes(path) ? v.normalize('NFC').replace(SAFETY_WORDS, ' ') : v)
+    : Array.isArray(v) ? v.map((x) => walk(x, path))
+    : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x, path ? `${path}.${k}` : k)]))
+    : v;
+  return JSON.stringify(walk(JSON.parse(raw), ''), null, 1);
+};
 const TBA_DIR = 'src/components/tba';
 const files = [
-  ...readdirSync('src/content').filter((f) => f.endsWith('.json')).map((f) => [f, readFileSync(`src/content/${f}`, 'utf8')]),
+  ...readdirSync('src/content').filter((f) => f.endsWith('.json')).map((f) => [f, maskSafety(f, readFileSync(`src/content/${f}`, 'utf8'))]),
   // Component: bỏ CSS và ghi chú, rồi quét cả bản còn thẻ (alt, aria-label) lẫn bản bỏ thẻ (cụm từ bị thẻ <b> cắt đôi)
   ...readdirSync(TBA_DIR).filter((f) => f.endsWith('.astro')).map((f) => {
     const src = readFileSync(`${TBA_DIR}/${f}`, 'utf8')

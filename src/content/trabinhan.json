@@ -27,5 +27,119 @@
   "messages": [
     { "name": "Anh Lăng", "quote": "Trà thơm dễ uống", "photo": "trabinhan/fb-anh-lang.jpg", "alt": "Tin nhắn Zalo của anh Lăng: Trà thơm dễ uống", "consent": true },
     { "name": "Chị Thanh", "quote": "Mẹ chị nói uống ngon lắm, mà thấy khoẻ nữa đó em", "photo": "trabinhan/fb-chi-thanh.jpg", "alt": "Tin nhắn Zalo của chị Thanh: Mẹ chị nói uống ngon lắm, mà thấy khoẻ nữa đó em", "consent": true }
-  ]
+  ],
+  "herbGroups": [
+    {
+      "title": "Nguồn Rutin tự nhiên",
+      "herbs": [
+        {
+          "key": "tam-giac-mach",
+          "name": "Tam giác mạch",
+          "badge": "Dược liệu chính",
+          "chips": [
+            "Rutin",
+            "Polyphenol"
+          ],
+          "ring": "#C2185B",
+          "body": "Loài hoa biểu tượng của Hà Giang. Hoa và hạt tam giác mạch chứa Rutin và polyphenol – những hợp chất được giới khoa học quan tâm trong các nghiên cứu về chống oxy hóa.",
+          "role": "Dược liệu chính, tạo nên hương vị và dấu ấn riêng của Trà Bình An.",
+          "alt": "Hoa tam giác mạch"
+        },
+        {
+          "key": "hoe-hoa",
+          "name": "Hòe hoa",
+          "chips": [
+            "Rutin"
+          ],
+          "ring": "#96A046",
+          "body": "Nụ hòe là một trong những nguồn Rutin tự nhiên phong phú. Theo Đông y, hòe hoa có tính mát.",
+          "role": "Cùng tam giác mạch bổ sung Rutin cho công thức.",
+          "alt": "Hoa hòe"
+        }
+      ]
+    },
+    {
+      "title": "Vị bổ truyền thống",
+      "herbs": [
+        {
+          "key": "nhan-sam",
+          "name": "Nhân sâm",
+          "chips": [
+            "Ginsenosides"
+          ],
+          "ring": "#B0783C",
+          "body": "Theo Đông y, nhân sâm có công năng đại bổ nguyên khí, bổ Tỳ ích Phế, sinh tân. Ginsenosides là nhóm hoạt chất đặc trưng của nhân sâm.",
+          "role": "Vị bổ đặc trưng, cho hậu vị đậm đà.",
+          "alt": "Củ nhân sâm"
+        },
+        {
+          "key": "la-bach-qua",
+          "name": "Lá bạch quả",
+          "chips": [
+            "Flavonoid",
+            "Terpene lactone"
+          ],
+          "ring": "#5A963C",
+          "body": "Lá bạch quả chứa flavonoid và terpene lactone – những hợp chất được nghiên cứu về tuần hoàn và thần kinh.",
+          "role": "Bổ sung nhóm flavonoid, chất chống oxy hóa tự nhiên.",
+          "alt": "Lá và quả bạch quả"
+        }
+      ]
+    },
+    {
+      "title": "Hương vị",
+      "herbs": [
+        {
+          "key": "nep-cai-hoa-vang",
+          "name": "Nếp cái hoa vàng",
+          "chips": [
+            "Vitamin",
+            "Axit amin"
+          ],
+          "ring": "#C8A028",
+          "body": "Nguyên liệu thực phẩm truyền thống của người Việt, giàu vitamin và axit amin.",
+          "role": "Cho trà vị thơm bùi, dễ uống.",
+          "alt": "Gạo nếp cái hoa vàng"
+        },
+        {
+          "key": "co-ngot",
+          "name": "Cỏ ngọt",
+          "chips": [
+            "Vị ngọt tự nhiên"
+          ],
+          "ring": "#2F8246",
+          "body": "Tạo vị ngọt tự nhiên, thay cho đường kính.",
+          "role": "Trà có vị hậu ngọt nhẹ mà không cần thêm đường.",
+          "alt": "Lá cỏ ngọt"
+        }
+      ]
+    }
+  ],
+  "making": {
+    "title": "Trà được làm như thế nào?",
+    "body": "Các vị thảo mộc được chiết bằng nhiệt, rồi tạo thành cốm không tan với tinh bột làm chất kết dính. Khi pha, phần cặn lắng dưới đáy ấm là bình thường – đó là bã dược liệu và tinh bột.",
+    "excipients": "Sản phẩm có chứa gluten."
+  },
+  "audience": {
+    "forWho": [
+      "Người từ 40 tuổi trở lên muốn duy trì thói quen dưỡng sinh hằng ngày",
+      "Người trung niên, cao tuổi yêu thích trà thảo mộc",
+      "Người làm việc căng thẳng, muốn một thức uống ấm và thư thái",
+      "Người muốn hạn chế đường kính trong đồ uống",
+      "Người tìm món quà biếu ý nghĩa cho ông bà, bố mẹ, đối tác"
+    ],
+    "notFor": [
+      "Phụ nữ có thai",
+      "Người dị ứng hoặc không dung nạp gluten"
+    ],
+    "askDoctor": [
+      "Người từng bị đột quỵ",
+      "Người đang dùng thuốc chống đông hoặc chống kết tập tiểu cầu (warfarin, aspirin, clopidogrel…)",
+      "Người có rối loạn đông máu",
+      "Người sắp phẫu thuật"
+    ],
+    "dailyLimit": "Dùng dưới 70g mỗi ngày (khoảng 3 lọ), theo hướng dẫn của PQA.",
+    "storage": "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Đậy kín nắp sau khi dùng.",
+    "disclaimer": "Trà Bình An là thực phẩm, không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh."
+  }
 }
