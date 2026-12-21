@@ -16,7 +16,7 @@ const p = c.product;
     <input id="of-addr" name="address" type="text" autocomplete="street-address" maxlength="200" placeholder="Số nhà, xã/phường, tỉnh/thành" required aria-describedby="of-addr-e" />
     <p class="e" id="of-addr-e" data-err="address"></p>
     <div class="last">
-      <p>Hộp 10 lọ × 20g<br /><b>{vnd(p.price)}</b> <s>{vnd(p.compareAt)}</s></p>
+      <p>Hộp 10 lọ × 20g<br /><s>{vnd(p.compareAt)}</s> <span class="cut">Giảm {vnd(p.saving)}</span><br /><b>{vnd(p.price)}</b></p>
       <div>
         <label for="of-qty">Số hộp</label>
         <input id="of-qty" name="quantity" type="number" inputmode="numeric" min="1" max={TBA_MAX_QTY} step="1" value="1" required aria-describedby="of-qty-e" />
@@ -36,7 +36,8 @@ const p = c.product;
   .e{margin-top:4px!important;font-size:14px;line-height:1.4;color:#FFD9A8}
   .e:empty{display:none}
   .last{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
-  .last b{font-size:22px;font-weight:800;color:var(--tet-gold)!important}
+  .cut{padding:2px 8px;border-radius:6px;background:var(--tet-gold);color:var(--tet-red-dark);font-size:13px;font-weight:800;white-space:nowrap}
+  .last b{font-size:28px;line-height:1.35;font-weight:800;color:var(--tet-gold)!important}
   .last s{color:#F3D9D0!important;font-size:15px}
   #of-qty{width:92px;text-align:center}
   button{width:100%;height:56px;margin-top:20px;border:0;border-radius:999px;background:var(--tet-gold);color:var(--tet-red-dark);font:800 18px/1.2 var(--f-body);cursor:pointer}

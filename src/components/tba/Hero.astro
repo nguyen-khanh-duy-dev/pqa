@@ -1,7 +1,8 @@
 ---
 import { Picture } from 'astro:assets';
 import box from '../../assets/trabinhan/tra-binh-an-hop.png';
-import { TBA as c, vnd } from '../../types';
+import PriceTag from './PriceTag.astro';
+import { TBA as c } from '../../types';
 const p = c.product;
 ---
 <section class="hero" data-section="hero" aria-labelledby="hero-t">
@@ -25,11 +26,8 @@ const p = c.product;
       sizes="(max-width: 420px) calc(100vw - 40px), 380px" quality={70} loading="eager" fetchpriority="high" decoding="async" />
   </div>
   <div class="box deal">
-    <p class="v">Hộp 10 lọ × 20g · Giá Tết</p>
-    <div class="row">
-      <b>{vnd(p.price)}</b>
-      <span><s>{vnd(p.compareAt)}</s><em>-{vnd(p.saving)}</em></span>
-    </div>
+    <p class="v">Hộp 10 lọ × 20g</p>
+    <PriceTag />
     {c.promo.giftBag && <p class="ok">✓ Tặng kèm túi quà Tết</p>}
     {c.promo.freeShip && <p class="ok">✓ Miễn phí giao hàng tận nơi</p>}
     <a class="btn" href="#dat-hang">ĐẶT QUÀ TẾT NGAY</a>
@@ -49,10 +47,6 @@ const p = c.product;
   .shot{margin:16px 0;padding:18px 12px;border-radius:24px;background:radial-gradient(circle,#FFFDF7 0%,#FFF1D6 60%,#F6D38A 130%)}
   .shot :global(img){width:100%;height:auto}
   .deal{text-align:left}
-  .v{font-size:15px;color:var(--tet-muted)}
-  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px}
-  .row b{font-size:34px;line-height:1.2;font-weight:800;color:var(--tet-red)}
-  .row span{display:grid;justify-items:end;gap:2px;font-size:15px;line-height:1.4}
-  em{font-style:normal;font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px;background:var(--tet-red);color:#fff}
+  .v{font-weight:700;text-align:center}
   .btn{margin-top:12px}
 </style>
