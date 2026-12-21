@@ -1,5 +1,10 @@
 ---
+import { Picture } from 'astro:assets';
 import FlowerIcon from './FlowerIcon.astro';
+import molecule from '../../assets/trabinhan/rutin-phan-tu.png';
+import hoe from '../../assets/trabinhan/hoe-hoa.jpg';
+import tam from '../../assets/trabinhan/tam-giac-mach-tron.jpg';
+const flowers = [{ src: hoe, name: 'Hòe hoa' }, { src: tam, name: 'Tam giác mạch' }];
 ---
 <section class="sec" data-section="khoa-hoc" aria-labelledby="kh-t">
   <h2 class="t" id="kh-t">Thông tin khoa học</h2>
@@ -11,10 +16,31 @@ import FlowerIcon from './FlowerIcon.astro';
     <FlowerIcon />
     <p><b>Tam giác mạch có Rutin</b> – theo tài liệu khoa học của GS.TS Aditya Ganeshpurkar, có tác dụng tốt đối với mạch máu, tế bào thần kinh, tim mạch, chống oxy hóa.<small>Thông tin tham khảo về dược liệu, không phải công dụng của sản phẩm.</small></p>
   </div>
+  <div class="box rutin">
+    <Picture src={molecule} alt="Mô hình phân tử Rutin" formats={['avif', 'webp']} width={178} height={136} densities={[1, 2]} quality={80} loading="lazy" class="mol" />
+    <h3>Rutin có trong hòe hoa, tam giác mạch</h3>
+    <div class="fl">
+      {flowers.map((x) => (
+        <figure><Picture src={x.src} alt={x.name} formats={['avif', 'webp']} width={120} height={120} densities={[1, 2]} quality={75} loading="lazy" class="rd" /><figcaption>{x.name}</figcaption></figure>
+      ))}
+    </div>
+    <ul><li>Làm bền thành mạch</li><li>Bảo vệ mao mạch</li></ul>
+    <small>Thông tin tham khảo về dược liệu, không phải công dụng của sản phẩm.</small>
+  </div>
 </section>
 <style>
   .row{display:flex;gap:14px;align-items:flex-start}
   .row + .row{margin-top:12px}
   svg{flex:none}
   small{display:block;margin-top:6px;font-size:13px;line-height:1.5;color:var(--tet-muted)}
+  .rutin{margin-top:12px;text-align:center}
+  .rutin :global(.mol){margin:0 auto}
+  h3{margin:8px 0 14px;font:700 20px/1.35 var(--f-serif);color:var(--tet-red-dark);text-wrap:balance}
+  .fl{display:flex;justify-content:center;gap:24px}
+  figure{margin:0}
+  .fl :global(.rd){width:112px;height:112px;border-radius:50%;object-fit:cover}
+  figcaption{margin-top:6px;font-size:14px;font-weight:600}
+  ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  li{padding:6px 12px;border-radius:999px;background:var(--tet-cream-2);color:var(--tet-red-dark);font-weight:700;font-size:14px}
+  .rutin small{margin-top:12px}
 </style>
