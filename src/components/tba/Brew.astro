@@ -1,0 +1,14 @@
+---
+const steps = [['1 lọ 20g', 'cho vào ấm hoặc bình'], ['400–700ml', 'nước sôi'], ['10–15 phút', 'giữ nhiệt rồi thưởng thức']];
+---
+<section class="sec cream2" data-section="cach-pha" aria-labelledby="cp-t">
+  <p class="kick">CÁCH PHA</p>
+  <h2 class="t" id="cp-t">3 bước cho một ấm trà</h2>
+  <ol>{steps.map(([b, t], i) => <li class="box"><span class="n">{i + 1}</span><p><b>{b}</b> – {t}</p></li>)}</ol>
+</section>
+<style>
+  ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  li{display:flex;align-items:center;gap:14px}
+  .n{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tet-red);color:#fff;font-weight:800;font-size:18px}
+  b{color:var(--tet-red-dark)!important}
+</style>

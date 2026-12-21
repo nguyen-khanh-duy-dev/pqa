@@ -3,10 +3,11 @@
 //      → Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone → Deploy
 //      → copy URL (đuôi /exec) vào biến SHEETS_WEBHOOK_URL trên Vercel → Redeploy.
 // Sửa code sau này: Deploy → Manage deployments → bút chì → Version: New version → Deploy (URL giữ nguyên).
-// Kiểm tra: mở URL /exec trên trình duyệt phải thấy "PQA lead webhook v7".
+// Kiểm tra: mở URL /exec trên trình duyệt phải thấy "PQA lead webhook v8".
 //
 // Hàng 1 của sheet (đúng thứ tự):
-// time | slug | source | name | phone | utm | pageUrl | eventId | trạng thái gọi | ghi chú tư vấn | xưng hô
+// time | slug | source | name | phone | utm | pageUrl | eventId | trạng thái gọi | ghi chú tư vấn | xưng hô | Địa chỉ | Số lượng
+// Cột L "Địa chỉ" và M "Số lượng" chỉ có ở đơn Trà Bình An (/trabinhan).
 // Cột "trạng thái gọi" do tư vấn viên điền. Ghi chữ có "chốt" hoặc "đặt" (VD: "Đã chốt 1 liệu trình")
 // thì thông báo trên trang hiện "đã đặt <gói khách chọn>" (lấy từ cột source); còn lại "vừa đăng ký nhận tư vấn".
 // Cột K "xưng hô" (Chú / Cô / Anh / Chị / Bác) do tư vấn viên điền sau khi gọi; trống thì hiện "Khách hàng".
@@ -39,7 +40,7 @@ const ORDERS = {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'recent') {
-    if (String(p.secret || '').trim() !== SECRET.trim()) return out('forbidden v7');
+    if (String(p.secret || '').trim() !== SECRET.trim()) return out('forbidden v8');
     try {
       const sh = SpreadsheetApp.openById(SHEET_ID.trim()).getSheets()[0];
       const last = sh.getLastRow();
@@ -64,10 +65,10 @@ function doGet(e) {
       list.length = Math.min(list.length, RECENT_MAX);
       return json(list);
     } catch (err) {
-      return out('error v7: ' + (err && err.message ? err.message : String(err)));
+      return out('error v8: ' + (err && err.message ? err.message : String(err)));
     }
   }
-  return out('PQA lead webhook v7');
+  return out('PQA lead webhook v8');
 }
 
 function doPost(e) {
@@ -75,7 +76,7 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     const got = String(d.secret || '').trim();
     if (got !== SECRET.trim()) {
-      return out('forbidden v7: nhận ' + got.length + ' ký tự, cần ' + SECRET.trim().length + ' ký tự');
+      return out('forbidden v8: nhận ' + got.length + ' ký tự, cần ' + SECRET.trim().length + ' ký tự');
     }
     const lock = LockService.getScriptLock();
     lock.waitLock(15000);
@@ -86,13 +87,15 @@ function doPost(e) {
       if (d.eventId && n > 0 && sh.getRange(last - n + 1, 8, n, 1).getValues().some((r) => r[0] === d.eventId)) return out('ok-dup');
       sh.appendRow([
         d.time, d.slug, d.source, d.name, "'" + d.phone, JSON.stringify(d.utm || {}), d.pageUrl, d.eventId,
+        '', '', '', // I, J, K do tư vấn viên điền
+        d.address ? "'" + d.address : '', d.quantity || '', // L, M
       ]);
     } finally {
       lock.releaseLock();
     }
     return out('ok');
   } catch (err) {
-    return out('error v7: ' + (err && err.message ? err.message : String(err)));
+    return out('error v8: ' + (err && err.message ? err.message : String(err)));
   }
 }
 

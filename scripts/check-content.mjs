@@ -5,21 +5,48 @@ const BANNED = [
   '100%', 'thần dược', 'tốt nhất', 'cắt cơn', 'hết bệnh', 'tận gốc', 'phòng ngừa tái phát',
   'bác sĩ', 'dược sĩ', 'bệnh viện',
   'không tác dụng phụ', 'chủ trị', '0904 032 499', '0904032499', '144.000',
+  // Từ cấm của công ty và từ không được dùng cho thực phẩm tự công bố
+  'tiệt trừ', 'chuyên trị', 'hàng đầu', 'đầu bảng', 'đầu tay', 'chất lượng cao', 'an toàn', 'cắt đứt', 'chặn đứng',
+  'giảm ngay', 'giảm liền', 'tức thì', 'khỏi ngay', 'khỏi bệnh', 'yên tâm', 'không lo', 'khỏi lo', 'hết lo', 'khuyên dùng',
+  'hotline', 'điện thoại tư vấn', 'duy nhất', 'số một', '99%', 'đột quỵ', 'đột tử', 'alzheimer', 'trầm cảm', 'tăng động',
+  'ung thư', 'khối u', 'viêm gan', 'xơ cứng', 'mất ngủ',
 ];
 // Cụm được phép (câu khuyến cáo an toàn) – bỏ ra trước khi quét
 const ALLOW = [
   'ý kiến bác sĩ', 'thuốc bác sĩ', 'chỉ định của bác sĩ',
-  'điều trị theo chỉ định', 'thay thế thuốc chữa bệnh', 'giá trị',
+  'điều trị theo chỉ định', 'thay thế thuốc chữa bệnh', 'giá trị', 'sản phẩm chất lượng vàng',
 ];
+// Chỉ được phép trong đúng file ghi ở đây
+const ALLOW_IN = {
+  'Story.astro': ['đột ngột ra đi vì đột tử'],
+  'hen-suyen.json': ['"hotline":', '{hotline}'], // tên trường, không phải chữ hiện trên trang
+};
+// Câu đã có sẵn trên trang đang chạy: chỉ nhắc, chờ chủ dự án đổi
+const WARN_IN = { 'hen-suyen.json': ['mua hàng yên tâm'] };
 const AFTER_X_DAYS = /sau\s+\d+\s+(ngày|tuần|tháng)/i;
 const TODO = 'CẦN XÁC NHẬN';
 // ALLOW_TODO=1 (chỉ dùng cho bản xem thử): ô chưa xác nhận chỉ cảnh báo, từ cấm vẫn chặn build
 const ALLOW_TODO = process.env.ALLOW_TODO === '1';
 
 let errors = 0;
-for (const f of readdirSync('src/content').filter((f) => f.endsWith('.json'))) {
-  const text = readFileSync(`src/content/${f}`, 'utf8').normalize('NFC');
+const TBA_DIR = 'src/components/tba';
+const files = [
+  ...readdirSync('src/content').filter((f) => f.endsWith('.json')).map((f) => [f, readFileSync(`src/content/${f}`, 'utf8')]),
+  // Component: bỏ CSS và ghi chú, rồi quét cả bản còn thẻ (alt, aria-label) lẫn bản bỏ thẻ (cụm từ bị thẻ <b> cắt đôi)
+  ...readdirSync(TBA_DIR).filter((f) => f.endsWith('.astro')).map((f) => {
+    const src = readFileSync(`${TBA_DIR}/${f}`, 'utf8')
+      .replace(/<style[\s\S]*?<\/style>/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/ .*$/gm, '');
+    return [f, src + '\n' + src.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ')];
+  }),
+];
+for (const [f, raw] of files) {
+  const text = raw.normalize('NFC');
   let lower = text.toLowerCase();
+  for (const a of ALLOW_IN[f] ?? []) lower = lower.split(a).join(' ');
+  for (const w of WARN_IN[f] ?? []) if (lower.includes(w)) {
+    console.warn(`⚠ ${f}: "${w}" có từ cấm của công ty`);
+    lower = lower.split(w).join(' ');
+  }
   for (const a of ALLOW) lower = lower.split(a).join(' ');
   for (const w of BANNED) {
     const re = new RegExp(`(^|[^\\p{L}])${w.replaceAll('.', '\\.')}([^\\p{L}]|$)`, 'iu');
@@ -31,6 +58,14 @@ for (const f of readdirSync('src/content').filter((f) => f.endsWith('.json'))) {
     if (ALLOW_TODO) console.warn(`⚠ ${f}: còn ${todo} ô "${TODO}" (ALLOW_TODO=1 – KHÔNG chạy quảng cáo)`);
     else { console.error(`✖ ${f}: còn ${todo} ô "${TODO}"`); errors++; }
   }
+}
+
+// Trà Bình An: số tiền tiết kiệm phải khớp, tin nhắn khách cần có đồng ý
+{
+  const d = JSON.parse(readFileSync('src/content/trabinhan.json', 'utf8'));
+  const p = d.product;
+  if (p.compareAt - p.price !== p.saving) { console.error('✖ trabinhan.json: saving ≠ compareAt − price'); errors++; }
+  for (const m of d.messages) if (!m.consent) console.warn(`⚠ trabinhan.json: ${m.name} chưa có đồng ý (consent: false) – ẩn trên trang thật`);
 }
 
 // Gói liệu trình: giá phải bằng tổng các món

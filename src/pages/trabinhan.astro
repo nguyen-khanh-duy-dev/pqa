@@ -1,0 +1,64 @@
+---
+import '../styles/tet.css';
+import Base from '../layouts/Base.astro';
+import Header from '../components/tba/Header.astro';
+import Hero from '../components/tba/Hero.astro';
+import Numbers from '../components/tba/Numbers.astro';
+import RutinBand from '../components/tba/RutinBand.astro';
+import BoxFacts from '../components/tba/BoxFacts.astro';
+import Brew from '../components/tba/Brew.astro';
+import Herbs from '../components/tba/Herbs.astro';
+import Actives from '../components/tba/Actives.astro';
+import Story from '../components/tba/Story.astro';
+import Video from '../components/tba/Video.astro';
+import Gift from '../components/tba/Gift.astro';
+import Price from '../components/tba/Price.astro';
+import Trust from '../components/tba/Trust.astro';
+import Faq from '../components/tba/Faq.astro';
+import OrderForm from '../components/tba/OrderForm.astro';
+import Footer from '../components/tba/Footer.astro';
+import StickyOrderBar from '../components/tba/StickyOrderBar.astro';
+import Thanks from '../components/tba/Thanks.astro';
+import og from '../assets/trabinhan/tra-binh-an-og.jpg';
+import { TBA as c } from '../types';
+---
+<Base title={c.seo.title} description={c.seo.description} theme="tet" slug={c.slug} ogImage={og.src} contentName="landing-pqa">
+  <div class="col" id="top">
+    <Header />
+    <main>
+      {/* div bọc ngoài: tránh kiểu nền xen kẽ "main > section" trong global.css */}
+      <div>
+        <Hero />
+        <Numbers />
+        <RutinBand />
+        <BoxFacts />
+        <Brew />
+        <Herbs />
+        <Actives />
+        <Story />
+        <Video />
+        <Gift />
+        <Price />
+        <Trust />
+        <Faq />
+        <OrderForm />
+      </div>
+    </main>
+    <Footer />
+  </div>
+  <StickyOrderBar />
+  <Thanks />
+</Base>
+<script>
+  // Meta Pixel ViewContent: 1 lần, khi khách xem tới bảng giá
+  import { track } from '../scripts/pixel';
+  const price = document.getElementById('bang-gia');
+  if (price) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      track('ViewContent', { content_name: 'landing-pqa', value: Number(price.dataset.price), currency: 'VND' });
+    }, { threshold: 0.3 });
+    io.observe(price);
+  }
+</script>

@@ -1,0 +1,16 @@
+---
+import Popup from '../Popup.astro';
+import { TBA as c } from '../../types';
+---
+<Popup id="pp-thanks" title="Cảm ơn" titleClass="pp-thanks">
+  <p class="m" data-ok>Cảm ơn bạn! Tư vấn viên PQA sẽ gọi xác nhận đơn Trà Bình An trong thời gian sớm nhất.</p>
+  <div data-stuck role="alert" hidden>
+    <p class="m">Thông tin của bạn <b>chưa gửi đi được</b>. Máy đã lưu lại và sẽ tự gửi khi có mạng hoặc khi bạn mở lại trang này. Cần gấp, bạn gọi trực tiếp:</p>
+    <a class="btn" href={`tel:${c.contact.phone}`} data-contact="call">Gọi ngay {c.contact.phoneDisplay}</a>
+  </div>
+  <button type="button" class="btn close" data-close>Đóng</button>
+</Popup>
+<style>
+  .m{text-align:center;margin-bottom:16px!important}
+  .close{margin-top:10px}
+</style>

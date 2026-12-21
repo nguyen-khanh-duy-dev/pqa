@@ -6,6 +6,9 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 
+/** Ảnh đã có trong src/assets chưa (chưa có → ẩn khối ảnh) */
+export const hasImg = (name: string) => `./assets/${name}` in files;
+
 export function img(name: string): ImageMetadata {
   const f = files[`./assets/${name}`];
   if (!f) throw new Error(`Không tìm thấy ảnh src/assets/${name}`);

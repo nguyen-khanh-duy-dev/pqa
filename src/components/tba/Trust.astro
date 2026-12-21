@@ -1,0 +1,28 @@
+---
+import { Picture } from 'astro:assets';
+import { hasImg, img } from '../../images';
+const std = [['GMP', 'Nhà máy sản xuất'], ['GLP', 'Khu kiểm nghiệm'], ['GSP', 'Kho bảo quản']];
+const awards = ['Giải thưởng Lê Hữu Trác', 'Sản phẩm chất lượng vàng', 'Chứng nhận thương hiệu vàng', 'Thương hiệu Đông y gia truyền nổi tiếng thời kỳ hội nhập quốc tế'];
+// Ảnh chưa có thì tự ẩn
+const press = [
+  { file: 'trabinhan/bao-skds.jpg', alt: 'Báo Sức khỏe & Đời sống' },
+  { file: 'trabinhan/bao-tien-phong.jpg', alt: 'Báo Tiền Phong viết về Trà Bình An' },
+].filter((x) => hasImg(x.file));
+---
+<section class="sec cream2" data-section="uy-tin" aria-labelledby="ut-t">
+  <p class="kick">DƯỢC PHẨM PQA</p>
+  <h2 class="t" id="ut-t">Sản xuất &amp; kiểm nghiệm chuẩn</h2>
+  <ul class="std">{std.map(([b, t]) => <li class="box"><b>{b}</b><span>{t}</span></li>)}</ul>
+  <ul class="aw">{awards.map((a) => <li>{a}</li>)}</ul>
+  {press.map((x) => <Picture src={img(x.file)} alt={x.alt} formats={['avif', 'webp']} widths={[380, 760]} sizes="(max-width: 420px) calc(100vw - 40px), 380px" quality={70} loading="lazy" class="press" />)}
+</section>
+<style>
+  .std{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .std li{display:grid;gap:2px;padding:14px 4px!important;text-align:center}
+  .std b{font:800 22px/1.3 var(--f-serif);color:var(--tet-red-dark)!important}
+  .std span{font-size:13px;line-height:1.4}
+  .aw{margin:0;padding:0 0 0 20px}
+  .aw li + li{margin-top:6px}
+  .aw li::marker{color:var(--tet-red)}
+  section :global(.press){width:100%;height:auto;border-radius:16px;margin-top:14px}
+</style>

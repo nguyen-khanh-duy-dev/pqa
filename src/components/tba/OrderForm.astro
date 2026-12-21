@@ -1,0 +1,43 @@
+---
+import { TBA as c, TBA_MAX_QTY, vnd } from '../../types';
+const p = c.product;
+---
+<section class="sec dark" id="dat-hang" data-section="dat-hang" aria-labelledby="dh-t">
+  <p class="kick">ƯU ĐÃI TẾT</p>
+  <h2 class="t" id="dh-t">Đặt Trà Bình An</h2>
+  <form data-lead-form data-source="tu-van" data-order={p.id} data-price={p.price} data-clarity-mask="true" novalidate>
+    <label for="of-name">Họ và tên</label>
+    <input id="of-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="of-name-e" />
+    <p class="e" id="of-name-e" data-err="name"></p>
+    <label for="of-phone">Số điện thoại</label>
+    <input id="of-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required aria-describedby="of-phone-e" />
+    <p class="e" id="of-phone-e" data-err="phone"></p>
+    <label for="of-addr">Địa chỉ nhận hàng</label>
+    <input id="of-addr" name="address" type="text" autocomplete="street-address" maxlength="200" placeholder="Số nhà, xã/phường, tỉnh/thành" required aria-describedby="of-addr-e" />
+    <p class="e" id="of-addr-e" data-err="address"></p>
+    <div class="last">
+      <p>Hộp 10 lọ × 20g<br /><b>{vnd(p.price)}</b> <s>{vnd(p.compareAt)}</s></p>
+      <div>
+        <label for="of-qty">Số hộp</label>
+        <input id="of-qty" name="quantity" type="number" inputmode="numeric" min="1" max={TBA_MAX_QTY} step="1" value="1" required aria-describedby="of-qty-e" />
+      </div>
+    </div>
+    <p class="e" id="of-qty-e" data-err="quantity"></p>
+    <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+    <button type="submit">ĐẶT QUÀ TẾT</button>
+  </form>
+  <p class="small">Tư vấn viên PQA sẽ gọi xác nhận đơn. Tặng kèm túi quà Tết, miễn phí giao hàng tận nơi.</p>
+</section>
+<style>
+  label{display:block;margin:14px 0 6px;font-weight:600;font-size:15px}
+  input{display:block;width:100%;height:50px;padding:0 14px;border:2px solid #fff;border-radius:12px;background:#fff;color:var(--tet-text);font:16px/1.4 var(--f-body)}
+  input::placeholder{color:#75665A}
+  input[aria-invalid=true]{border-color:#FF9A3D!important}
+  .e{margin-top:4px!important;font-size:14px;line-height:1.4;color:#FFD9A8}
+  .e:empty{display:none}
+  .last{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
+  .last b{font-size:22px;font-weight:800;color:var(--tet-gold)!important}
+  .last s{color:#F3D9D0!important;font-size:15px}
+  #of-qty{width:92px;text-align:center}
+  button{width:100%;height:56px;margin-top:20px;border:0;border-radius:999px;background:var(--tet-gold);color:var(--tet-red-dark);font:800 18px/1.2 var(--f-body);cursor:pointer}
+</style>

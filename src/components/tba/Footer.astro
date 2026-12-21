@@ -1,0 +1,19 @@
+---
+import { TBA as c } from '../../types';
+const k = c.contact;
+---
+<footer data-section="footer">
+  <p><b class="n">Công ty Cổ phần Dược phẩm PQA</b></p>
+  <p>Trụ sở: Thửa 99, đường 10, P. Trường Thi, Ninh Bình</p>
+  <p>Văn phòng Hà Nội: 07-TT5.1, KĐT Ao Sào, Thịnh Liệt, Hoàng Mai, Hà Nội</p>
+  <p>Tư vấn: <a href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a> · Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zaloDisplay}</a></p>
+  <p class="r">Trà Bình An – DULISA Dược liệu sạch · Số TCB: {c.product.tcb} · Chứng nhận HACCP · Hạn dùng {c.product.shelfLife}</p>
+  <p class="w">Sản phẩm không phải là thuốc, không có tác dụng thay thế thuốc chữa bệnh.</p>
+</footer>
+<style>
+  footer{padding:28px 20px calc(148px + env(safe-area-inset-bottom));background:var(--tet-cream-2);font-size:14px;line-height:1.65}
+  .n{font-size:16px;color:var(--tet-red-dark)!important}
+  a{display:inline-block;padding:11px 0;color:inherit;font-weight:700;white-space:nowrap}
+  .r{margin-top:8px!important;font-size:13px;color:var(--tet-muted)}
+  .w{margin-top:10px!important;font-weight:700;color:var(--tet-red)}
+</style>

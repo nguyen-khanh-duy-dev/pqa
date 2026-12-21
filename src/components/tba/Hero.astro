@@ -1,0 +1,56 @@
+---
+import { Picture } from 'astro:assets';
+import box from '../../assets/trabinhan/tra-binh-an-hop.png';
+import { TBA as c, vnd } from '../../types';
+const p = c.product;
+---
+<section class="hero" data-section="hero" aria-labelledby="hero-t">
+  {['l', 'r'].map((side) => (
+    <svg class:list={['lamp', side]} viewBox="0 0 48 100" width="48" height="100" aria-hidden="true">
+      <path d="M24 0v22" stroke="#F6D38A" stroke-width="2" />
+      <rect x="15" y="21" width="18" height="6" rx="2" fill="#F6D38A" />
+      <ellipse cx="24" cy="44" rx="21" ry="18" fill="#D9282E" />
+      <path d="M24 26c-9 6-9 30 0 36M24 26c9 6 9 30 0 36M24 26v36" fill="none" stroke="#F6D38A" stroke-width="1.3" />
+      <rect x="15" y="61" width="18" height="6" rx="2" fill="#F6D38A" />
+      <path d="M19 67v22M24 67v28M29 67v22" stroke="#F6D38A" stroke-width="2" stroke-linecap="round" />
+    </svg>
+  ))}
+  <p class="promo">{c.promo.label}</p>
+  <h1 id="hero-t">{p.name}</h1>
+  <p class="l1">NÂNG NIU CUỘC SỐNG</p>
+  <p class="l2">Trân trọng biết ơn</p>
+  <div class="shot">
+    <Picture src={box} alt="Trà Bình An hộp 10 lọ cốm không tan × 20g và túi quà" formats={['avif', 'webp']} widths={[380, 570, 760, 1140]}
+      sizes="(max-width: 420px) calc(100vw - 40px), 380px" quality={70} loading="eager" fetchpriority="high" decoding="async" />
+  </div>
+  <div class="box deal">
+    <p class="v">Hộp 10 lọ × 20g · Giá Tết</p>
+    <div class="row">
+      <b>{vnd(p.price)}</b>
+      <span><s>{vnd(p.compareAt)}</s><em>-{vnd(p.saving)}</em></span>
+    </div>
+    {c.promo.giftBag && <p class="ok">✓ Tặng kèm túi quà Tết</p>}
+    {c.promo.freeShip && <p class="ok">✓ Miễn phí giao hàng tận nơi</p>}
+    <a class="btn" href="#dat-hang">ĐẶT QUÀ TẾT NGAY</a>
+  </div>
+</section>
+<style>
+  .hero{position:relative;padding:28px 20px 32px;background:var(--tet-red);color:#fff;text-align:center}
+  .lamp{position:absolute;top:0;transform-origin:50% 0;animation:sway 4s ease-in-out infinite}
+  .lamp.l{left:10px}.lamp.r{right:10px;animation-delay:-2s}
+  @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+  @media (prefers-reduced-motion:reduce){.lamp{animation:none}}
+  .promo{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--tet-gold);color:var(--tet-red-dark);font-size:12px;line-height:1.4;font-weight:800;letter-spacing:.04em}
+  h1{font:800 46px/1.15 var(--f-serif);margin:14px 0 6px}
+  .l1{color:var(--tet-gold);font-weight:700;letter-spacing:.12em;font-size:15px}
+  .l2{font:italic 600 20px/1.5 var(--f-serif)}
+  .shot{margin:16px 0;padding:18px 12px;border-radius:24px;background:radial-gradient(circle,#FFFDF7 0%,#FFF1D6 60%,#F6D38A 130%)}
+  .shot :global(img){width:100%;height:auto}
+  .deal{text-align:left}
+  .v{font-size:15px;color:var(--tet-muted)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 6px}
+  .row b{font-size:34px;line-height:1.2;font-weight:800;color:var(--tet-red)}
+  .row span{display:grid;justify-items:end;gap:2px;font-size:15px;line-height:1.4}
+  em{font-style:normal;font-weight:700;font-size:13px;padding:2px 8px;border-radius:6px;background:var(--tet-red);color:#fff}
+  .btn{margin-top:12px}
+</style>

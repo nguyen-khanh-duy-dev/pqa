@@ -1,0 +1,20 @@
+---
+import { Picture } from 'astro:assets';
+import { hasImg, img } from '../../images';
+const photo = 'trabinhan/tam-giac-mach.jpg'; // chưa có ảnh thì tự ẩn
+// Không ghi học hàm và tên riêng ở đoạn 1: mục 1 của bản mô tả cấm dùng danh nghĩa người ngành dược
+---
+<section class="sec cream2" data-section="cau-chuyen" aria-labelledby="cc-t">
+  <p class="kick">CÂU CHUYỆN DƯỢC LIỆU</p>
+  <h2 class="t" id="cc-t">Từ hoa tam giác mạch Hà Giang</h2>
+  {hasImg(photo) && <Picture src={img(photo)} alt="Cánh đồng hoa tam giác mạch Hà Giang" formats={['avif', 'webp']} widths={[380, 760]} sizes="(max-width: 420px) calc(100vw - 40px), 380px" quality={70} loading="lazy" class="ph" />}
+  <p class="s">Trong chuyến đi về Vị Xuyên (Hà Giang) dâng hương tại Nghĩa trang Liệt sĩ, Chủ tịch HĐQT Công ty cổ phần Dược phẩm PQA đã lặng người giữa không gian trầm mặc nơi đây, và gieo vào lòng mong muốn làm điều gì đó ý nghĩa cho mảnh đất và con người vùng cao.</p>
+  <p class="s">Từ đó, hoa tam giác mạch – biểu tượng của Hà Giang – được chọn làm thành phần dược liệu chính, không chỉ tạo dấu ấn riêng cho trà mà còn góp phần nhỏ nâng đỡ sinh kế cho bà con vùng cao.</p>
+  <p class="s">Biến cố tiếp nối khi người anh đồng nghiệp năm nào – một người luôn khỏe mạnh, tận tụy – đã đột ngột ra đi vì đột tử, để lại nỗi tiếc thương và những trăn trở về sức khỏe trong cuộc sống hiện đại.</p>
+  <blockquote>Trà thảo dược ra đời như một lời nhắn gửi: Hãy trân quý và gìn giữ “bình an” mỗi ngày.</blockquote>
+</section>
+<style>
+  section :global(.ph){width:100%;height:auto;border-radius:16px;margin-bottom:16px}
+  .s + .s{margin-top:12px!important}
+  blockquote{margin:20px 0 0;padding:20px;border-radius:16px;background:var(--tet-red);color:#fff;font:600 20px/1.5 var(--f-serif);text-align:center}
+</style>

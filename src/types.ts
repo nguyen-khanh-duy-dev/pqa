@@ -1,4 +1,5 @@
 import data from './content/hen-suyen.json';
+import tba from './content/trabinhan.json';
 
 export interface FeedbackItem {
   displayName: string;
@@ -19,6 +20,10 @@ export type Content = Omit<typeof data, 'feedback'> & {
 
 export const CONTENT = data as Content;
 export const CONTENTS: Record<string, Content> = { [CONTENT.slug]: CONTENT };
+
+/** Trang Trà Bình An (/trabinhan): bán 1 sản phẩm, đơn có địa chỉ và số hộp */
+export const TBA = tba as Omit<typeof tba, 'promo'> & { promo: Omit<typeof tba.promo, 'endDate'> & { endDate: string | null } };
+export const TBA_MAX_QTY = 20;
 
 export const PLACEHOLDER = '/images/placeholder.svg';
 export const vnd = (n: number) => new Intl.NumberFormat('vi-VN').format(n) + 'đ';

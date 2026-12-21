@@ -1,0 +1,32 @@
+---
+import { Picture } from 'astro:assets';
+import box from '../../assets/trabinhan/tra-binh-an-hop.png';
+import { TBA as c, vnd } from '../../types';
+const p = c.product;
+const end = c.promo.endDate?.match(/^\d{4}-(\d{2})-(\d{2})/); // YYYY-MM-DD
+---
+<section class="sec" id="bang-gia" data-section="gia" data-price={p.price} aria-labelledby="gia-t">
+  <p class="kick">GIÁ TẾT</p>
+  <h2 class="t" id="gia-t">Hộp quà Trà Bình An</h2>
+  <div class="box offer">
+    <span class="flag">ƯU ĐÃI TẾT</span>
+    <Picture src={box} alt="Trà Bình An hộp 10 lọ cốm không tan × 20g và túi quà" formats={['avif', 'webp']} widths={[300, 600]} sizes="300px" quality={70} loading="lazy" />
+    <p>{p.variant}</p>
+    <p class="pr"><s>{vnd(p.compareAt)}</s> <b>{vnd(p.price)}</b></p>
+    <p class="chip">Tiết kiệm {vnd(p.saving)}</p>
+    {c.promo.giftBag && <p class="ok bag">Tặng kèm túi quà Tết sang trọng</p>}
+    <p>{c.promo.freeShip && '✓ Miễn phí giao hàng tận nơi'}{end && ` · Ưu đãi đến ${end[2]}/${end[1]}`}</p>
+    <a class="btn" href="#dat-hang">ĐẶT HÀNG</a>
+  </div>
+</section>
+<style>
+  .t{margin-bottom:32px!important}
+  .offer{position:relative;border:3px solid var(--tet-red)!important;padding:28px 16px 18px!important;text-align:center}
+  .flag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);padding:5px 16px;border-radius:999px;background:var(--tet-red);color:#fff;font-weight:800;font-size:13px;line-height:1.5;white-space:nowrap}
+  .offer :global(img){width:100%;max-width:300px;height:auto;margin:0 auto 12px}
+  .pr{display:flex;align-items:baseline;justify-content:center;gap:10px}
+  .pr b{font-size:36px;line-height:1.3;font-weight:800;color:var(--tet-red)!important}
+  .chip{display:inline-block;margin:4px 0 8px!important;padding:4px 12px;border-radius:999px;background:var(--tet-cream-2);color:var(--tet-red-dark);font-weight:700;font-size:14px}
+  .bag{font-weight:800!important}
+  .btn{margin-top:14px}
+</style>

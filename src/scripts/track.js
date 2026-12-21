@@ -90,6 +90,7 @@ document.addEventListener('click', (e) => {
   if (href.startsWith('tel:')) type = 'goi';
   else if (href.includes('zalo.me')) type = 'zalo';
   else if (href === '#tu-van' || el.dataset.cta) type = 'tu-van';
+  else if (href === '#dat-hang') type = 'dat-hang';
   else if (el.closest('[data-package]')) type = 'chon-goi';
   else if (el.matches('[data-cert]')) type = 'xem-chung-nhan';
   if (!type) return;
@@ -114,6 +115,6 @@ document.querySelectorAll('[data-section="faq"] details').forEach((d, i) => {
 });
 
 // 3.8 Video khách hàng: bấm phát video YouTube (VideoFacade.astro)
-document.querySelectorAll('[data-section="chia-se"] .vf-play').forEach((b, i) => {
+document.querySelectorAll('[data-section="chia-se"] .vf-play, [data-section="cam-nhan"] .vf-play').forEach((b, i) => {
   b.addEventListener('click', () => send('video_play', { video_index: i + 1 }), { once: true });
 });

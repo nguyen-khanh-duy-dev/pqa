@@ -7,8 +7,21 @@ import StickyConsult from '../components/StickyConsult.astro';
 import FloatButtons from '../components/FloatButtons.astro';
 import PopupPlan from '../components/PopupPlan.astro';
 import PopupThanks from '../components/PopupThanks.astro';
-interface Props { title: string; description: string; noindex?: boolean }
-const { title, description, noindex = false } = Astro.props;
+interface Props {
+  title: string; description: string; noindex?: boolean;
+  /** tet: trang Trà Bình An – font, màu và khung riêng, không dùng header/footer/popup của Hen Suyễn */
+  theme?: 'tet';
+  slug?: string;
+  /** Đường dẫn ảnh chia sẻ */
+  ogImage?: string;
+  /** content_name gửi Meta Pixel; bỏ trống = tên gói hoặc slug */
+  contentName?: string;
+}
+const { title, description, noindex = false, theme, slug = CONTENT.slug, ogImage, contentName } = Astro.props;
+const tet = theme === 'tet';
+const fonts = tet
+  ? 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap'
+  : 'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&family=Paytone+One&family=Anton&subset=vietnamese&display=swap';
 const GA_ID = import.meta.env.PUBLIC_GA_ID;
 const CLARITY_ID = import.meta.env.PUBLIC_CLARITY_ID;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -26,24 +39,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#006004" />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site)} />}
+    <meta name="theme-color" content={tet ? '#7A0F13' : '#006004'} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&family=Paytone+One&family=Anton&subset=vietnamese&display=swap" />
+    <link rel="stylesheet" href={fonts} />
   </head>
-  <body data-slug={CONTENT.slug}>
-    <div class="page">
-      <Header />
-      <main>
-        <slot />
-      </main>
-      <Footer />
-    </div>
-    <FloatButtons />
-    <PopupPlan />
-    <StickyConsult />
-    <PopupThanks />
+  <body data-slug={slug} data-content-name={contentName} class={tet ? 'tet' : undefined}>
+    {tet ? <slot /> : (
+      <>
+        <div class="page">
+          <Header />
+          <main>
+            <slot />
+          </main>
+          <Footer />
+        </div>
+        <FloatButtons />
+        <PopupPlan />
+        <StickyConsult />
+        <PopupThanks />
+      </>
+    )}
     <script>
       import '../scripts/pixel';
       import '../scripts/form';

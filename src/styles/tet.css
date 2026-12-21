@@ -1,0 +1,35 @@
+/* Trang Trà Bình An. Mọi quy tắc nằm dưới body.tet để không ảnh hưởng trang khác. */
+body.tet{
+  --tet-red:#A3161B; --tet-red-dark:#7A0F13; --tet-gold:#F6D38A; --tet-gold-text:#8A5F14;
+  --tet-cream:#FFF8EC; --tet-cream-2:#FFF1D6; --tet-text:#3A2A20; --tet-muted:#6B5A4C;
+  --tet-green:#2F6B3A; --tet-border:#EAD9BB; --tet-pink:#F7D6E0;
+  --f-body:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --f-serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --header-h:56px; --green-title:var(--tet-red-dark); --red:var(--tet-red); --orange:#D98A00;
+  background:#EFE6D6; color:var(--tet-text); font-size:16px; line-height:1.6;
+}
+.tet .col{width:100%;max-width:var(--col);margin:0 auto;background:var(--tet-cream);overflow-x:clip}
+.tet main{font-size:16px;line-height:1.6}
+.tet p{margin:0}
+.tet b,.tet strong{color:inherit}
+.tet .sec{padding:36px 20px}
+.tet .sec.cream2{background:var(--tet-cream-2)}
+.tet .sec.red{background:var(--tet-red);color:#fff}
+.tet .sec.dark{background:var(--tet-red-dark);color:#fff}
+.tet .sec.green{background:var(--tet-green);color:#fff}
+.tet .kick{font-size:13px;line-height:1.5;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--tet-gold-text);text-align:center;margin:0 0 6px}
+.tet .t{font:800 28px/1.25 var(--f-serif);color:var(--tet-red-dark);text-align:center;margin:0 0 20px;text-wrap:balance;font-variant-numeric:lining-nums}
+.tet :is(.red,.dark,.green) .kick{color:var(--tet-gold)}
+.tet .green .kick{color:#FCE8BC}
+.tet :is(.red,.dark,.green) .t{color:#fff}
+.tet .box{background:#fff;color:var(--tet-text);border:1px solid var(--tet-border);border-radius:16px;padding:16px}
+.tet .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:12px 20px;border:0;border-radius:999px;
+  background:var(--tet-red);color:#fff;font:800 17px/1.2 var(--f-body);text-align:center;text-decoration:none;cursor:pointer}
+.tet .btn:active{filter:brightness(.92)}
+.tet .small{font-size:13px;line-height:1.5;color:var(--tet-muted);text-align:center;margin-top:14px}
+.tet :is(.red,.dark,.green) .small{color:#FBEBD0}
+.tet s{color:var(--tet-muted)}
+.tet .ok{color:var(--tet-green);font-weight:600}
+.tet .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tet .pp{color:var(--tet-text)}
+.tet .pp-thanks{font-family:var(--f-serif);text-transform:none;font-size:28px}

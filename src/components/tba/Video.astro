@@ -1,0 +1,42 @@
+---
+import { Picture } from 'astro:assets';
+import VideoFacade from '../VideoFacade.astro';
+import { hasImg, img } from '../../images';
+import { TBA as c } from '../../types';
+// Tin nhắn chưa có đồng ý của khách (consent: false) chỉ hiện ở bản xem thử, không lên trang thật. Thiếu file ảnh cũng tự ẩn.
+const messages = c.messages.filter((m) => hasImg(m.photo) && (m.consent || process.env.VERCEL_ENV !== 'production'));
+---
+<section class="sec" data-section="cam-nhan" aria-labelledby="cn-t">
+  <p class="kick">CẢM NHẬN KHÁCH HÀNG</p>
+  <h2 class="t" id="cn-t">Người đã uống nói gì?</h2>
+  {c.videos.map((v) => (
+    <div class="vid">
+      <VideoFacade youtubeId={v.youtubeId} cover={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} label="" title={v.title} />
+      <p>{v.title}</p>
+    </div>
+  ))}
+  {messages.length > 0 && (
+    <>
+      <h3>Tin nhắn Zalo khách gửi PQA</h3>
+      {messages.map((m) => (
+        <figure>
+          <Picture src={img(m.photo)} alt={m.alt} formats={['avif', 'webp']} widths={[380, 760]} sizes="(max-width: 420px) calc(100vw - 40px), 380px" quality={75} loading="lazy" />
+          <figcaption><b>{m.name}:</b> “{m.quote}”</figcaption>
+        </figure>
+      ))}
+      <p class="small">Chia sẻ cảm nhận cá nhân của khách hàng. Đã che thông tin cá nhân.</p>
+    </>
+  )}
+</section>
+<style>
+  .vid + .vid{margin-top:20px}
+  .vid p{font-size:15px;line-height:1.5;font-weight:600;margin-top:8px}
+  .vid :global(.vf){margin:0}
+  .vid :global(.vf img),.vid :global(.vf iframe){border-radius:16px}
+  .vid :global(.vf .vf-play){background:var(--tet-red);border:3px solid var(--tet-gold)}
+  .vid :global(.vf .vf-play span){margin-left:24px}
+  h3{margin:28px 0 12px;font:700 21px/1.35 var(--f-serif);color:var(--tet-red-dark);text-align:center}
+  figure{margin:0 0 16px}
+  figure :global(img){width:100%;height:auto;border-radius:14px}
+  figcaption{margin-top:8px;text-align:center}
+</style>

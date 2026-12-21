@@ -1,0 +1,11 @@
+---
+const items = [['10 × 20g', 'lọ cốm không tan'], ['HACCP', 'chứng nhận'], ['0', 'đường kính']];
+---
+<ul class="nums">{items.map(([n, t]) => <li><b>{n}</b><span>{t}</span></li>)}</ul>
+<style>
+  .nums{list-style:none;margin:0;padding:18px 8px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--tet-cream-2);text-align:center}
+  li{display:grid;gap:2px;padding:0 4px}
+  li + li{border-left:1px solid var(--tet-border)}
+  b{font:800 21px/1.3 var(--f-serif);font-variant-numeric:lining-nums;color:var(--tet-red-dark);white-space:nowrap}
+  span{font-size:13px;line-height:1.4;color:var(--tet-muted)}
+</style>

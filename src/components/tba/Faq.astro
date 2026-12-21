@@ -1,0 +1,23 @@
+---
+import { TBA as c } from '../../types';
+const items = [
+  ['Trà Bình An gồm những gì?', 'Tam giác mạch, nhân sâm, cỏ ngọt, hòe hoa, nếp cái hoa vàng, lá bạch quả.'],
+  ['Trà có đường không?', 'Không có đường kính, vị ngọt tự nhiên từ cỏ ngọt.'],
+  ['Hạn sử dụng bao lâu?', `${c.product.shelfLife}.`],
+  ['Pha và uống như thế nào?', '1 lọ 20g trà với 400–700ml nước sôi, giữ nhiệt từ 10–15 phút.'],
+  ['Có giao hàng tận nơi không?', 'Có, miễn phí giao hàng tận nơi.'],
+];
+---
+<section class="sec" data-section="faq" aria-labelledby="faq-t">
+  <h2 class="t" id="faq-t">Câu hỏi thường gặp</h2>
+  {items.map(([q, a]) => <details class="box"><summary>{q}</summary><p>{a}</p></details>)}
+</section>
+<style>
+  details{padding:0 16px!important}
+  details + details{margin-top:10px}
+  summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 0;font-weight:700;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";flex:none;font-size:24px;line-height:1;color:var(--tet-red)}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 0 14px}
+</style>

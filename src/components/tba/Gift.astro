@@ -1,0 +1,14 @@
+---
+const items = [['Biếu ông bà', 'Hộp 10 lọ kèm túi quà'], ['Tặng bố mẹ', 'Trà thảo mộc mỗi ngày'], ['Quà đối tác', 'Lời chúc bình an']];
+---
+<section class="sec red" data-section="qua-tet" aria-labelledby="qt-t">
+  <p class="kick">QUÀ TẾT Ý NGHĨA</p>
+  <h2 class="t" id="qt-t">Gửi “bình an” tới người thân</h2>
+  <ul>{items.map(([b, t]) => <li><b>{b}</b><span>{t}</span></li>)}</ul>
+</section>
+<style>
+  ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  li{display:grid;align-content:start;gap:6px;padding:16px 6px;border:1px solid var(--tet-gold);border-radius:16px;background:var(--tet-red-dark);text-align:center}
+  b{color:var(--tet-gold)!important;font-size:15px;line-height:1.35}
+  span{font-size:13px;line-height:1.45}
+</style>

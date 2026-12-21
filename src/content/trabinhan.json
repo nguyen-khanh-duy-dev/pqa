@@ -1,0 +1,28 @@
+{
+  "slug": "trabinhan",
+  "seo": {
+    "title": "Trà Bình An – Hộp 10 lọ × 20g · Ưu đãi Tết | Dược phẩm PQA",
+    "description": "Trà Bình An từ 6 vị thảo mộc, không đường kính. Ưu đãi Tết 700.000đ, miễn phí giao hàng tận nơi."
+  },
+  "product": {
+    "id": "tra-binh-an-hop-10",
+    "name": "Trà Bình An",
+    "variant": "Hộp 10 lọ cốm không tan × 20g",
+    "price": 700000,
+    "compareAt": 900000,
+    "saving": 200000,
+    "currency": "VND",
+    "tcb": "11/DULISA/2026",
+    "shelfLife": "36 tháng kể từ ngày sản xuất"
+  },
+  "promo": { "label": "ƯU ĐÃI TẾT ĐINH MÙI 2027", "endDate": null, "freeShip": true, "giftBag": true },
+  "contact": { "phone": "0367352792", "phoneDisplay": "0367 352 792", "zalo": "0915742369", "zaloDisplay": "0915 742 369" },
+  "videos": [
+    { "youtubeId": "I7of9la4FOw", "title": "Cảm nhận của mọi người sau khi dùng Trà Bình An" },
+    { "youtubeId": "eASt-R8leGw", "title": "Chia sẻ và cảm nhận từ khách hàng về Trà Bình An tại Hội nghị Khoa học diễn ra tại Cần Thơ" }
+  ],
+  "messages": [
+    { "name": "Anh Lăng", "quote": "Trà thơm dễ uống", "photo": "trabinhan/fb-anh-lang.jpg", "alt": "Tin nhắn Zalo của anh Lăng: Trà thơm dễ uống", "consent": false },
+    { "name": "Chị Thanh", "quote": "Mẹ chị nói uống ngon lắm, mà thấy khoẻ nữa đó em", "photo": "trabinhan/fb-chi-thanh.jpg", "alt": "Tin nhắn Zalo của chị Thanh: Mẹ chị nói uống ngon lắm, mà thấy khoẻ nữa đó em", "consent": false }
+  ]
+}

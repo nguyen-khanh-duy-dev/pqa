@@ -1,0 +1,35 @@
+---
+const items = [
+  { name: 'Nhân sâm', chip: 'Ginsenosides', facts: [
+    ['Chống oxy hóa', 'chống lại quá trình lão hóa, kéo dài tuổi xuân'],
+    ['Bổ gan thận', 'giải độc, thanh nhiệt và tăng cường sức lực'],
+  ] },
+  { name: 'Bạch quả', chip: 'Flavonoid', facts: [
+    ['Chống oxy hóa', 'ngăn ngừa lão hóa, cải thiện lưu thông tuần hoàn máu, đặc biệt là các mạch máu não và tứ chi'],
+    ['Bảo vệ thần kinh', 'cải thiện suy nghĩ, nhận thức và trí nhớ'],
+  ] },
+  { name: 'Nếp cái hoa vàng', chip: 'Axit amin', facts: [
+    ['Hỗ trợ tiêu hóa', 'bổ tỳ vị, có thể làm tăng cảm giác thèm ăn'],
+    ['Bảo vệ thần kinh', 'an thần, bổ tâm huyết'],
+  ] },
+];
+---
+<section class="sec green" data-section="hoat-chat" aria-labelledby="hc-t">
+  <p class="kick">THÀNH PHẦN HOÁ HỌC CÓ TRONG DƯỢC LIỆU</p>
+  <h2 class="t" id="hc-t">Mỗi vị một giá trị</h2>
+  {items.map((i) => (
+    <div class="box">
+      <h3>{i.name} <span>{i.chip}</span></h3>
+      <ul>{i.facts.map(([b, t]) => <li><b>{b}</b> – {t}</li>)}</ul>
+    </div>
+  ))}
+  <p class="small">Nguồn thông tin hoạt chất: suckhoedoisong.vn</p>
+</section>
+<style>
+  .box{background:var(--tet-cream)!important}
+  .box + .box{margin-top:12px}
+  h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;font:700 21px/1.3 var(--f-serif);color:var(--tet-red-dark)}
+  h3 span{padding:3px 10px;border-radius:999px;background:#DFF0E1;color:#24552E;font:600 13px/1.5 var(--f-body)}
+  ul{margin:0;padding:0 0 0 18px}
+  li + li{margin-top:6px}
+</style>
