@@ -11,9 +11,19 @@ import FlowerIcon from './FlowerIcon.astro';
     <FlowerIcon />
     <p><b>Tam giác mạch có Rutin</b> – theo tài liệu khoa học của GS.TS Aditya Ganeshpurkar, có tác dụng tốt đối với mạch máu, tế bào thần kinh, tim mạch, chống oxy hóa.</p>
   </div>
+  <a class="box paper" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5355559/" target="_blank" rel="noopener">
+    <span class="lb">Bài báo khoa học</span>
+    <b lang="en">The Pharmacological Potential of Rutin</b>
+    <span>Ganeshpurkar A, Saluja AK. <i lang="en">Saudi Pharmaceutical Journal</i>, 2017; 25(2): 149–164</span>
+    <span class="go">Xem bài báo (tiếng Anh) ↗</span>
+  </a>
 </section>
 <style>
   .row{display:flex;gap:14px;align-items:flex-start}
   .row + .row{margin-top:12px}
   svg{flex:none}
+  .paper{display:grid;gap:4px;margin-top:12px;color:var(--tet-text);text-decoration:none;font-size:14px;line-height:1.5}
+  .paper b{font:700 18px/1.35 var(--f-serif);color:var(--tet-red-dark)!important}
+  .lb{font-size:13px;font-weight:700;color:var(--tet-gold-text)}
+  .go{font-weight:700;color:var(--tet-red);text-decoration:underline}
 </style>

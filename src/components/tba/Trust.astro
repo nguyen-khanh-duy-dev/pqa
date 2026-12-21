@@ -5,8 +5,8 @@ const std = [['GMP', 'Nhà máy sản xuất'], ['GLP', 'Khu kiểm nghiệm'], 
 const awards = ['Giải thưởng Lê Hữu Trác', 'Sản phẩm chất lượng vàng', 'Chứng nhận thương hiệu vàng', 'Thương hiệu Đông y gia truyền nổi tiếng thời kỳ hội nhập quốc tế'];
 // Ảnh chưa có thì tự ẩn
 const press = [
-  { file: 'trabinhan/bao-skds.jpg', alt: 'Báo Sức khỏe & Đời sống' },
-  { file: 'trabinhan/bao-tien-phong.jpg', alt: 'Báo Tiền Phong viết về Trà Bình An' },
+  { file: 'trabinhan/bao-skds.jpg', alt: 'Báo Sức khỏe & Đời sống', cap: '' },
+  { file: 'trabinhan/bao-tien-phong.jpg', alt: 'Báo Tiền Phong', cap: 'Báo Tiền Phong viết về Rutin, ngày 24/07/2026' },
 ].filter((x) => hasImg(x.file));
 ---
 <section class="sec cream2" data-section="uy-tin" aria-labelledby="ut-t">
@@ -14,7 +14,7 @@ const press = [
   <h2 class="t" id="ut-t">Sản xuất &amp; kiểm nghiệm chuẩn</h2>
   <ul class="std">{std.map(([b, t]) => <li class="box"><b>{b}</b><span>{t}</span></li>)}</ul>
   <ul class="aw">{awards.map((a) => <li>{a}</li>)}</ul>
-  {press.map((x) => <Picture src={img(x.file)} alt={x.alt} formats={['avif', 'webp']} widths={[380, 760]} sizes="(max-width: 420px) calc(100vw - 40px), 380px" quality={70} loading="lazy" class="press" />)}
+  {press.map((x) => <figure class="box"><Picture src={img(x.file)} alt={x.alt} formats={['avif', 'webp']} widths={[380, 760]} sizes="(max-width: 420px) calc(100vw - 40px), 380px" quality={70} loading="lazy" class="press" />{x.cap && <figcaption>{x.cap}</figcaption>}</figure>)}
 </section>
 <style>
   .std{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -24,5 +24,7 @@ const press = [
   .aw{margin:0;padding:0 0 0 20px}
   .aw li + li{margin-top:6px}
   .aw li::marker{color:var(--tet-red)}
-  section :global(.press){width:100%;height:auto;border-radius:16px;margin-top:14px}
+  figure{margin:14px 0 0;text-align:center}
+  figure :global(.press){width:100%;max-width:240px;height:auto;margin:0 auto}
+  figcaption{margin-top:10px;font-size:14px;line-height:1.5;font-weight:600}
 </style>
