@@ -21,6 +21,9 @@
     { "youtubeId": "I7of9la4FOw", "title": "Cảm nhận của mọi người sau khi dùng Trà Bình An" },
     { "youtubeId": "eASt-R8leGw", "title": "Chia sẻ và cảm nhận từ khách hàng về Trà Bình An tại Hội nghị Khoa học diễn ra tại Cần Thơ" }
   ],
+  "quotes": [
+    { "name": "Bác Tùng", "quote": "Uống ổn phết nhỉ! Nhẹ nhàng, êm dịu", "consent": true }
+  ],
   "messages": [
     { "name": "Anh Lăng", "quote": "Trà thơm dễ uống", "photo": "trabinhan/fb-anh-lang.jpg", "alt": "Tin nhắn Zalo của anh Lăng: Trà thơm dễ uống", "consent": true },
     { "name": "Chị Thanh", "quote": "Mẹ chị nói uống ngon lắm, mà thấy khoẻ nữa đó em", "photo": "trabinhan/fb-chi-thanh.jpg", "alt": "Tin nhắn Zalo của chị Thanh: Mẹ chị nói uống ngon lắm, mà thấy khoẻ nữa đó em", "consent": true }

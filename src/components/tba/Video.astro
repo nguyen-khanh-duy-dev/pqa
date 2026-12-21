@@ -5,6 +5,7 @@ import { hasImg, img } from '../../images';
 import { TBA as c } from '../../types';
 // Tin nhắn chưa có đồng ý của khách (consent: false) chỉ hiện ở bản xem thử, không lên trang thật. Thiếu file ảnh cũng tự ẩn.
 const messages = c.messages.filter((m) => hasImg(m.photo) && (m.consent || process.env.VERCEL_ENV !== 'production'));
+const quotes = c.quotes.filter((q) => q.consent);
 ---
 <section class="sec" data-section="cam-nhan" aria-labelledby="cn-t">
   <p class="kick">CẢM NHẬN KHÁCH HÀNG</p>
@@ -14,6 +15,12 @@ const messages = c.messages.filter((m) => hasImg(m.photo) && (m.consent || proce
       <VideoFacade youtubeId={v.youtubeId} cover={`https://i.ytimg.com/vi/${v.youtubeId}/hqdefault.jpg`} label="" title={v.title} />
       <p>{v.title}</p>
     </div>
+  ))}
+  {quotes.map((q) => (
+    <figure class="box q">
+      <blockquote>“{q.quote}”</blockquote>
+      <figcaption><b>{q.name}</b></figcaption>
+    </figure>
   ))}
   {messages.length > 0 && (
     <>
@@ -39,5 +46,7 @@ const messages = c.messages.filter((m) => hasImg(m.photo) && (m.consent || proce
   h3{margin:28px 0 12px;font:700 21px/1.35 var(--f-serif);color:var(--tet-red-dark);text-align:center}
   figure{margin:0 0 16px}
   figure :global(img){width:100%;height:auto;border-radius:14px}
+  .q{margin:24px 0 0}
+  blockquote{margin:0;font:600 20px/1.45 var(--f-serif);color:var(--tet-red-dark);text-align:center}
   figcaption{margin-top:8px;text-align:center}
 </style>
