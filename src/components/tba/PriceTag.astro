@@ -1,5 +1,6 @@
 ---
 // Khối giá dùng chung (đầu trang và bảng giá): giá gốc gạch → giá Tết, nhãn % ở góc
+import Countdown from './Countdown.astro';
 import { TBA as c, TBA_OFF, vnd } from '../../types';
 const p = c.product;
 ---
@@ -7,6 +8,7 @@ const p = c.product;
   <span class="off">{TBA_OFF}</span>
   <p class="old">Giá gốc <s>{vnd(p.compareAt)}</s></p>
   <p class="now"><span>Giá Tết chỉ còn</span> <b>{vnd(p.price)}</b></p>
+  <Countdown />
 </div>
 <style>
   .pt{position:relative;margin:14px 0 12px;padding:14px 12px 12px;border-radius:14px;background:var(--tet-cream-2);text-align:center}

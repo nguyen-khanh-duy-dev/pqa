@@ -1,0 +1,33 @@
+---
+// Đếm ngược tới hết ngày promo.endDate (YYYY-MM-DD, giờ Việt Nam). Chưa có ngày thì không hiện; hết hạn thì tự ẩn.
+// Phải là ngày kết thúc thật, giống nhau với mọi khách.
+import { TBA as c } from '../../types';
+const end = c.promo.endDate;
+const units = [['d', 'ngày'], ['h', 'giờ'], ['m', 'phút'], ['s', 'giây']];
+---
+{end && (
+  <div class="cd" data-countdown={`${end}T23:59:59+07:00`} role="timer" aria-label={`Ưu đãi đến hết ngày ${end.split('-').reverse().join('/')}`}>
+    <p>Ưu đãi kết thúc sau</p>
+    <div class="u" aria-hidden="true">{units.map(([k, t]) => <span><b data-u={k}>--</b>{t}</span>)}</div>
+  </div>
+)}
+<style>
+  .cd{margin-top:12px;padding-top:12px;border-top:1px dashed var(--tet-red)}
+  .cd[hidden]{display:none}
+  p{font-size:14px;font-weight:700;color:var(--tet-red-dark)}
+  .u{display:flex;justify-content:center;gap:8px;margin-top:6px}
+  .u span{display:grid;gap:2px;width:52px;font-size:12px;line-height:1.4;color:var(--tet-muted)}
+  .u b{padding:6px 0;border-radius:8px;background:var(--tet-red-dark);color:var(--tet-gold)!important;font-size:21px;line-height:1.3;font-weight:800;font-variant-numeric:tabular-nums}
+</style>
+<script>
+  const els = [...document.querySelectorAll<HTMLElement>('[data-countdown]')];
+  const tick = () => {
+    for (const el of els) {
+      const s = Math.floor((Date.parse(el.dataset.countdown!) - Date.now()) / 1000);
+      el.hidden = !(s > 0);
+      const v: Record<string, number> = { d: Math.floor(s / 86400), h: Math.floor(s / 3600) % 24, m: Math.floor(s / 60) % 60, s: s % 60 };
+      el.querySelectorAll<HTMLElement>('[data-u]').forEach((b) => { b.textContent = String(v[b.dataset.u!]).padStart(2, '0'); });
+    }
+  };
+  if (els.length) { tick(); setInterval(tick, 1000); }
+</script>
