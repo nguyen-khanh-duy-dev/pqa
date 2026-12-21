@@ -7,10 +7,10 @@ const p = c.product;
   <h2 class="t" id="dh-t">Đặt Trà Bình An</h2>
   <form data-lead-form data-source="tu-van" data-order={p.id} data-price={p.price} data-clarity-mask="true" novalidate>
     <label for="of-name">Họ và tên</label>
-    <input id="of-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="of-name-e" />
+    <input id="of-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Ví dụ: Nguyễn Văn An" required aria-describedby="of-name-e" />
     <p class="e" id="of-name-e" data-err="name"></p>
     <label for="of-phone">Số điện thoại</label>
-    <input id="of-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" required aria-describedby="of-phone-e" />
+    <input id="of-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="Ví dụ: 0912 345 678" required aria-describedby="of-phone-e" />
     <p class="e" id="of-phone-e" data-err="phone"></p>
     <label for="of-addr">Địa chỉ nhận hàng</label>
     <input id="of-addr" name="address" type="text" autocomplete="street-address" maxlength="200" placeholder="Số nhà, xã/phường, tỉnh/thành" required aria-describedby="of-addr-e" />
