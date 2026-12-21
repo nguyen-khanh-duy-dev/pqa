@@ -119,7 +119,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
               event_name: 'Lead', event_time: Math.floor(at / 1000), event_id: eventId,
               action_source: 'website', event_source_url: lead.pageUrl,
               user_data: {
-                ph: [sha256(toE164(phone))], fn: [sha256(name)],
+                // /trabinhan ghi rõ thông tin chỉ dùng để xác nhận đơn và giao hàng → không gửi tên, SĐT (kể cả đã băm) cho Meta
+                ...(tea ? {} : { ph: [sha256(toE164(phone))], fn: [sha256(name)] }),
                 client_ip_address: ip || undefined,
                 client_user_agent: request.headers.get('user-agent') ?? '',
                 fbp: d.fbp || undefined, fbc: d.fbc || undefined,

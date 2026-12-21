@@ -25,6 +25,10 @@ const p = c.product;
     <p class="e" id="of-qty-e" data-err="quantity"></p>
     <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
     <button type="submit">ĐẶT QUÀ TẾT</button>
+    <ul class="safe">
+      <li>Thanh toán khi nhận hàng, được kiểm tra hàng trước</li>
+      <li>Thông tin của bạn chỉ dùng để xác nhận đơn và giao hàng</li>
+    </ul>
   </form>
   <p class="small">Tư vấn viên PQA sẽ gọi xác nhận đơn. Tặng kèm túi quà Tết, miễn phí giao hàng tận nơi.</p>
 </section>
@@ -42,4 +46,7 @@ const p = c.product;
   .last s{color:#F3D9D0!important;font-size:15px}
   #of-qty{width:92px;text-align:center}
   button{width:100%;height:56px;margin-top:20px;border:0;border-radius:999px;background:var(--tet-gold);color:var(--tet-red-dark);font:800 18px/1.2 var(--f-body);cursor:pointer}
+  .safe{list-style:none;margin:16px 0 0;padding:12px 14px;border:1px solid var(--tet-gold);border-radius:12px;display:grid;gap:8px;font-size:15px;line-height:1.45}
+  .safe li{position:relative;padding-left:24px}
+  .safe li::before{content:"✓";position:absolute;left:0;color:var(--tet-gold);font-weight:800}
 </style>

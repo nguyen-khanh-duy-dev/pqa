@@ -16,6 +16,7 @@ const end = c.promo.endDate?.match(/^\d{4}-(\d{2})-(\d{2})/); // YYYY-MM-DD
     <PriceTag />
     {c.promo.giftBag && <p class="ok bag">Tặng kèm túi quà Tết sang trọng</p>}
     <p>{c.promo.freeShip && '✓ Miễn phí giao hàng tận nơi'}{end && ` · Ưu đãi đến ${end[2]}/${end[1]}`}</p>
+    <p>✓ Thanh toán khi nhận hàng, được kiểm tra hàng trước</p>
     <a class="btn" href="#dat-hang">ĐẶT HÀNG</a>
   </div>
 </section>
