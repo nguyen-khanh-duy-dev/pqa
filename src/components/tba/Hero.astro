@@ -19,6 +19,7 @@ const p = c.product;
   <h1 id="hero-t">{p.name}</h1>
   <p class="l1">NÂNG NIU CUỘC SỐNG</p>
   <p class="l2">Trân trọng biết ơn</p>
+  <p class="slogan">Tết này, mang bình an về nhà</p>
   <div class="shot">
     <Picture src={box} alt="Trà Bình An hộp 10 lọ cốm không tan × 20g và túi quà" formats={['avif', 'webp']} widths={[380, 570, 760, 1140]}
       sizes="(max-width: 420px) calc(100vw - 40px), 380px" quality={70} loading="eager" fetchpriority="high" decoding="async" />
@@ -44,6 +45,7 @@ const p = c.product;
   h1{font:800 46px/1.15 var(--f-serif);margin:14px 0 6px}
   .l1{color:var(--tet-gold);font-weight:700;letter-spacing:.12em;font-size:15px}
   .l2{font:italic 600 20px/1.5 var(--f-serif)}
+  .slogan{margin-top:10px!important;color:var(--tet-gold);font:700 22px/1.35 var(--f-serif)}
   .shot{margin:16px 0;padding:18px 12px;border-radius:24px;background:radial-gradient(circle,#FFFDF7 0%,#FFF1D6 60%,#F6D38A 130%)}
   .shot :global(img){width:100%;height:auto}
   .deal{text-align:left}

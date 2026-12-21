@@ -33,8 +33,9 @@ const messages = c.messages.filter((m) => hasImg(m.photo) && (m.consent || proce
   .vid p{font-size:15px;line-height:1.5;font-weight:600;margin-top:8px}
   .vid :global(.vf){margin:0}
   .vid :global(.vf img),.vid :global(.vf iframe){border-radius:16px}
-  .vid :global(.vf .vf-play){background:var(--tet-red);border:3px solid var(--tet-gold)}
-  .vid :global(.vf .vf-play span){margin-left:24px}
+  /* giống nút play mặc định của YouTube */
+  .vid :global(.vf .vf-play){width:68px;height:48px;border-radius:12px;background:#f00}
+  .vid :global(.vf .vf-play span){margin:0 auto}
   h3{margin:28px 0 12px;font:700 21px/1.35 var(--f-serif);color:var(--tet-red-dark);text-align:center}
   figure{margin:0 0 16px}
   figure :global(img){width:100%;height:auto;border-radius:14px}
