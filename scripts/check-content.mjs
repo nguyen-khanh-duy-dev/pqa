@@ -19,6 +19,7 @@ const ALLOW = [
 // Chỉ được phép trong đúng file ghi ở đây
 const ALLOW_IN = {
   'Story.astro': ['đột ngột ra đi vì đột tử'],
+  'Reference.astro': ['dot-tu-va-benh-alzheimer-post1862155'], // địa chỉ bài báo, không hiện trên trang
   'hen-suyen.json': ['"hotline":', '{hotline}'], // tên trường, không phải chữ hiện trên trang
 };
 // Câu đã có sẵn trên trang đang chạy: chỉ nhắc, chờ chủ dự án đổi
