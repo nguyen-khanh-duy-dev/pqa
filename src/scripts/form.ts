@@ -106,6 +106,8 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
     void send(lead).then((ok) => {
       if (ok) {
         track('Lead', { content_name: document.body.dataset.contentName || pkg || slug, content_category: source, currency: 'VND', ...(value ? { value } : {}) }, { eventID: eventId });
+        // Chỉ trang /trabinhan; dùng lại eventID của Lead (Meta khử trùng theo tên sự kiện + eventID nên không đụng nhau)
+        if (slug === 'trabinhan') track('CompleteRegistration', { content_name: 'tra-binh-an', status: true }, { eventID: eventId });
         // GA4: tuyệt đối không gửi tên, SĐT, địa chỉ hay eventId
         window.gtag?.('event', 'generate_lead', { currency: 'VND', ...(value ? { value } : {}), package: pkg || slug, form_source: source, ...(order ? { quantity } : {}) });
       } else {
