@@ -158,4 +158,17 @@ body.tet{
 .tet .bar{grid-template-columns:auto auto minmax(0,1fr);gap:6px}
 .tet .bar a{padding:4px 8px;font-size:1rem;line-height:1.25;text-align:center}
 .tet .bar a.m{white-space:normal}
+.tet .pledge .wrap,.tet .herbs{grid-template-columns:minmax(0,1fr)}
+.tet .row{grid-template-columns:minmax(0,1fr)}
+.tet .sum{flex-wrap:wrap}
+.tet :is(h1,h2,h3,b,span,p,li,dd){overflow-wrap:anywhere}
+}
+/* Menu máy tính: không đủ chỗ (màn hẹp hoặc chữ to) thì bớt mục, luôn giữ nút Gọi */
+.tet .nav a{white-space:nowrap}
+.tet .top .wrap{height:auto;min-height:60px}
+@media (max-width:66em){
+.tet .nav{gap:14px}.tet .nav a{font-size:1rem}.tet .nav a:nth-last-child(2){display:none}
+}
+@media (max-width:60em){
+.tet .nav a:not(.g){display:none}
 }
