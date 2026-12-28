@@ -7,7 +7,7 @@
   "product": {
     "id": "tra-binh-an-hop-10",
     "name": "Trà Bình An",
-    "variant": "Hộp 10 lọ cốm không tan × 20g",
+    "variant": "Hộp 10 lọ × 20g",
     "price": 700000,
     "compareAt": 900000,
     "saving": 200000,
@@ -15,119 +15,103 @@
     "tcb": "11/DULISA/2026",
     "shelfLife": "36 tháng kể từ ngày sản xuất"
   },
-  "promo": { "label": "ƯU ĐÃI TẾT ĐINH MÙI 2027", "endDate": "2026-12-31", "freeShip": true, "giftBag": true },
-  "contact": { "phone": "0367352792", "phoneDisplay": "0367 352 792", "zalo": "0915742369", "zaloDisplay": "0915 742 369" },
-  "videos": [
-    { "youtubeId": "I7of9la4FOw", "title": "Cảm nhận của mọi người sau khi dùng Trà Bình An" },
-    { "youtubeId": "eASt-R8leGw", "title": "Chia sẻ và cảm nhận từ khách hàng về Trà Bình An tại Hội nghị Khoa học diễn ra tại Cần Thơ" }
-  ],
-  "quotes": [
-    { "name": "Bác Tùng", "quote": "Uống ổn phết nhỉ! Nhẹ nhàng, êm dịu", "consent": true }
-  ],
-  "messages": [
-    { "name": "Anh Lăng", "quote": "Trà thơm dễ uống", "photo": "trabinhan/fb-anh-lang.jpg", "alt": "Tin nhắn Zalo của anh Lăng: Trà thơm dễ uống", "consent": true },
-    { "name": "Chị Thanh", "quote": "Mẹ chị nói uống ngon lắm, mà thấy khoẻ nữa đó em", "photo": "trabinhan/fb-chi-thanh.jpg", "alt": "Tin nhắn Zalo của chị Thanh: Mẹ chị nói uống ngon lắm, mà thấy khoẻ nữa đó em", "consent": true }
-  ],
-  "herbGroups": [
+  "callbackId": "tra-binh-an-goi-lai",
+  "offerEnd": "2026-12-31",
+  "contact": {
+    "phone": "0367352792",
+    "phoneDisplay": "0367 352 792",
+    "zalo": "0915742369",
+    "zaloDisplay": "0915 742 369"
+  },
+  "hero": {
+    "title": "Trà Bình An, quà Tết biếu ông bà, bố mẹ",
+    "sub": "Hộp 10 lọ × 20g, trà 6 vị thảo mộc, không đường kính.",
+    "included": "Đã gồm túi quà và phí giao hàng.",
+    "ticks": [
+      "Tặng kèm túi quà Tết",
+      "Kiểm tra hàng trước, thanh toán khi nhận",
+      "Miễn phí giao hàng tận nơi"
+    ]
+  },
+  "pledges": [
     {
-      "title": "Nguồn Rutin tự nhiên",
-      "herbs": [
-        {
-          "key": "tam-giac-mach",
-          "name": "Tam giác mạch",
-          "badge": "Dược liệu chính",
-          "chips": [
-            "Rutin",
-            "Polyphenol"
-          ],
-          "ring": "#C2185B",
-          "body": "Loài hoa biểu tượng của Hà Giang. Hoa và hạt tam giác mạch chứa Rutin và polyphenol – những hợp chất được giới khoa học quan tâm trong các nghiên cứu về chống oxy hóa.",
-          "role": "Dược liệu chính, tạo nên hương vị và dấu ấn riêng của Trà Bình An.",
-          "alt": "Hoa tam giác mạch"
-        },
-        {
-          "key": "hoe-hoa",
-          "name": "Hòe hoa",
-          "chips": [
-            "Rutin"
-          ],
-          "ring": "#96A046",
-          "body": "Nụ hòe là một trong những nguồn Rutin tự nhiên phong phú. Theo Đông y, hòe hoa có tính mát.",
-          "role": "Cùng tam giác mạch bổ sung Rutin cho công thức.",
-          "alt": "Hoa hòe"
-        }
-      ]
+      "title": "Xem hàng trước",
+      "text": "Đồng ý mới trả tiền"
     },
     {
-      "title": "Vị bổ truyền thống",
-      "herbs": [
-        {
-          "key": "nhan-sam",
-          "name": "Nhân sâm",
-          "chips": [
-            "Ginsenosides"
-          ],
-          "ring": "#B0783C",
-          "body": "Theo Đông y, nhân sâm có công năng đại bổ nguyên khí, bổ Tỳ ích Phế, sinh tân. Ginsenosides là nhóm hoạt chất đặc trưng của nhân sâm.",
-          "role": "Vị bổ đặc trưng, cho hậu vị đậm đà.",
-          "alt": "Củ nhân sâm"
-        },
-        {
-          "key": "la-bach-qua",
-          "name": "Lá bạch quả",
-          "chips": [
-            "Flavonoid",
-            "Terpene lactone"
-          ],
-          "ring": "#5A963C",
-          "body": "Lá bạch quả chứa flavonoid và terpene lactone – những hợp chất được nghiên cứu về tuần hoàn và thần kinh.",
-          "role": "Bổ sung nhóm flavonoid, chất chống oxy hóa tự nhiên.",
-          "alt": "Lá và quả bạch quả"
-        }
-      ]
+      "title": "Giao tận nơi",
+      "text": "Không tính thêm phí"
     },
     {
-      "title": "Hương vị",
-      "herbs": [
-        {
-          "key": "nep-cai-hoa-vang",
-          "name": "Nếp cái hoa vàng",
-          "chips": [
-            "Vitamin",
-            "Axit amin"
-          ],
-          "ring": "#C8A028",
-          "body": "Nguyên liệu thực phẩm truyền thống của người Việt, giàu vitamin và axit amin.",
-          "role": "Cho trà vị thơm bùi, dễ uống.",
-          "alt": "Gạo nếp cái hoa vàng"
-        },
-        {
-          "key": "co-ngot",
-          "name": "Cỏ ngọt",
-          "chips": [
-            "Vị ngọt tự nhiên"
-          ],
-          "ring": "#2F8246",
-          "body": "Tạo vị ngọt tự nhiên, thay cho đường kính.",
-          "role": "Trà có vị hậu ngọt nhẹ mà không cần thêm đường.",
-          "alt": "Lá cỏ ngọt"
-        }
-      ]
+      "title": "Có túi quà",
+      "text": "Sẵn sàng để biếu"
+    },
+    {
+      "title": "Chính hãng PQA",
+      "text": "Chứng nhận HACCP"
     }
   ],
-  "making": {
-    "title": "Trà được làm như thế nào?",
-    "body": "Các vị thảo mộc được chiết bằng nhiệt, rồi tạo thành cốm không tan với tinh bột làm chất kết dính. Khi pha, phần cặn lắng dưới đáy ấm là bình thường – đó là bã dược liệu và tinh bột.",
-    "excipients": "Sản phẩm có chứa gluten."
-  },
+  "gifts": [
+    {
+      "title": "Biếu ông bà",
+      "text": "Hộp quà trang trọng, vị dịu và hậu ngọt nhẹ, dễ uống."
+    },
+    {
+      "title": "Tặng bố mẹ",
+      "text": "Mỗi lọ pha được một ấm, đủ cho cả nhà cùng thưởng trà."
+    },
+    {
+      "title": "Quà cho đối tác",
+      "text": "Cần số lượng nhiều, gọi {phone} để được báo giá."
+    }
+  ],
+  "herbs": [
+    {
+      "key": "tam-giac-mach",
+      "name": "Tam giác mạch",
+      "text": "Vị chính, loài hoa biểu tượng của Hà Giang"
+    },
+    {
+      "key": "nhan-sam",
+      "name": "Nhân sâm",
+      "text": "Cho hậu vị đậm đà"
+    },
+    {
+      "key": "la-bach-qua",
+      "name": "Lá bạch quả",
+      "text": "Cho sắc trà trầm ấm"
+    },
+    {
+      "key": "hoe-hoa",
+      "name": "Hòe hoa",
+      "text": "Nụ hòe phơi khô, vị thanh"
+    },
+    {
+      "key": "nep-cai-hoa-vang",
+      "name": "Nếp cái hoa vàng",
+      "text": "Cho vị thơm bùi, dễ uống"
+    },
+    {
+      "key": "co-ngot",
+      "name": "Cỏ ngọt",
+      "text": "Vị ngọt nhẹ, thay đường kính"
+    }
+  ],
+  "brew": [
+    {
+      "title": "1 lọ 20g",
+      "text": "Cho cốm trà vào ấm hoặc bình giữ nhiệt"
+    },
+    {
+      "title": "400–700ml",
+      "text": "Rót nước sôi, ít nước thì đậm, nhiều nước thì dịu"
+    },
+    {
+      "title": "10–15 phút",
+      "text": "Đậy nắp giữ nhiệt rồi rót phần nước trong"
+    }
+  ],
   "audience": {
-    "forWho": [
-      "Mọi lứa tuổi",
-      "Người trung niên, cao tuổi yêu thích trà thảo mộc",
-      "Người làm việc căng thẳng, muốn một thức uống ấm và thư thái",
-      "Người muốn hạn chế đường kính trong đồ uống",
-      "Người tìm món quà biếu ý nghĩa cho ông bà, bố mẹ, đối tác"
-    ],
     "notFor": [
       "Phụ nữ có thai",
       "Người dị ứng hoặc không dung nạp gluten"
@@ -138,8 +122,67 @@
       "Người có rối loạn đông máu",
       "Người sắp phẫu thuật"
     ],
-    "dailyLimit": "Dùng dưới 70g mỗi ngày (khoảng 3 lọ), theo hướng dẫn của PQA.",
-    "storage": "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Đậy kín nắp sau khi dùng.",
-    "disclaimer": "Trà Bình An là thực phẩm, không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh."
-  }
+    "usage": [
+      "Dưới 70g mỗi ngày (khoảng 3 lọ), theo hướng dẫn của PQA",
+      "Để nơi khô ráo, thoáng mát, tránh nắng trực tiếp",
+      "Đậy kín nắp sau khi dùng"
+    ],
+    "disclaimer": "Sản phẩm là thực phẩm, không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh."
+  },
+  "story": "Hoa tam giác mạch, biểu tượng của Hà Giang, được chọn làm vị chính của trà. Lựa chọn này tạo nên dấu ấn riêng cho Trà Bình An và góp phần nhỏ nâng đỡ sinh kế cho bà con vùng cao.",
+  "messages": [
+    {
+      "name": "Anh Lăng",
+      "quote": "Trà thơm dễ uống",
+      "photo": "trabinhan/fb-anh-lang.jpg",
+      "alt": "Tin nhắn Zalo của anh Lăng: Trà thơm dễ uống",
+      "consent": true
+    }
+  ],
+  "quotes": [
+    {
+      "name": "Bác Tùng",
+      "quote": "Uống ổn phết nhỉ! Nhẹ nhàng, êm dịu",
+      "consent": true
+    }
+  ],
+  "faq": [
+    {
+      "q": "Trà Bình An gồm những gì?",
+      "a": "Tam giác mạch, nhân sâm, cỏ ngọt, hòe hoa, nếp cái hoa vàng, lá bạch quả. Sản phẩm có chứa gluten."
+    },
+    {
+      "q": "Trà có đường không?",
+      "a": "Không có đường kính, vị ngọt tự nhiên từ cỏ ngọt."
+    },
+    {
+      "q": "Vì sao có cặn dưới đáy ấm?",
+      "a": "Trà ở dạng cốm không tan. Phần cặn là bã thảo mộc và tinh bột, bạn chỉ cần rót phần nước phía trên."
+    },
+    {
+      "q": "Hạn sử dụng bao lâu?",
+      "a": "36 tháng kể từ ngày sản xuất."
+    },
+    {
+      "q": "Có được xem hàng trước không?",
+      "a": "Có. Bạn kiểm tra hàng rồi mới thanh toán, miễn phí giao hàng tận nơi."
+    }
+  ],
+  "policies": [
+    {
+      "slug": "giao-hang-thanh-toan",
+      "title": "Giao hàng và thanh toán",
+      "body": []
+    },
+    {
+      "slug": "doi-tra",
+      "title": "Đổi trả",
+      "body": []
+    },
+    {
+      "slug": "bao-mat",
+      "title": "Bảo mật thông tin",
+      "body": []
+    }
+  ]
 }

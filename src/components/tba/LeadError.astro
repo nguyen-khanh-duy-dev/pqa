@@ -1,0 +1,6 @@
+---
+// Báo khi gửi chưa được. Lead vẫn nằm trong hàng chờ của máy (outbox.ts) và tự gửi lại.
+import { TBA as c } from '../../types';
+const k = c.contact;
+---
+<p class="e" data-lead-err role="alert" hidden>Chưa gửi được, thông tin bạn nhập vẫn còn. Bạn bấm gửi lại, hoặc gọi <a href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a>.</p>

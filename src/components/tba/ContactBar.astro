@@ -1,0 +1,10 @@
+---
+// Thanh đáy, chỉ hiện dưới 820px. Tự ẩn khi form đặt hàng đang trên màn hình (scripts/tba.ts).
+import { TBA as c, vnd } from '../../types';
+const k = c.contact;
+---
+<nav class="bar" aria-label="Liên hệ nhanh">
+  <a href={`tel:${k.phone}`} data-contact="call">Gọi</a>
+  <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">Zalo</a>
+  <a class="m" href="#dat-hang">Đặt hàng {vnd(c.product.price)}</a>
+</nav>

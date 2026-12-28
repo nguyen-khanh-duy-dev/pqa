@@ -18,11 +18,12 @@ const ALLOW = [
 ];
 // Chỉ được phép trong đúng file ghi ở đây
 const ALLOW_IN = {
-  'Story.astro': ['đột ngột ra đi vì đột tử'],
   'hen-suyen.json': ['"hotline":', '{hotline}'], // tên trường, không phải chữ hiện trên trang
 };
 // Câu đã có sẵn trên trang đang chạy: chỉ nhắc, chờ chủ dự án đổi
 const WARN_IN = { 'hen-suyen.json': ['mua hàng yên tâm'] };
+// Trà Bình An là thực phẩm tự công bố: không nhắc hoạt chất hay công dụng với sức khỏe
+const BANNED_TBA = ['rutin', 'tim mạch', 'mạch máu', 'mao mạch', 'đường huyết', 'thần kinh', 'chống oxy hóa', 'khoẻ nữa', 'khỏe nữa'];
 const AFTER_X_DAYS = /sau\s+\d+\s+(ngày|tuần|tháng)/i;
 const TODO = 'CẦN XÁC NHẬN';
 // ALLOW_TODO=1 (chỉ dùng cho bản xem thử): ô chưa xác nhận chỉ cảnh báo, từ cấm vẫn chặn build
@@ -60,7 +61,7 @@ for (const [f, raw] of files) {
     lower = lower.split(w).join(' ');
   }
   for (const a of ALLOW) lower = lower.split(a).join(' ');
-  for (const w of BANNED) {
+  for (const w of f === 'trabinhan.json' || f.endsWith('.astro') ? [...BANNED, ...BANNED_TBA] : BANNED) {
     const re = new RegExp(`(^|[^\\p{L}])${w.replaceAll('.', '\\.')}([^\\p{L}]|$)`, 'iu');
     if (re.test(lower)) { console.error(`✖ ${f}: có từ cấm "${w}"`); errors++; }
   }

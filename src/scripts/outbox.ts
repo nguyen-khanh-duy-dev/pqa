@@ -45,7 +45,11 @@ async function deliver(lead: Lead): Promise<boolean> {
   try {
     for (let i = 0; ; i++) {
       const r = await post(lead);
-      if (r === 'saved' || r === 'rejected') { remove(lead.eventId); return r === 'saved'; }
+      if (r === 'saved' || r === 'rejected') {
+        remove(lead.eventId);
+        if (r === 'saved') dispatchEvent(new CustomEvent('lead-saved', { detail: lead.eventId })); // tba.ts: lead kẹt đã gửi xong ở phía sau
+        return r === 'saved';
+      }
       if (r === 'failed' || i >= RETRY_MS.length) return false;
       await wait(RETRY_MS[i]!);
     }
@@ -54,9 +58,12 @@ async function deliver(lead: Lead): Promise<boolean> {
 
 /** Cất lead vào máy trước rồi mới gửi. Trả về true nếu server đã lưu. */
 export function send(lead: Lead) {
-  write([...read(), lead]);
+  write([...read().filter((l) => l.eventId !== lead.eventId), lead]);
   return deliver(lead);
 }
+
+/** Bỏ một lead còn kẹt (khách đã sửa thông tin và gửi bản mới) */
+export const drop = remove;
 
 /** Gửi lại các lead còn kẹt. Trả về mã những lead đã gửi được. */
 export async function flush(minAge = SETTLE): Promise<string[]> {
