@@ -1,0 +1,8 @@
+---
+// Chọn số hộp. Các nhóm trên trang luôn cùng một lựa chọn (scripts/tba.ts, [data-pack])
+import { NT, vnd } from '../../types';
+const { name, legend } = Astro.props as { name: string; legend: string };
+---
+<fieldset class="packs"><legend>{legend}</legend>
+  {NT.packs.map((p, i) => <label class="pack"><input type="radio" name={name} value={p.n} checked={i === 0} data-pack /><b>{p.n} hộp</b><em>{vnd(p.n * NT.product.price)}</em><span>{p.days}</span></label>)}
+</fieldset>

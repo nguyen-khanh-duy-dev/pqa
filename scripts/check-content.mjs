@@ -19,12 +19,17 @@ const ALLOW = [
 // Chỉ được phép trong đúng file ghi ở đây
 const ALLOW_IN = {
   'LoiIch.astro': ['chi cục an toàn thực phẩm ninh bình'], // tên cơ quan
+  // Cốm Nhuận Tràng: chỉ cho đúng các câu khuyên khách đi hỏi bác sĩ và tên cơ quan
+  'nhuan-trang.json': ['hỏi bác sĩ đang điều trị', 'hỏi bác sĩ'],
+  'nt/nhuan-trang.astro': ['hỏi bác sĩ, đừng tự ngừng thuốc', 'cục an toàn thực phẩm'],
   'hen-suyen.json': ['"hotline":', '{hotline}'], // tên trường, không phải chữ hiện trên trang
 };
 // Câu đã có sẵn trên trang đang chạy: chỉ nhắc, chờ chủ dự án đổi
 const WARN_IN = { 'hen-suyen.json': ['mua hàng yên tâm'] };
 // Trà Bình An là thực phẩm tự công bố: không nhắc công dụng với sức khỏe
 const BANNED_TBA = ['phòng ngừa', 'huyết áp', 'tiểu đường', 'mỡ máu', 'đề kháng', 'giải độc', 'an thần', 'bổ não', 'tim mạch', 'mạch máu', 'mao mạch', 'đường huyết', 'thần kinh', 'chống oxy hóa', 'khoẻ nữa', 'khỏe nữa'];
+// Cốm Nhuận Tràng: theo mục "Không đưa vào" trong PQA-nhuan-trang-nghien-cuu-trang-chay-ads.md
+const BANNED_NT = ['không quay trở lại', 'thánh dược', 'lô hội', 'đã bán', 'fda', 'hết táo bón', 'chống ung thư', 'suy nhược'];
 const AFTER_X_DAYS = /sau\s+\d+\s+(ngày|tuần|tháng)/i;
 const TODO = 'CẦN XÁC NHẬN';
 // ALLOW_TODO=1 (chỉ dùng cho bản xem thử): ô chưa xác nhận chỉ cảnh báo, từ cấm vẫn chặn build
@@ -44,14 +49,17 @@ const maskSafety = (f, raw) => {
   return JSON.stringify(walk(JSON.parse(raw), ''), null, 1);
 };
 const TBA_DIR = 'src/components/tba';
+const stripSrc = (path) => {
+  const src = readFileSync(path, 'utf8')
+    .replace(/<style[\s\S]*?<\/style>/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/ .*$/gm, '');
+  return src + '\n' + src.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
+};
 const files = [
+  ...readdirSync('src/components/nt').filter((f) => f.endsWith('.astro')).map((f) => [`nt/${f}`, stripSrc(`src/components/nt/${f}`)]),
+  ['nt/nhuan-trang.astro', stripSrc('src/pages/nhuan-trang.astro')],
   ...readdirSync('src/content').filter((f) => f.endsWith('.json')).map((f) => [f, maskSafety(f, readFileSync(`src/content/${f}`, 'utf8'))]),
   // Component: bỏ CSS và ghi chú, rồi quét cả bản còn thẻ (alt, aria-label) lẫn bản bỏ thẻ (cụm từ bị thẻ <b> cắt đôi)
-  ...readdirSync(TBA_DIR).filter((f) => f.endsWith('.astro')).map((f) => {
-    const src = readFileSync(`${TBA_DIR}/${f}`, 'utf8')
-      .replace(/<style[\s\S]*?<\/style>/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|\s)\/\/ .*$/gm, '');
-    return [f, src + '\n' + src.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ')];
-  }),
+  ...readdirSync(TBA_DIR).filter((f) => f.endsWith('.astro')).map((f) => [f, stripSrc(`${TBA_DIR}/${f}`)]),
 ];
 for (const [f, raw] of files) {
   const text = raw.normalize('NFC');
@@ -62,7 +70,8 @@ for (const [f, raw] of files) {
     lower = lower.split(w).join(' ');
   }
   for (const a of ALLOW) lower = lower.split(a).join(' ');
-  for (const w of f === 'trabinhan.json' || f.endsWith('.astro') ? [...BANNED, ...BANNED_TBA] : BANNED) {
+  const nt = f === 'nhuan-trang.json' || f.startsWith('nt/');
+  for (const w of nt ? [...BANNED, ...BANNED_NT] : f === 'trabinhan.json' || f.endsWith('.astro') ? [...BANNED, ...BANNED_TBA] : BANNED) {
     const re = new RegExp(`(^|[^\\p{L}])${w.replaceAll('.', '\\.')}([^\\p{L}]|$)`, 'iu');
     if (re.test(lower)) { console.error(`✖ ${f}: có từ cấm "${w}"`); errors++; }
   }

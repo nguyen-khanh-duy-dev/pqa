@@ -1,0 +1,209 @@
+{
+  "slug": "nhuan-trang",
+  "seo": {
+    "title": "Cốm Nhuận Tràng PQA – Hỗ trợ người bị táo bón | Dược phẩm PQA",
+    "description": "Cốm Nhuận Tràng PQA, thực phẩm bảo vệ sức khỏe từ 9 cao dược liệu, hỗ trợ người bị táo bón. Miễn phí giao hàng, kiểm tra hàng trước, thanh toán khi nhận."
+  },
+  "product": {
+    "id": "nhuan-trang-hop-25",
+    "name": "Cốm Nhuận Tràng PQA",
+    "variant": "Hộp 25 gói × 5g",
+    "price": 176000,
+    "currency": "VND"
+  },
+  "callbackId": "nhuan-trang-goi-lai",
+  "contact": {
+    "phone": "0367352792",
+    "phoneDisplay": "0367 352 792",
+    "zalo": "0915742369",
+    "zaloDisplay": "0915 742 369",
+    "facebook": "https://www.facebook.com/profile.php?id=61596930159207"
+  },
+  "packs": [
+    {
+      "n": 1,
+      "days": "3–4 ngày"
+    },
+    {
+      "n": 3,
+      "days": "8–12 ngày"
+    },
+    {
+      "n": 5,
+      "days": "14–20 ngày"
+    }
+  ],
+  "signs": [
+    "Đi tiêu ít hơn 3 lần mỗi tuần",
+    "Phân khô cứng, vón cục",
+    "Phải rặn nhiều, ngồi lâu",
+    "Đi xong vẫn thấy chưa hết"
+  ],
+  "habits": [
+    [
+      "Ăn ít rau, ít chất xơ",
+      "Thêm rau, trái cây, đậu vào mỗi bữa"
+    ],
+    [
+      "Uống ít nước",
+      "Uống đủ nước, chia đều trong ngày"
+    ],
+    [
+      "Ngồi lâu, ít vận động",
+      "Đi bộ hoặc vận động nhẹ hằng ngày"
+    ],
+    [
+      "Hay nhịn đi vệ sinh",
+      "Đi đúng giờ, không nhịn khi buồn đi"
+    ],
+    [
+      "Nhiều rượu bia, đồ cay nóng",
+      "Giảm bớt, thay bằng món luộc, canh"
+    ]
+  ],
+  "actions": [
+    {
+      "title": "Tư âm, dưỡng huyết",
+      "text": "Theo Đông y, cơ thể khô nóng, huyết kém dễ làm phân khô. Bước này bồi bổ phần âm và huyết."
+    },
+    {
+      "title": "Sinh tân, nhuận tràng",
+      "text": "Sinh thêm tân dịch để lòng ruột đủ ẩm, giúp phân bớt khô."
+    },
+    {
+      "title": "Phá kết, thông tiện",
+      "text": "Hỗ trợ việc đi tiêu thuận lợi hơn khi phân bị kết lại."
+    }
+  ],
+  "herbs": [
+    {
+      "key": "huyen-sam",
+      "name": "Huyền sâm",
+      "mg": 420,
+      "role": "Tư âm, nhuận táo"
+    },
+    {
+      "key": "mach-mon",
+      "name": "Mạch môn",
+      "mg": 420,
+      "role": "Dưỡng vị, sinh tân"
+    },
+    {
+      "key": "sinh-dia",
+      "name": "Sinh địa",
+      "mg": 420,
+      "role": "Bổ âm, sinh huyết dịch"
+    },
+    {
+      "key": "thao-quyet-minh",
+      "name": "Thảo quyết minh",
+      "mg": 350,
+      "role": "Nhuận tràng, thông tiện"
+    },
+    {
+      "key": "hoai-son",
+      "name": "Hoài sơn",
+      "mg": 210,
+      "role": "Bổ tỳ vị"
+    },
+    {
+      "key": "son-thu",
+      "name": "Sơn thù",
+      "mg": 210,
+      "role": "Bổ can thận"
+    }
+  ],
+  "herbsMore": [
+    {
+      "name": "Bạch linh",
+      "mg": 170
+    },
+    {
+      "name": "Mẫu đơn bì",
+      "mg": 160
+    },
+    {
+      "name": "Trạch tả",
+      "mg": 160
+    }
+  ],
+  "dose": [
+    [
+      "Người lớn",
+      "2–3 gói"
+    ],
+    [
+      "Trên 12 tuổi",
+      "1–2 gói"
+    ],
+    [
+      "6–12 tuổi",
+      "1 gói"
+    ],
+    [
+      "2–5 tuổi",
+      "1/2 gói"
+    ],
+    [
+      "Dưới 2 tuổi",
+      "Hỏi ý kiến bác sĩ"
+    ]
+  ],
+  "care": [
+    {
+      "title": "Không dùng cho",
+      "items": [
+        "Phụ nữ có thai",
+        "Người mẫn cảm với bất kỳ thành phần nào"
+      ]
+    },
+    {
+      "title": "Hỏi bác sĩ trước khi dùng",
+      "items": [
+        "Phụ nữ đang cho con bú",
+        "Người đang dùng thuốc hoặc có bệnh nền",
+        "Người mắc tiểu đường, vì cốm có lactose"
+      ]
+    },
+    {
+      "title": "Đi khám sớm, đừng tự xử lý",
+      "items": [
+        "Đi tiêu ra máu, sụt cân",
+        "Đau bụng dữ dội, nôn, không đánh hơi được",
+        "Táo bón mới xuất hiện hoặc kéo dài trên 3 tuần"
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Bao lâu thì thấy hiệu quả?",
+      "a": "Tùy cơ địa mỗi người, không có mốc ngày chung. PQA hướng dẫn mỗi đợt dùng 3 tháng. Nếu dùng mà không đỡ, bạn nên đi khám để tìm nguyên nhân."
+    },
+    {
+      "q": "Trẻ nhỏ dùng được không?",
+      "a": "Trẻ từ 2 tuổi dùng theo bảng liều. Trẻ dưới 2 tuổi cần hỏi bác sĩ trước."
+    },
+    {
+      "q": "Có đường không?",
+      "a": "Không có đường kính (saccarose). Phụ liệu là lactose, nên người tiểu đường hoặc không dung nạp lactose cần hỏi bác sĩ trước."
+    },
+    {
+      "q": "Đang uống thuốc khác thì sao?",
+      "a": "Hãy hỏi bác sĩ đang điều trị. Sản phẩm không thay thế thuốc được kê."
+    },
+    {
+      "q": "Giá bao nhiêu một hộp?",
+      "a": "{price} một hộp 25 gói × 5g, miễn phí giao hàng tận nơi."
+    },
+    {
+      "q": "Bảo quản thế nào?",
+      "a": "Để nơi khô ráo, tránh ánh sáng trực tiếp, xa tầm tay trẻ em."
+    }
+  ],
+  "legal": {
+    "registration": "14/2018/ĐKSP",
+    "adApproval": "01461/2019/ATTP-XNQC",
+    "shelfLife": "36 tháng kể từ ngày sản xuất"
+  },
+  "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh."
+}

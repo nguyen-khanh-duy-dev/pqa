@@ -1,11 +1,11 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
-import { CONTENTS, TBA, TBA_MAX_QTY, leadValue, pkgLabel, validPkg, vnd } from '../../types';
+import { CONTENTS, SHOPS, TBA_MAX_QTY, leadValue, pkgLabel, validPkg, vnd } from '../../types';
 
 export const prerender = false; // chạy server trên Vercel Function (region sin1 theo vercel.json)
 
 // /hen-suyen: lead tư vấn, chỉ Họ tên + Số điện thoại. Tư vấn viên gọi lại, không chốt đơn trên trang.
-// /trabinhan: đơn đặt hàng, thêm địa chỉ (bắt buộc) và số hộp; giá luôn tính lại ở server.
+// /trabinhan, /nhuan-trang (SHOPS): đơn đặt hàng, thêm địa chỉ (bắt buộc) và số hộp; giá luôn tính lại ở server.
 //             kind "callback" (ô "Gọi lại"): chỉ có số điện thoại, chưa phải đơn hàng.
 const sha256 = (s: string) => createHash('sha256').update(s.trim().toLowerCase()).digest('hex');
 const PHONE = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
@@ -25,8 +25,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   try { d = await request.json(); } catch { return json({ ok: false }, 400); }
 
   if (d.website) return json({ ok: true }); // honeypot
-  const tea = d.slug === TBA.slug;
-  const c = tea ? undefined : CONTENTS[d.slug];
+  const shop = Object.hasOwn(SHOPS, String(d.slug)) ? SHOPS[d.slug] : undefined;
+  const tea = !!shop;
+  const c = tea || !Object.hasOwn(CONTENTS, String(d.slug)) ? undefined : CONTENTS[d.slug];
   const callback = tea && d.kind === 'callback';
   const name = callback ? '' : str(d.name, 60);
   const phone = clean(str(d.phone, 20));
@@ -36,11 +37,11 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if ((!c && !tea) || (!callback && ((tea && address.length < 5) || name.length < 2)) || !PHONE.test(phone) || !/^[\w-]{8,64}$/.test(eventId))
     return json({ ok: false, error: 'invalid' }, 422);
 
-  const slug = c?.slug ?? TBA.slug;
+  const slug = c?.slug ?? shop!.slug;
   const src0 = callback ? 'goi-lai' : (tea ? TBA_SOURCE.includes(d.source) : SOURCE[d.source]) ? d.source : 'trang';
   // Gói khách chọn trong popup liệu trình (nếu có). Mã lạ → bỏ, giá trị tính lại ở server.
-  const pkg = callback ? (d.package === TBA.quoteId ? TBA.quoteId : TBA.callbackId) : !c ? TBA.product.id : typeof d.package === 'string' && validPkg(c, d.package) ? d.package : '';
-  const value = c ? leadValue(c, pkg || undefined) : TBA.product.price * quantity;
+  const pkg = callback ? (shop!.quoteId && d.package === shop!.quoteId ? shop!.quoteId : shop!.callbackId) : !c ? shop!.product.id : typeof d.package === 'string' && validPkg(c, d.package) ? d.package : '';
+  const value = c ? leadValue(c, pkg || undefined) : shop!.product.price * quantity;
   // Ghi gói vào cột source để không phải đổi cấu trúc Sheet: "popup-lieu-trinh | Liệu trình nửa tháng"
   const source = !c ? `${src0}|${pkg}` : pkg ? `${src0} | ${pkgLabel(c, pkg)}` : src0;
   // Lead gửi lại muộn giữ đúng giờ khách bấm (tối đa 7 ngày trước)
@@ -96,8 +97,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Telegram: báo lead mới, đồng thời là nơi lưu dự phòng khi Sheet lỗi cả 3 lần
   const message = c
     ? `Khách cần tư vấn – ${c.slug} (${SOURCE[src0] ?? src0})${pkg ? `\nGói: ${pkgLabel(c, pkg)} – ${vnd(value)}` : ''}\n${name} – ${phone}`
-    : callback ? `Khách xin gọi lại, ${TBA.product.name} · ${phone}`
-    : `🧧 ${TBA.product.name} × ${quantity} (${vnd(value)}) · ${name} · ${phone} · ${address} · nguồn: ${src0}`;
+    : callback ? `Khách xin gọi lại, ${shop!.product.name} · ${phone}`
+    : `${shop!.icon}${shop!.product.name} × ${quantity} (${vnd(value)}) · ${name} · ${phone} · ${address} · nguồn: ${src0}`;
   const telegram = async (sheetOk: boolean) => {
     if (!env('TELEGRAM_BOT_TOKEN')) return false;
     try {
@@ -122,13 +123,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
               event_name: 'Lead', event_time: Math.floor(at / 1000), event_id: eventId,
               action_source: 'website', event_source_url: lead.pageUrl,
               user_data: {
-                // /trabinhan ghi rõ thông tin chỉ dùng để xác nhận đơn và giao hàng → không gửi tên, SĐT (kể cả đã băm) cho Meta
+                // Các trang này ghi rõ thông tin chỉ dùng để xác nhận đơn và giao hàng → không gửi tên, SĐT (kể cả đã băm) cho Meta
                 ...(tea ? {} : { ph: [sha256(toE164(phone))], fn: [sha256(name)] }),
                 client_ip_address: ip || undefined,
                 client_user_agent: request.headers.get('user-agent') ?? '',
                 fbp: d.fbp || undefined, fbc: d.fbc || undefined,
               },
-              custom_data: { content_name: c ? pkg || c.slug : 'landing-pqa', content_category: src0, value, currency: 'VND' },
+              custom_data: { content_name: c ? pkg || c.slug : shop!.contentName, content_category: src0, value, currency: 'VND' },
             }],
             ...(env('META_TEST_EVENT_CODE') ? { test_event_code: env('META_TEST_EVENT_CODE') } : {}),
           }),

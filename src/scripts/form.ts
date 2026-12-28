@@ -25,8 +25,8 @@ document.addEventListener('click', (e) => {
   if (thanks && (t === thanks || t.closest('[data-close]'))) thanks.close();
 });
 
-// Form trang Trà Bình An do tba.ts xử lý
-if (slug !== 'trabinhan') document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
+// Form trang Trà Bình An và Cốm Nhuận Tràng do tba.ts xử lý
+if (!['trabinhan', 'nhuan-trang'].includes(slug)) document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
   const source = form.dataset.source || 'trang';
   const errBox = form.parentElement?.querySelector<HTMLElement>('[data-sc-err]') ?? null; // thanh đáy: 1 ô báo lỗi chung
 
