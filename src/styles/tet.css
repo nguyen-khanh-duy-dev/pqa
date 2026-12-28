@@ -74,12 +74,6 @@ body.tet{
 .tet .tale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
 .tet .tale p{font-size:1.1875rem;line-height:1.65}
 .tet .tale img{display:block;width:100%;border-radius:14px}
-.tet .why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
-.tet .why div{padding:16px 0;border-top:1px solid #E3CC9F}
-.tet .why h3{font-size:1.25rem}.tet .why p{font-size:1.125rem;line-height:1.55}
-.tet .box-info{margin-top:18px;padding:20px 22px;border-radius:16px;background:#7A0F13;color:#FFF1D6}
-.tet .box-info h3{color:#F6D38A;font-size:1.1875rem;margin-bottom:6px}
-.tet .box-info p{font-size:1.1875rem;line-height:1.55}
 .tet .src{font-size:1rem;line-height:1.5;margin-top:10px}
 .tet .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .tet .facts b{display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:2.125rem;line-height:1.2;color:#A3161B}
@@ -112,7 +106,6 @@ body.tet{
 .tet .pledge .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
 .tet .who,.tet .tale,.tet .order .wrap,.tet .foot .wrap,.tet .faq,.tet .use,.tet .brew{grid-template-columns:minmax(0,1fr)}
 .tet .who,.tet .tale{gap:16px}.tet .order .wrap{gap:20px}.tet .use,.tet .brew{gap:12px}
-.tet .why{grid-template-columns:minmax(0,1fr)}.tet .box-info{padding:16px}.tet .box-info p{font-size:1.1875rem}
 .tet .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tet .facts b{font-size:1.75rem}
 .tet .brew div{padding:14px 16px}.tet .brew b{font-size:1.5625rem}
 .tet .herbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.tet .herb img{max-width:112px}
