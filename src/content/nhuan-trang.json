@@ -33,6 +33,12 @@
       "days": "14–20 ngày"
     }
   ],
+  "benefits": [
+    { "title": "Hỗ trợ người bị táo bón", "text": "Kể cả táo bón lâu ngày" },
+    { "title": "Nhuận tràng", "text": "Giúp phân bớt khô" },
+    { "title": "Thông tiện", "text": "Hỗ trợ đi tiêu thuận lợi hơn" },
+    { "title": "Tư âm, dưỡng huyết", "text": "Bồi bổ phần âm và huyết" }
+  ],
   "signs": [
     "Đi tiêu ít hơn 3 lần mỗi tuần",
     "Phân khô cứng, vón cục",

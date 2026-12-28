@@ -278,3 +278,7 @@ html{scroll-padding-top:76px}
 html:has(dialog.sheet[open]){overflow:hidden}
 @media (max-width:900px){.nt dialog.sheet{width:100%;max-height:94dvh;margin:auto 0 0}}
 @media (prefers-reduced-motion:no-preference){.nt dialog.sheet[open]{animation:nt-len .22s ease-out}@keyframes nt-len{from{transform:translateY(28px);opacity:0}}}
+/* Dải công dụng dưới khối mua */
+.nt .strip b{display:block;font-size:1.25rem;font-weight:800}
+.nt .strip span{display:block;margin-top:2px;font-size:1.0625rem;font-weight:500}
+@media (max-width:900px){.nt .strip b{font-size:1.125rem}.nt .strip span{font-size:1rem}}
