@@ -1,0 +1,6 @@
+---
+// Khung nhắc cuối mỗi phần: Đặt hàng, Gọi điện, Nhắn tin
+import LienHe from './LienHe.astro';
+const { text, button = 'Đặt hàng', class: cls } = Astro.props as { text: string; button?: string; class?: string };
+---
+<div class:list={['hoi', cls]}><p>{text}</p><div class="cb"><a class="btn" href="#dat-hang">{button}</a><LienHe /></div></div>

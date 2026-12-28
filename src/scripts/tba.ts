@@ -1,4 +1,4 @@
-// Trang Trà Bình An: số hộp, hạn ưu đãi, thanh đáy, form đặt hàng và ô "Gọi lại".
+// Trang bán một sản phẩm (Trà Bình An, Cốm Nhuận Tràng): số hộp, hạn ưu đãi, thanh đáy, form đặt hàng và ô "Gọi lại".
 // Khác /hen-suyen (form.ts): chỉ báo thành công khi server đã lưu; lỗi thì giữ nguyên chữ khách đã nhập.
 import { track, getFbc, getFbp } from './pixel';
 import { send, drop } from './outbox';
@@ -15,6 +15,7 @@ let qty = 1;
 const paint = () => {
   document.querySelectorAll('[data-qty]').forEach((el) => (el.textContent = String(qty)));
   document.querySelectorAll<HTMLInputElement>('[data-qty-input]').forEach((el) => (el.value = String(qty)));
+  document.querySelectorAll<HTMLInputElement>('[data-pack]').forEach((r) => (r.checked = Number(r.value) === qty));
   document.querySelectorAll('[data-total]').forEach((el) => (el.textContent = (qty * PRICE).toLocaleString('vi-VN') + 'đ'));
   document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => (b.disabled = Number(b.dataset.step) < 0 ? qty <= 1 : qty >= MAX_QTY));
 };
@@ -23,6 +24,9 @@ document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) =>
     qty = Math.min(MAX_QTY, Math.max(1, qty + Number(b.dataset.step)));
     paint();
   }),
+);
+document.querySelectorAll<HTMLInputElement>('[data-pack]').forEach((r) =>
+  r.addEventListener('change', () => { qty = Number(r.value); paint(); }),
 );
 paint(); // trình duyệt có thể tự điền lại ô ẩn khi khách bấm Quay lại
 
@@ -36,7 +40,7 @@ if (hero) {
   const io = new IntersectionObserver((entries) => {
     if (!entries.some((e) => e.isIntersecting)) return;
     io.disconnect();
-    track('ViewContent', { content_name: 'landing-pqa', value: PRICE, currency: 'VND' });
+    track('ViewContent', { content_name: document.body.dataset.contentName, value: PRICE, currency: 'VND' });
   }, { threshold: 0.3 });
   io.observe(hero);
 }
@@ -117,7 +121,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
       if (callback) return;
       track('Lead', { content_name: document.body.dataset.contentName, content_category: source, currency: 'VND', value }, { eventID: eventId });
       // Dùng lại eventID của Lead (Meta khử trùng theo tên sự kiện + eventID nên không đụng nhau)
-      track('CompleteRegistration', { content_name: 'tra-binh-an', status: true }, { eventID: eventId });
+      track('CompleteRegistration', { content_name: hero?.dataset.product ?? 'tra-binh-an', status: true }, { eventID: eventId });
     };
     last = { key, eventId, done };
 

@@ -1,7 +1,8 @@
 {
   "regions": ["sin1"],
   "redirects": [
-    { "source": "/trabinhan", "destination": "/trabinhan/", "statusCode": 301 }
+    { "source": "/trabinhan", "destination": "/trabinhan/", "statusCode": 301 },
+    { "source": "/nhuan-trang", "destination": "/nhuan-trang/", "statusCode": 301 }
   ],
   "headers": [
     {
