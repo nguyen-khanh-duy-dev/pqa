@@ -13,7 +13,7 @@ const fields = [
 <section class="band order" id="dat-hang" data-section="dat-hang"><div class="wrap">
   <div>
     <h2>Đặt Trà Bình An</h2>
-    <ul class="tick"><li>Tư vấn viên PQA gọi xác nhận đơn</li><li>Kiểm tra hàng trước, thanh toán khi nhận</li><li>Tặng túi quà Tết, miễn phí giao hàng</li></ul>
+    <ul class="tick"><li>Tư vấn viên PQA gọi xác nhận đơn</li><li>Xem hàng trước, trả tiền khi nhận</li><li>Tặng túi quà, miễn phí giao hàng</li></ul>
     <div class="order-img">
       <Picture src={box} alt="Trà Bình An hộp 10 lọ × 20g kèm túi quà Tết" formats={['avif', 'webp']} widths={[280, 420, 560, 840]} sizes="(max-width: 820px) 250px, 400px" quality={70} loading="lazy" />
     </div>
@@ -29,7 +29,7 @@ const fields = [
           <p class="e" id={`${f.id}-e`} data-err={f.name} aria-live="polite"></p>
         </div>
       ))}
-      <div class="sum"><span><span data-qty>1</span> hộp, đã gồm phí giao hàng</span><b data-total>{vnd(p.price)}</b></div>
+      <div class="sum"><span><span data-qty>1</span> hộp, gồm phí giao</span><b data-total>{vnd(p.price)}</b></div>
       <LeadError />
       <button class="btn" type="submit">Đặt hàng, trả tiền khi nhận</button>
       <p class="fine">Thông tin của bạn chỉ dùng để xác nhận đơn và giao hàng.</p>

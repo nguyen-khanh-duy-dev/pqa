@@ -13,7 +13,7 @@ const BANNED = [
 ];
 // Cụm được phép (câu khuyến cáo an toàn) – bỏ ra trước khi quét
 const ALLOW = [
-  'ý kiến bác sĩ', 'thuốc bác sĩ', 'chỉ định của bác sĩ',
+  'ý kiến bác sĩ', 'hỏi bác sĩ trước khi dùng', 'thuốc bác sĩ', 'chỉ định của bác sĩ',
   'điều trị theo chỉ định', 'thay thế thuốc chữa bệnh', 'giá trị', 'sản phẩm chất lượng vàng',
 ];
 // Chỉ được phép trong đúng file ghi ở đây
