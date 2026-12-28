@@ -1,8 +1,8 @@
 {
   "slug": "trabinhan",
   "seo": {
-    "title": "Trà Bình An – Hộp 10 lọ × 20g · Ưu đãi Tết | Dược phẩm PQA",
-    "description": "Trà Bình An từ 6 vị thảo mộc, không đường kính. Ưu đãi Tết 700.000đ, miễn phí giao hàng tận nơi."
+    "title": "Trà Bình An PQA – Hộp quà trà thảo mộc biếu Tết",
+    "description": "Hộp quà 10 lọ trà thảo mộc 6 vị, không đường kính, kèm túi quà Tết. Xem hàng trước, trả tiền khi nhận, miễn phí giao hàng."
   },
   "product": {
     "id": "tra-binh-an-hop-10",
@@ -16,6 +16,7 @@
     "shelfLife": "36 tháng kể từ ngày sản xuất"
   },
   "callbackId": "tra-binh-an-goi-lai",
+  "quoteId": "tra-binh-an-bao-gia",
   "offerEnd": "2026-12-31",
   "contact": {
     "phone": "0367352792",
@@ -24,8 +25,8 @@
     "zaloDisplay": "0915 742 369"
   },
   "hero": {
-    "title": "Trà Bình An, quà Tết biếu ông bà, bố mẹ",
-    "sub": "Hộp 10 lọ × 20g, 6 vị thảo mộc với hai nguồn Rutin tự nhiên, không đường kính.",
+    "title": "Trà Bình An – Hộp quà trà thảo mộc biếu Tết ông bà, bố mẹ",
+    "sub": "Hộp 10 lọ × 20g, 6 vị thảo mộc, không đường kính, kèm túi quà Tết.",
     "included": "Đã gồm túi quà và phí giao hàng.",
     "ticks": [
       "Tặng kèm túi quà Tết",
@@ -51,11 +52,10 @@
       "text": "Chứng nhận HACCP"
     }
   ],
-  "showRutinInfo": true,
   "why": [
     {
-      "title": "Hai nguồn Rutin tự nhiên",
-      "text": "Tam giác mạch và hòe hoa đều chứa Rutin, một hoạt chất thuộc nhóm flavonoid có trong thực vật."
+      "title": "Vị chính từ hoa tam giác mạch",
+      "text": "Loài hoa biểu tượng của Hà Giang, phối cùng năm vị thảo mộc khác."
     },
     {
       "title": "Ngọt nhẹ mà không thêm đường",
@@ -73,15 +73,15 @@
   "gifts": [
     {
       "title": "Biếu ông bà",
-      "text": "Hộp quà trang trọng, vị dịu và hậu ngọt nhẹ, dễ uống."
+      "text": "Hộp quà trang trọng, vị dịu, hậu ngọt nhẹ. Có sẵn túi quà, nhận về là biếu được ngay."
     },
     {
       "title": "Tặng bố mẹ",
-      "text": "Mỗi lọ pha được một ấm, đủ cho cả nhà cùng thưởng trà."
+      "text": "Mỗi lọ pha một ấm, đủ cho cả nhà cùng thưởng trà. Một hộp pha được 10 ấm."
     },
     {
       "title": "Quà cho đối tác",
-      "text": "Cần số lượng nhiều, gọi {phone} để được báo giá."
+      "text": "Hộp đồng bộ, kèm túi quà. Đặt số lượng lớn có báo giá riêng."
     }
   ],
   "herbs": [
@@ -151,10 +151,17 @@
   "story": "Hoa tam giác mạch, biểu tượng của Hà Giang, được chọn làm vị chính của trà. Lựa chọn này tạo nên dấu ấn riêng cho Trà Bình An và góp phần nhỏ nâng đỡ sinh kế cho bà con vùng cao.",
   "messages": [
     {
+      "name": "Chị Thanh",
+      "quote": "Mẹ chị nói uống ngon lắm…",
+      "photo": "trabinhan/nhan-xet-chi-thanh.jpg",
+      "alt": "Tin nhắn của chị Thanh về Trà Bình An: Mẹ chị nói uống ngon lắm",
+      "consent": true
+    },
+    {
       "name": "Anh Lăng",
       "quote": "Trà thơm dễ uống",
-      "photo": "trabinhan/fb-anh-lang.jpg",
-      "alt": "Tin nhắn Zalo của anh Lăng: Trà thơm dễ uống",
+      "photo": "trabinhan/nhan-xet-anh-lang.jpg",
+      "alt": "Tin nhắn của anh Lăng về Trà Bình An: Trà thơm dễ uống",
       "consent": true
     }
   ],

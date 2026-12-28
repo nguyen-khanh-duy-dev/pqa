@@ -4,6 +4,8 @@ import box from '../../assets/trabinhan/tra-binh-an-hop.png';
 import { TBA as c, vnd } from '../../types';
 import LeadError from './LeadError.astro';
 const p = c.product;
+// Dòng ưu đãi và giá gạch dùng chung một hạn, cùng tự ẩn
+const offerEnd = c.offerEnd ? `${c.offerEnd}T23:59:59+07:00` : undefined;
 const [, mm, dd] = c.offerEnd?.split('-') ?? [];
 ---
 <section class="wrap buy" id="mua" data-section="hero" data-price={p.price}>
@@ -14,9 +16,9 @@ const [, mm, dd] = c.offerEnd?.split('-') ?? [];
   <div>
     <h1>{c.hero.title}</h1>
     <p class="sub">{c.hero.sub}</p>
-    <div class="price"><b>{vnd(p.price)}</b>{p.compareAt > p.price && <s>{vnd(p.compareAt)}</s>}</div>
-    {/* Hết ngày offerEnd (giờ Việt Nam) thì câu ưu đãi tự ẩn. Giá không tự đổi: sửa product.price trong trabinhan.json */}
-    <p class="note">{c.offerEnd && <span data-offer-end={`${c.offerEnd}T23:59:59+07:00`}>Giá ưu đãi Tết đến {dd}/{mm}. </span>}{c.hero.included}</p>
+    <div class="price"><b>{vnd(p.price)}</b>{p.compareAt > p.price && <s data-offer-end={offerEnd}>{vnd(p.compareAt)}</s>}</div>
+    {/* Hết ngày offerEnd (giờ Việt Nam) thì câu ưu đãi và giá gạch tự ẩn. Giá không tự đổi: sửa product.price trong trabinhan.json */}
+    <p class="note">{offerEnd && <span data-offer-end={offerEnd}>Giá ưu đãi Tết đến {dd}/{mm}. </span>}{c.hero.included}</p>
     <div class="act">
       <div class="step" role="group" aria-label="Số hộp">
         <button type="button" aria-label="Bớt một hộp" data-step="-1" disabled>−</button>

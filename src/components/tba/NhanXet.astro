@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../../images';
+import { TBA as c } from '../../types';
+// Chỉ đăng lời về vị trà, hộp quà, giao hàng. Chỉ dùng ảnh đã cắt: ảnh gốc lộ số điện thoại, họ tên của khách.
+// Tin nhắn chưa có đồng ý của khách (consent: false) chỉ hiện ở bản xem thử. Bỏ trống photo thì chỉ hiện phần chữ.
+const messages = c.messages.filter((m) => m.consent || process.env.VERCEL_ENV !== 'production');
+---
+{messages.length > 0 && (
+  <section class="band tint" id="nhan-xet" data-section="nhan-xet"><div class="wrap">
+    <h2>Khách hàng nói gì về Trà Bình An</h2>
+    <div class="rv">
+      {messages.map((m) => (
+        <figure>
+          {m.photo && <Image src={img(m.photo)} alt={m.alt} widths={[380, 540, 926]} sizes="(max-width: 820px) calc(100vw - 42px), 530px" loading="lazy" />}
+          <figcaption><b>{m.name}</b>“{m.quote}”</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="nho">Cảm nhận cá nhân về hương vị, trích từ tin nhắn khách hàng gửi PQA.</p>
+  </div></section>
+)}

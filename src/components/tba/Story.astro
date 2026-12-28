@@ -1,16 +1,6 @@
 ---
-import { Picture } from 'astro:assets';
-import { hasImg, img } from '../../images';
 import { TBA as c } from '../../types';
-// Tin nhắn chưa có đồng ý của khách (consent: false) chỉ hiện ở bản xem thử, không lên trang thật
-const messages = c.messages.filter((m) => hasImg(m.photo) && (m.consent || process.env.VERCEL_ENV !== 'production'));
 ---
 <section class="band tint" data-section="cau-chuyen"><div class="wrap tale">
-  <div><h2>Từ hoa tam giác mạch Hà Giang</h2><p>{c.story}</p></div>
-  {messages.map((m) => (
-    <figure>
-      <Picture src={img(m.photo)} alt={m.alt} formats={['avif', 'webp']} widths={[380, 540, 915]} sizes="(max-width: 820px) calc(100vw - 40px), 520px" quality={75} loading="lazy" />
-      <figcaption><b>{m.name}:</b> “{m.quote}”. Cảm nhận cá nhân của khách hàng, đã che thông tin riêng.</figcaption>
-    </figure>
-  ))}
+  <h2>Từ hoa tam giác mạch Hà Giang</h2><p>{c.story}</p>
 </div></section>
