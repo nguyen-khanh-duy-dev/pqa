@@ -65,7 +65,7 @@ const ld = ldJson({
         </div>
       </section>
 
-      <section class="strip" data-section="cam-ket" aria-label="Điểm nổi bật"><div class="w"><div>9 cao dược liệu trong mỗi gói</div><div>Không đường kính (saccarose)</div><div>Dạng cốm, pha uống sau ăn</div><div>Có giấy xác nhận quảng cáo</div></div></section>
+      <section class="strip" data-section="cam-ket" aria-label="Công dụng"><div class="w">{c.benefits.map((x) => <div><b>{x.title}</b><span>{x.text}</span></div>)}</div></section>
 
       <section class="b" data-section="dau-hieu">
         <div class="w two">
