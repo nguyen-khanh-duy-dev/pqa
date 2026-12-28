@@ -25,7 +25,7 @@
   },
   "hero": {
     "title": "Trà Bình An, quà Tết biếu ông bà, bố mẹ",
-    "sub": "Hộp 10 lọ × 20g, trà 6 vị thảo mộc, không đường kính.",
+    "sub": "Hộp 10 lọ × 20g, 6 vị thảo mộc với hai nguồn Rutin tự nhiên, không đường kính.",
     "included": "Đã gồm túi quà và phí giao hàng.",
     "ticks": [
       "Tặng kèm túi quà Tết",
@@ -51,6 +51,25 @@
       "text": "Chứng nhận HACCP"
     }
   ],
+  "showRutinInfo": false,
+  "why": [
+    {
+      "title": "Hai nguồn Rutin tự nhiên",
+      "text": "Tam giác mạch và hòe hoa đều chứa Rutin, một hoạt chất thuộc nhóm flavonoid có trong thực vật."
+    },
+    {
+      "title": "Ngọt nhẹ mà không thêm đường",
+      "text": "Vị ngọt đến từ cỏ ngọt, hợp với người muốn bớt đường kính trong đồ uống hằng ngày."
+    },
+    {
+      "title": "Sáu vị trong một lần pha",
+      "text": "Nhân sâm, lá bạch quả, nếp cái hoa vàng đã phối sẵn cùng tam giác mạch, hòe hoa và cỏ ngọt."
+    },
+    {
+      "title": "Chia sẵn từng lọ 20g",
+      "text": "Mở một lọ là đủ một ấm, dễ mang theo, phần còn lại vẫn đậy kín."
+    }
+  ],
   "gifts": [
     {
       "title": "Biếu ông bà",
@@ -69,27 +88,27 @@
     {
       "key": "tam-giac-mach",
       "name": "Tam giác mạch",
-      "text": "Vị chính, loài hoa biểu tượng của Hà Giang"
+      "text": "Vị chính từ Hà Giang, nguồn Rutin tự nhiên"
     },
     {
       "key": "nhan-sam",
       "name": "Nhân sâm",
-      "text": "Cho hậu vị đậm đà"
+      "text": "Chứa ginsenosides, hậu vị đậm đà"
     },
     {
       "key": "la-bach-qua",
       "name": "Lá bạch quả",
-      "text": "Cho sắc trà trầm ấm"
+      "text": "Chứa flavonoid, sắc trà trầm ấm"
     },
     {
       "key": "hoe-hoa",
       "name": "Hòe hoa",
-      "text": "Nụ hòe phơi khô, vị thanh"
+      "text": "Nụ hòe giàu Rutin, vị thanh"
     },
     {
       "key": "nep-cai-hoa-vang",
       "name": "Nếp cái hoa vàng",
-      "text": "Cho vị thơm bùi, dễ uống"
+      "text": "Có axit amin, thơm bùi dễ uống"
     },
     {
       "key": "co-ngot",
@@ -166,6 +185,24 @@
     {
       "q": "Có được xem hàng trước không?",
       "a": "Có. Bạn kiểm tra hàng rồi mới thanh toán, miễn phí giao hàng tận nơi."
+    }
+  ],
+  "facts": [
+    {
+      "value": "2011",
+      "text": "năm thành lập"
+    },
+    {
+      "value": "160.000+",
+      "text": "khách hàng của PQA"
+    },
+    {
+      "value": "4.900+",
+      "text": "nhà thuốc phân phối"
+    },
+    {
+      "value": "HACCP",
+      "text": "chứng nhận cho sản phẩm"
     }
   ],
   "policies": [

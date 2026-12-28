@@ -18,12 +18,14 @@ const ALLOW = [
 ];
 // Chỉ được phép trong đúng file ghi ở đây
 const ALLOW_IN = {
+  // Khối mặc định tắt (showRutinInfo), chỉ bật khi pháp chế đồng ý. Chỉ cho đúng nguyên câu này.
+  'RutinInfo.astro': ['rutin có tác dụng tốt đối với mạch máu, tim mạch, tế bào thần kinh và chống oxy hóa'],
   'hen-suyen.json': ['"hotline":', '{hotline}'], // tên trường, không phải chữ hiện trên trang
 };
 // Câu đã có sẵn trên trang đang chạy: chỉ nhắc, chờ chủ dự án đổi
 const WARN_IN = { 'hen-suyen.json': ['mua hàng yên tâm'] };
-// Trà Bình An là thực phẩm tự công bố: không nhắc hoạt chất hay công dụng với sức khỏe
-const BANNED_TBA = ['rutin', 'tim mạch', 'mạch máu', 'mao mạch', 'đường huyết', 'thần kinh', 'chống oxy hóa', 'khoẻ nữa', 'khỏe nữa'];
+// Trà Bình An là thực phẩm tự công bố: không nhắc công dụng với sức khỏe
+const BANNED_TBA = ['phòng ngừa', 'huyết áp', 'tiểu đường', 'mỡ máu', 'đề kháng', 'giải độc', 'an thần', 'bổ não', 'tim mạch', 'mạch máu', 'mao mạch', 'đường huyết', 'thần kinh', 'chống oxy hóa', 'khoẻ nữa', 'khỏe nữa'];
 const AFTER_X_DAYS = /sau\s+\d+\s+(ngày|tuần|tháng)/i;
 const TODO = 'CẦN XÁC NHẬN';
 // ALLOW_TODO=1 (chỉ dùng cho bản xem thử): ô chưa xác nhận chỉ cảnh báo, từ cấm vẫn chặn build
