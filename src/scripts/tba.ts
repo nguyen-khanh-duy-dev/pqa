@@ -110,8 +110,10 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
       okBox.hidden = false;
       okBox.focus({ preventScroll: true });
       okBox.scrollIntoView({ block: 'center', behavior: 'smooth' });
-      // Không gửi tên, SĐT, địa chỉ hay eventId cho GA4. Gọi lại chưa phải đơn hàng: không có value, không bắn Pixel.
-      window.gtag?.('event', 'generate_lead', { package: pkg, form_source: source, ...(callback ? {} : { currency: 'VND', value, quantity }) });
+      // GA4 (+ Clarity): không gửi tên, SĐT, địa chỉ. order_submit là chuyển đổi chính trong Google Ads,
+      // callback_submit (gọi lại, xin báo giá) là phụ: chưa phải đơn hàng nên không có value, không bắn Pixel.
+      if (callback) sendEvent('callback_submit', { form_source: source, package: pkg });
+      else sendEvent('order_submit', { form_source: source, package: pkg, currency: 'VND', value, quantity, transaction_id: eventId });
       if (callback) return;
       track('Lead', { content_name: document.body.dataset.contentName, content_category: source, currency: 'VND', value }, { eventID: eventId });
       // Dùng lại eventID của Lead (Meta khử trùng theo tên sự kiện + eventID nên không đụng nhau)
