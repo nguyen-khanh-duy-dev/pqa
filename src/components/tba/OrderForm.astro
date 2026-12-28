@@ -1,80 +1,34 @@
 ---
-import { TBA as c, TBA_MAX_QTY, TBA_OFF, vnd } from '../../types';
+import { TBA as c, vnd } from '../../types';
+import LeadError from './LeadError.astro';
 const p = c.product;
+const fields = [
+  { id: 'ho-ten', name: 'name', label: 'Họ và tên', max: 60, type: 'text', auto: 'name', ph: 'Nguyễn Văn A' },
+  { id: 'dien-thoai', name: 'phone', label: 'Số điện thoại', max: 16, type: 'tel', mode: 'numeric', auto: 'tel', ph: '09xx xxx xxx' },
+  { id: 'dia-chi', name: 'address', label: 'Địa chỉ nhận hàng', max: 200, type: 'text', auto: 'street-address', ph: 'Số nhà, xã/phường, tỉnh/thành' },
+] as const;
 ---
-<section class="sec dark" id="dat-hang" data-section="dat-hang" aria-labelledby="dh-t">
-  <p class="kick">ƯU ĐÃI TẾT</p>
-  <h2 class="t" id="dh-t">Đặt Trà Bình An</h2>
-  <form data-lead-form data-source="tu-van" data-order={p.id} data-price={p.price} data-clarity-mask="true" novalidate>
-    <label for="of-name">Họ và tên</label>
-    <input id="of-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Ví dụ: Nguyễn Văn An" required aria-describedby="of-name-e" />
-    <p class="e" id="of-name-e" data-err="name"></p>
-    <label for="of-phone">Số điện thoại</label>
-    <input id="of-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="Ví dụ: 0912 345 678" required aria-describedby="of-phone-e" />
-    <p class="e" id="of-phone-e" data-err="phone"></p>
-    <label for="of-addr">Địa chỉ nhận hàng</label>
-    <input id="of-addr" name="address" type="text" autocomplete="street-address" maxlength="200" placeholder="Số nhà, xã/phường, tỉnh/thành" required aria-describedby="of-addr-e" />
-    <p class="e" id="of-addr-e" data-err="address"></p>
-    <div class="last">
-      <p class="pz">Hộp 10 lọ × 20g<br /><s>{vnd(p.compareAt)}</s><br /><b>{vnd(p.price)}</b><span class="cut">{TBA_OFF}</span></p>
-      <div>
-        <label for="of-qty">Số hộp</label>
-        <div class="qty" data-qty>
-          <button type="button" data-step="-1" aria-label="Giảm số hộp" aria-controls="of-qty" disabled>−</button>
-          <input id="of-qty" name="quantity" type="number" inputmode="numeric" min="1" max={TBA_MAX_QTY} step="1" value="1" required aria-describedby="of-qty-e" />
-          <button type="button" data-step="1" aria-label="Tăng số hộp" aria-controls="of-qty">+</button>
+<section class="band order" id="dat-hang" data-section="dat-hang"><div class="wrap">
+  <div>
+    <h2>Đặt Trà Bình An</h2>
+    <ul class="tick"><li>Tư vấn viên PQA gọi xác nhận đơn</li><li>Kiểm tra hàng trước, thanh toán khi nhận</li><li>Tặng túi quà Tết, miễn phí giao hàng</li></ul>
+  </div>
+  <div>
+    <form data-lead-form data-source="tu-van" data-order={p.id} data-price={p.price} data-clarity-mask="true" novalidate>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+      <input type="hidden" name="quantity" value="1" data-qty-input />
+      {fields.map((f) => (
+        <div class="f">
+          <label for={f.id}>{f.label}</label>
+          <input id={f.id} name={f.name} maxlength={f.max} type={f.type} inputmode={'mode' in f ? f.mode : undefined} autocomplete={f.auto} placeholder={f.ph} required aria-describedby={`${f.id}-e`} />
+          <p class="e" id={`${f.id}-e`} data-err={f.name} aria-live="polite"></p>
         </div>
-      </div>
-    </div>
-    <p class="e" id="of-qty-e" data-err="quantity"></p>
-    <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off" /></div>
-    <button type="submit">ĐẶT QUÀ TẾT</button>
-    <ul class="safe">
-      <li>Thanh toán khi nhận hàng, được kiểm tra hàng trước</li>
-      <li>Thông tin của bạn chỉ dùng để xác nhận đơn và giao hàng</li>
-    </ul>
-  </form>
-  <p class="small">Tư vấn viên PQA sẽ gọi xác nhận đơn. Tặng kèm túi quà Tết, miễn phí giao hàng tận nơi.</p>
-</section>
-<script>
-  document.querySelectorAll<HTMLElement>('[data-qty]').forEach((box) => {
-    const input = box.querySelector('input')!;
-    const [minus, plus] = box.querySelectorAll('button');
-    const min = Number(input.min), max = Number(input.max);
-    const sync = () => { minus.disabled = Number(input.value) <= min; plus.disabled = Number(input.value) >= max; };
-    box.addEventListener('click', (e) => {
-      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-step]');
-      if (!b) return;
-      const now = Math.trunc(Number(input.value)) || 0;
-      input.value = String(Math.min(max, Math.max(min, now + Number(b.dataset.step))));
-      input.dispatchEvent(new Event('input', { bubbles: true })); // form.ts xóa báo lỗi, sync cập nhật nút
-    });
-    input.addEventListener('input', sync);
-    input.form?.addEventListener('reset', () => setTimeout(sync));
-    sync();
-  });
-</script>
-<style>
-  label{display:block;margin:14px 0 6px;font-weight:600;font-size:15px}
-  input{display:block;width:100%;height:50px;padding:0 14px;border:2px solid #fff;border-radius:12px;background:#fff;color:var(--tet-text);font:16px/1.4 var(--f-body)}
-  input::placeholder{color:#75665A}
-  input[aria-invalid=true]{border-color:#FF9A3D!important}
-  .e{margin-top:4px!important;font-size:14px;line-height:1.4;color:#FFD9A8}
-  .e:empty{display:none}
-  .last{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:6px}
-  .pz{position:relative}
-  .cut{position:absolute;right:0;top:27px;padding:2px 8px;border-radius:8px;background:var(--tet-gold);color:var(--tet-red-dark);font-size:14px;line-height:1.4;font-weight:800}
-  .last b{font-size:28px;line-height:1.35;font-weight:800;color:var(--tet-gold)!important}
-  .last s{color:#F3D9D0!important;font-size:15px}
-  .qty{display:flex;border-radius:12px;background:#fff;overflow:hidden}
-  .qty:has(:focus-visible){outline:3px solid var(--tet-gold);outline-offset:2px}
-  #of-qty{width:44px;padding:0;border-radius:0;text-align:center;font-weight:700;appearance:textfield;-moz-appearance:textfield;outline:0}
-  #of-qty::-webkit-inner-spin-button,#of-qty::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-  .qty button{flex:none;width:48px;height:50px;border:0;background:var(--tet-cream-2);color:var(--tet-red-dark);font:700 24px/1 var(--f-body);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  .qty button:active{filter:brightness(.92)}
-  .qty button:disabled{opacity:.45;cursor:default}
-  button[type=submit]{width:100%;height:56px;margin-top:20px;border:0;border-radius:999px;background:var(--tet-gold);color:var(--tet-red-dark);font:800 18px/1.2 var(--f-body);cursor:pointer}
-  .safe{list-style:none;margin:16px 0 0;padding:12px 14px;border:1px solid var(--tet-gold);border-radius:12px;display:grid;gap:8px;font-size:15px;line-height:1.45}
-  .safe li{position:relative;padding-left:24px}
-  .safe li::before{content:"✓";position:absolute;left:0;color:var(--tet-gold);font-weight:800}
-</style>
+      ))}
+      <div class="sum"><span><span data-qty>1</span> hộp, đã gồm phí giao hàng</span><b data-total>{vnd(p.price)}</b></div>
+      <LeadError />
+      <button class="btn" type="submit">Đặt hàng, trả tiền khi nhận</button>
+      <p class="fine">Thông tin của bạn chỉ dùng để xác nhận đơn và giao hàng.</p>
+    </form>
+    <p class="ok" data-lead-ok role="status" tabindex="-1" hidden>Cảm ơn bạn đã đặt Trà Bình An. Tư vấn viên PQA sẽ gọi để xác nhận đơn.</p>
+  </div>
+</div></section>

@@ -22,10 +22,10 @@ export const CONTENT = data as Content;
 export const CONTENTS: Record<string, Content> = { [CONTENT.slug]: CONTENT };
 
 /** Trang Trà Bình An (/trabinhan): bán 1 sản phẩm, đơn có địa chỉ và số hộp */
-export const TBA = tba as Omit<typeof tba, 'promo'> & { promo: Omit<typeof tba.promo, 'endDate'> & { endDate: string | null } };
+export const TBA = tba as Omit<typeof tba, 'offerEnd' | 'policies'> & { offerEnd: string | null; policies: { slug: string; title: string; body: string[] }[] };
 export const TBA_MAX_QTY = 20;
-/** Nhãn giảm giá ở góc khối giá: "-22%" */
-export const TBA_OFF = `-${Math.round((TBA.product.saving / TBA.product.compareAt) * 100)}%`;
+/** Chính sách đã có nội dung (body rỗng = chờ công ty: chưa tạo trang, chưa hiện liên kết) */
+export const tbaPolicies = TBA.policies.filter((p) => p.body.length > 0);
 
 export const PLACEHOLDER = '/images/placeholder.svg';
 export const vnd = (n: number) => new Intl.NumberFormat('vi-VN').format(n) + 'đ';

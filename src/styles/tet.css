@@ -1,35 +1,139 @@
-/* Trang Trà Bình An. Mọi quy tắc nằm dưới body.tet để không ảnh hưởng trang khác. */
+/* Trang Trà Bình An (/trabinhan, /chinh-sach/*). Mọi quy tắc nằm dưới body.tet để không ảnh hưởng trang khác. */
 body.tet{
-  --tet-red:#A3161B; --tet-red-dark:#7A0F13; --tet-gold:#F6D38A; --tet-gold-text:#8A5F14;
-  --tet-cream:#FFF8EC; --tet-cream-2:#FFF1D6; --tet-text:#3A2A20; --tet-muted:#6B5A4C;
-  --tet-green:#2F6B3A; --tet-border:#EAD9BB; --tet-pink:#F7D6E0;
-  --f-body:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  --f-serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --header-h:56px; --green-title:var(--tet-red-dark); --red:var(--tet-red); --orange:#D98A00;
-  background:#EFE6D6; color:var(--tet-text); font-size:16px; line-height:1.6;
+  --header-h:60px; --orange:#D98A00; --f-body:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  background:#FFF8EC; color:#3A2A20; font-family:var(--f-body); font-size:16px; line-height:1.6;
 }
-.tet .col{width:100%;max-width:var(--col);margin:0 auto;background:var(--tet-cream);overflow-x:clip}
+/* global.css đặt sẵn padding, màu cho thẻ section, main, b của trang Hen Suyễn */
 .tet main{font-size:16px;line-height:1.6}
+.tet section{padding:0}
+.tet b{color:inherit}
+.tet :is(h1,h2,.brew b){font-variant-numeric:lining-nums}
+.tet a{color:#A3161B}
+.tet [hidden]{display:none!important}
+.tet .hp{position:absolute!important;left:-9999px;width:1px!important;height:1px!important}
+.tet *{box-sizing:border-box}
+.tet h1,.tet h2{font-family:'Playfair Display',serif;font-weight:800;color:#7A0F13;margin:0;line-height:1.18}
+.tet h2{font-size:30px;margin-bottom:18px}
+.tet h3{font-size:17px;margin:0 0 4px;color:#7A0F13}
 .tet p{margin:0}
-.tet b,.tet strong{color:inherit}
-.tet .sec{padding:36px 20px}
-.tet .sec.cream2{background:var(--tet-cream-2)}
-.tet .sec.red{background:var(--tet-red);color:#fff}
-.tet .sec.dark{background:var(--tet-red-dark);color:#fff}
-.tet .sec.green{background:var(--tet-green);color:#fff}
-.tet .kick{font-size:13px;line-height:1.5;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--tet-gold-text);text-align:center;margin:0 0 6px}
-.tet .t{font:800 28px/1.25 var(--f-serif);color:var(--tet-red-dark);text-align:center;margin:0 0 20px;text-wrap:balance;font-variant-numeric:lining-nums}
-.tet :is(.red,.dark,.green) .kick{color:var(--tet-gold)}
-.tet .green .kick{color:#FCE8BC}
-.tet :is(.red,.dark,.green) .t{color:#fff}
-.tet .box{background:#fff;color:var(--tet-text);border:1px solid var(--tet-border);border-radius:16px;padding:16px}
-.tet .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:12px 20px;border:0;border-radius:999px;
-  background:var(--tet-red);color:#fff;font:800 17px/1.2 var(--f-body);text-align:center;text-decoration:none;cursor:pointer}
-.tet .btn:active{filter:brightness(.92)}
-.tet .small{font-size:13px;line-height:1.5;color:var(--tet-muted);text-align:center;margin-top:14px}
-.tet :is(.red,.dark,.green) .small{color:#FBEBD0}
-.tet s{color:var(--tet-muted)}
-.tet .ok{color:var(--tet-green);font-weight:600}
-.tet .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.tet .pp{color:var(--tet-text)}
-.tet .pp-thanks{font-family:var(--f-serif);text-transform:none;font-size:28px}
+.tet .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.tet .band{padding:44px 0}
+.tet .top{position:sticky;top:0;z-index:6;background:#7A0F13}
+.tet .top .wrap{height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.tet .brand{font-family:'Playfair Display',serif;font-weight:800;font-size:21px;line-height:1.1;color:#F6D38A;text-decoration:none}
+.tet .brand span{display:block;font:500 13px 'Be Vietnam Pro',sans-serif;color:#F3E3C3}
+.tet .nav{display:flex;gap:22px;align-items:center}
+.tet .nav a{color:#FFF1D6;text-decoration:none;font-size:15px;font-weight:500;min-height:44px;display:flex;align-items:center}
+.tet .nav a.g{background:#F6D38A;color:#7A0F13;font-weight:700;padding:0 16px;border-radius:10px}
+.tet .callm{display:none}
+.tet .buy{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;align-items:center;padding-top:36px;padding-bottom:40px}
+.tet .shot{background:radial-gradient(circle at 50% 45%,#FFF1D6 0%,#FFF1D6 50%,#E9C98A 100%);border-radius:20px;padding:20px}
+.tet .shot img{display:block;width:100%;height:440px;object-fit:contain}
+.tet .buy h1{font-size:44px}
+.tet .sub{font-size:18px;line-height:1.5;margin-top:8px!important}
+.tet .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:16px 0 4px}
+.tet .price b{font-size:42px;line-height:1.1;color:#A3161B}
+.tet .price s{font-size:20px;color:#6B5A4C}
+.tet .note{font-size:15px;color:#6B5A4C}
+.tet .act{display:grid;grid-template-columns:132px minmax(0,1fr);gap:10px;margin:16px 0}
+.tet .step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;text-align:center;border:1px solid #D9BE8C;border-radius:12px;background:#fff;height:54px;font-weight:700;font-size:18px}
+.tet .step button{height:52px;border:0;background:none;font:700 22px 'Be Vietnam Pro',sans-serif;color:#7A0F13;cursor:pointer}
+.tet .btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 18px;border:0;border-radius:12px;background:#A3161B;color:#fff;font:700 18px 'Be Vietnam Pro',sans-serif;text-decoration:none;cursor:pointer}
+.tet .btn:hover{background:#7A0F13;color:#fff}
+.tet .tick{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:16px;line-height:1.45}
+.tet .tick li{padding-left:26px;position:relative}
+.tet .tick li::before{content:"";position:absolute;left:4px;top:5px;width:6px;height:11px;border:solid #2F6B3A;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+.tet .back{margin-top:18px;padding:16px;border-radius:14px;background:#FFF1D6;border:1px solid #E7C27A}
+.tet .back label{display:block;font-weight:700;color:#7A0F13;margin-bottom:8px;font-size:16px}
+.tet .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.tet input{width:100%;height:50px;border:1px solid #CDB07C;border-radius:10px;background:#fff;color:#3A2A20;padding:0 14px;font:400 17px 'Be Vietnam Pro',sans-serif}
+.tet input::placeholder{color:#75655A}
+.tet .row .btn{min-height:50px;font-size:16px;background:#7A0F13}
+.tet .ok{font-weight:600;color:#25592F;line-height:1.5}
+.tet .pledge{background:#A3161B;color:#fff}
+.tet .pledge .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:20px;padding-bottom:20px}
+.tet .pledge b{display:block;color:#F6D38A;font-size:17px}
+.tet .pledge span{font-size:15px;line-height:1.4}
+.tet .who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:40px;align-items:start}
+.tet .who dl{margin:0;display:grid;gap:0}
+.tet .who dl div{padding:14px 0;border-top:1px solid #E3CC9F}
+.tet .who dt{font-weight:700;color:#7A0F13;font-size:18px}
+.tet .who dd{margin:2px 0 0;font-size:16px;line-height:1.5}
+.tet .tint{background:#FFF1D6}
+.tet .herbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.tet .herb{margin:0;text-align:center}
+.tet .herb img{display:block;width:100%;max-width:140px;aspect-ratio:1;margin:0 auto 10px;border-radius:50%;object-fit:cover}
+.tet .herb b{display:block;color:#7A0F13;font-size:16px}
+.tet .herb span{font-size:14px;line-height:1.4;display:block}
+.tet .brew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tet .brew div{background:#fff;border-radius:16px;padding:20px}
+.tet .brew b{display:block;font-family:'Playfair Display',serif;font-size:30px;color:#A3161B;line-height:1.2}
+.tet .use{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.tet .use section{background:#fff;border:1px solid #EAD9BB;border-radius:16px;padding:18px}
+.tet .use ul{margin:6px 0 0;padding-left:20px;font-size:16px;line-height:1.55}
+.tet .tale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.tet .tale p{font-size:17px;line-height:1.65}
+.tet .tale img{display:block;width:100%;border-radius:14px}
+.tet .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.tet .q{padding:14px 0;border-top:1px solid #E3CC9F;font-size:16px;line-height:1.55}
+.tet .order{background:#7A0F13;color:#FFF1D6}
+.tet .order .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:start}
+.tet .order h2{color:#FFF1D6}
+.tet .order form{display:grid;gap:12px}
+.tet .order label{display:grid;gap:5px;font-size:15px}
+.tet .sum{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:16px;padding:6px 0}
+.tet .sum b{font-size:26px;color:#F6D38A}
+.tet .order .btn{background:#F6D38A;color:#7A0F13}.tet .order .btn:hover{background:#FFE2A6}
+.tet .order .tick li::before{border-color:#F6D38A}
+.tet .order .ok{color:#FFF1D6}
+.tet .foot{padding:32px 0;font-size:15px;line-height:1.65}
+.tet .foot .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px}
+.tet .foot a{display:inline-flex;min-height:32px;align-items:center}
+.tet .pol a{display:flex}
+.tet .bar{display:none}
+@media (max-width:820px){
+.tet .nav{display:none}.tet .callm{display:flex;align-items:center;min-height:44px;color:#FFF1D6;font-weight:700;font-size:16px;text-decoration:none}
+.tet .band{padding:34px 0}.tet h2{font-size:26px;margin-bottom:14px}
+.tet .buy{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:14px;padding-bottom:28px}
+.tet .shot{padding:10px}.tet .shot img{height:210px}
+.tet .buy h1{font-size:32px}.tet .sub{font-size:16px;margin-top:4px!important}
+.tet .price{margin:10px 0 2px}.tet .price b{font-size:36px}
+.tet .act{margin:12px 0 14px}
+.tet .pledge .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tet .who,.tet .tale,.tet .order .wrap,.tet .foot .wrap,.tet .faq,.tet .use,.tet .brew{grid-template-columns:minmax(0,1fr)}
+.tet .who,.tet .tale{gap:16px}.tet .order .wrap{gap:20px}.tet .use,.tet .brew{gap:12px}
+.tet .brew div{padding:14px 16px}.tet .brew b{font-size:25px}
+.tet .herbs{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.tet .herb img{max-width:112px}
+.tet .bar{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:72px 72px minmax(0,1fr);gap:8px;padding:8px 12px;background:#fff;border-top:1px solid #E3CC9F}
+.tet .bar a{display:flex;gap:6px;align-items:center;justify-content:center;min-height:50px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;border:1.5px solid #A3161B;color:#A3161B}
+.tet .bar a.m{background:#A3161B;color:#fff}
+}
+
+/* Bổ sung ngoài bản mẫu */
+.tet .step button:disabled{opacity:.35;cursor:default}
+.tet .step button{touch-action:manipulation}
+.tet .btn:disabled{opacity:.65;cursor:wait}
+.tet .fine{font-size:14px;line-height:1.5}
+.tet .green h2{color:#FFF8EC}
+.tet .green{background:#2F6B3A}
+.tet .brew div{color:#3A2A20}
+.tet .f{display:grid;gap:5px}
+.tet .e{font-size:15px;line-height:1.45;font-weight:600;color:#A3161B}
+.tet .e:empty{display:none}
+.tet .back .e{margin-top:8px}
+.tet .order .e{color:#FFD9A8}
+.tet .e a{color:inherit;white-space:nowrap}
+.tet input[aria-invalid=true]{border:2px solid #D9480F!important}
+.tet .order input[aria-invalid=true]{border-color:#FF9A3D!important}
+.tet .ok:focus{outline:none}
+.tet .tale figure{margin:0}
+.tet .tale figcaption{margin-top:8px;font-size:15px;line-height:1.5}
+.tet .foot b{color:#7A0F13}
+.tet .bar.off{visibility:hidden}
+@media (max-width:820px){
+.tet .bar{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+}
+/* Trang chính sách */
+.tet .doc{max-width:760px}
+.tet .doc h1{font-size:32px;margin-bottom:18px}
+.tet .doc p+p{margin-top:12px}

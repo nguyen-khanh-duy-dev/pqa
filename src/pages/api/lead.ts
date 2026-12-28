@@ -6,6 +6,7 @@ export const prerender = false; // chạy server trên Vercel Function (region s
 
 // /hen-suyen: lead tư vấn, chỉ Họ tên + Số điện thoại. Tư vấn viên gọi lại, không chốt đơn trên trang.
 // /trabinhan: đơn đặt hàng, thêm địa chỉ (bắt buộc) và số hộp; giá luôn tính lại ở server.
+//             kind "callback" (ô "Gọi lại"): chỉ có số điện thoại, chưa phải đơn hàng.
 const sha256 = (s: string) => createHash('sha256').update(s.trim().toLowerCase()).digest('hex');
 const PHONE = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
 const clean = (p: string) => p.replace(/[\s.\-]/g, '');
@@ -15,7 +16,7 @@ const env = (k: string): string =>
   String(process.env[k] ?? (import.meta.env as Record<string, string>)[k] ?? '').trim().replace(/^(['"])(.*)\1$/, '$2').trim();
 const str = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
 const SOURCE: Record<string, string> = { 'thanh-day': 'Thanh đáy', 'form-cuoi': 'Form cuối trang', 'popup-lieu-trinh': 'Popup liệu trình' };
-const TBA_SOURCE = ['tu-van', 'thanh-day'];
+const TBA_SOURCE = ['tu-van', 'thanh-day']; // thanh-day: đơn từ bản trang cũ còn kẹt trên máy khách
 
 const RETRY_MS = [1000, 3000]; // chờ trước lần gửi lại thứ 1 và thứ 2
 
@@ -26,18 +27,19 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (d.website) return json({ ok: true }); // honeypot
   const tea = d.slug === TBA.slug;
   const c = tea ? undefined : CONTENTS[d.slug];
-  const name = str(d.name, 60);
+  const callback = tea && d.kind === 'callback';
+  const name = callback ? '' : str(d.name, 60);
   const phone = clean(str(d.phone, 20));
   const eventId = str(d.eventId, 64);
-  const address = tea ? str(String(d.address ?? '').replace(/\s+/g, ' '), 200) : '';
+  const address = tea && !callback ? str(String(d.address ?? '').replace(/\s+/g, ' '), 200) : '';
   const quantity = Math.min(TBA_MAX_QTY, Math.max(1, Math.trunc(Number(d.quantity)) || 1));
-  if ((!c && !tea) || (tea && address.length < 5) || name.length < 2 || !PHONE.test(phone) || !/^[\w-]{8,64}$/.test(eventId))
+  if ((!c && !tea) || (!callback && ((tea && address.length < 5) || name.length < 2)) || !PHONE.test(phone) || !/^[\w-]{8,64}$/.test(eventId))
     return json({ ok: false, error: 'invalid' }, 422);
 
   const slug = c?.slug ?? TBA.slug;
-  const src0 = (tea ? TBA_SOURCE.includes(d.source) : SOURCE[d.source]) ? d.source : 'trang';
+  const src0 = callback ? 'goi-lai' : (tea ? TBA_SOURCE.includes(d.source) : SOURCE[d.source]) ? d.source : 'trang';
   // Gói khách chọn trong popup liệu trình (nếu có). Mã lạ → bỏ, giá trị tính lại ở server.
-  const pkg = !c ? TBA.product.id : typeof d.package === 'string' && validPkg(c, d.package) ? d.package : '';
+  const pkg = callback ? TBA.callbackId : !c ? TBA.product.id : typeof d.package === 'string' && validPkg(c, d.package) ? d.package : '';
   const value = c ? leadValue(c, pkg || undefined) : TBA.product.price * quantity;
   // Ghi gói vào cột source để không phải đổi cấu trúc Sheet: "popup-lieu-trinh | Liệu trình nửa tháng"
   const source = !c ? `${src0}|${pkg}` : pkg ? `${src0} | ${pkgLabel(c, pkg)}` : src0;
@@ -47,7 +49,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const lead = {
     time: new Date(at).toISOString(), slug, source, name, phone,
     utm: typeof d.utm === 'object' && d.utm ? d.utm : {}, pageUrl: str(d.pageUrl, 1000), eventId,
-    ...(tea ? { address, quantity } : {}),
+    ...(tea && !callback ? { address, quantity } : {}),
   };
   let ip = '';
   try { ip = clientAddress; } catch { ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? ''; }
@@ -94,6 +96,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Telegram: báo lead mới, đồng thời là nơi lưu dự phòng khi Sheet lỗi cả 3 lần
   const message = c
     ? `Khách cần tư vấn – ${c.slug} (${SOURCE[src0] ?? src0})${pkg ? `\nGói: ${pkgLabel(c, pkg)} – ${vnd(value)}` : ''}\n${name} – ${phone}`
+    : callback ? `Khách xin gọi lại, ${TBA.product.name} · ${phone}`
     : `🧧 ${TBA.product.name} × ${quantity} (${vnd(value)}) · ${name} · ${phone} · ${address} · nguồn: ${src0}`;
   const telegram = async (sheetOk: boolean) => {
     if (!env('TELEGRAM_BOT_TOKEN')) return false;
@@ -111,7 +114,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   };
 
   const sendMeta = () =>
-    env('META_CAPI_TOKEN') && env('PUBLIC_META_PIXEL_ID')
+    !callback && env('META_CAPI_TOKEN') && env('PUBLIC_META_PIXEL_ID')
       ? fetch(
           `https://graph.facebook.com/${env('META_API_VERSION') || 'v21.0'}/${env('PUBLIC_META_PIXEL_ID')}/events?access_token=${env('META_CAPI_TOKEN')}`,
           opt({
@@ -139,7 +142,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   if (sheet || backup) return json({ ok: true });
   // Không nơi nào nhận: ghi vào log Vercel để còn tra lại, máy khách cũng giữ một bản và tự gửi lại sau
-  console.error('LEAD CHƯA LƯU', JSON.stringify({ time: lead.time, source, name, phone, ...(tea ? { address, quantity } : {}), eventId }));
+  console.error('LEAD CHƯA LƯU', JSON.stringify({ time: lead.time, source, name, phone, ...(tea && !callback ? { address, quantity } : {}), eventId }));
   return json({ ok: false, reason: sheetReason || 'unknown' }, 502);
 };
 
