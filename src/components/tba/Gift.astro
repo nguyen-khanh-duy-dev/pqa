@@ -2,12 +2,24 @@
 import { TBA as c } from '../../types';
 const k = c.contact;
 ---
-<section class="band" data-section="qua-tet"><div class="wrap who">
-  <h2>Một hộp trà cho người bạn thương</h2>
-  <dl>
-    {c.gifts.map((x) => {
-      const [before, after] = x.text.split('{phone}');
-      return <div><dt>{x.title}</dt><dd>{before}{after !== undefined && <a href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a>}{after}</dd></div>;
-    })}
-  </dl>
+<section class="band" id="lam-qua" data-section="qua-tet"><div class="wrap">
+  <h2>Quà Tết cho ông bà, bố mẹ và đối tác</h2>
+  <div class="gift">{c.gifts.map((x) => <div><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
+  <div class="dn" id="bao-gia">
+    <div>
+      <h3>Nhận báo giá cho doanh nghiệp</h3>
+      <p>Để lại số điện thoại. Tư vấn viên PQA gọi lại, hỏi số lượng, địa điểm giao và gửi báo giá.</p>
+    </div>
+    <div>
+      <form data-lead-form data-source="bao-gia" data-lead-kind="callback" data-package={c.quoteId} data-clarity-mask="true" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+        <label for="bg-dt">Số điện thoại</label>
+        <input id="bg-dt" name="phone" maxlength="16" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09xx xxx xxx" required aria-describedby="bg-dt-e" />
+        <p class="e" id="bg-dt-e" data-err="phone" aria-live="polite"></p>
+        <p class="e" data-lead-err role="alert" hidden>Chưa gửi được. Bạn bấm gửi lại, hoặc gọi <a href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a>.</p>
+        <button class="btn" type="submit">Nhận báo giá</button>
+      </form>
+      <p class="ok" data-lead-ok role="status" tabindex="-1" hidden>Đã nhận số của bạn. Tư vấn viên PQA sẽ gọi để báo giá.</p>
+    </div>
+  </div>
 </div></section>

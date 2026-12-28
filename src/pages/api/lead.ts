@@ -39,7 +39,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const slug = c?.slug ?? TBA.slug;
   const src0 = callback ? 'goi-lai' : (tea ? TBA_SOURCE.includes(d.source) : SOURCE[d.source]) ? d.source : 'trang';
   // Gói khách chọn trong popup liệu trình (nếu có). Mã lạ → bỏ, giá trị tính lại ở server.
-  const pkg = callback ? TBA.callbackId : !c ? TBA.product.id : typeof d.package === 'string' && validPkg(c, d.package) ? d.package : '';
+  const pkg = callback ? (d.package === TBA.quoteId ? TBA.quoteId : TBA.callbackId) : !c ? TBA.product.id : typeof d.package === 'string' && validPkg(c, d.package) ? d.package : '';
   const value = c ? leadValue(c, pkg || undefined) : TBA.product.price * quantity;
   // Ghi gói vào cột source để không phải đổi cấu trúc Sheet: "popup-lieu-trinh | Liệu trình nửa tháng"
   const source = !c ? `${src0}|${pkg}` : pkg ? `${src0} | ${pkgLabel(c, pkg)}` : src0;
