@@ -14,7 +14,7 @@ const [, mm, dd] = c.offerEnd?.split('-') ?? [];
       sizes="(max-width: 820px) 280px, 530px" quality={70} loading="eager" fetchpriority="high" decoding="async" />
   </div>
   <div>
-    <h1>{c.hero.title}</h1>
+    <h1>{c.hero.title}<span class="an-chu"> – </span><span class="h1-phu">{c.hero.titleSub}</span></h1>
     <p class="sub">{c.hero.sub}</p>
     <div class="price"><b>{vnd(p.price)}</b>{p.compareAt > p.price && <s data-offer-end={offerEnd}>{vnd(p.compareAt)}</s>}</div>
     {/* Hết ngày offerEnd (giờ Việt Nam) thì câu ưu đãi và giá gạch tự ẩn. Giá không tự đổi: sửa product.price trong trabinhan.json */}

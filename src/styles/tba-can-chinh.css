@@ -1,0 +1,44 @@
+/* Căn chỉnh chữ và cột của /trabinhan. Phải nạp SAU mọi CSS khác của trang (import cuối cùng trong trabinhan.astro). */
+/* 1. Ngắt dòng: không để rớt lại một chữ */
+.pg h1,.pg h2,.pg h3{text-wrap:balance}
+.pg p,.pg li,.pg dd,.pg figcaption,.pg span{text-wrap:pretty}
+/* 2. Khối đầu trang */
+.pg .buy{align-items:start}
+.pg h1 .h1-phu{display:block;margin-top:6px;font-size:.62em;line-height:1.35;text-wrap:balance}
+/* 3. Các phần 2 cột: cùng khoảng cách nên mép cột thẳng nhau từ trên xuống dưới */
+#loi-ich .why,.pg .faq,#loi-ich .bao,.pg .rv,.pg .dn{column-gap:32px}
+.pg .gift,#loi-ich .hc,.pg .use,.pg .brew{gap:20px}
+/* 4. Mọi thẻ: chữ cách mép 20px, căn trái */
+.pg .gift>div,.pg .dn,#loi-ich .rutin,.pg .brew>div,.pg .use section,#loi-ich .tcb{padding:20px}
+.pg .rv figcaption,#loi-ich .bao p,#loi-ich .hc figcaption{padding:16px 20px 20px;text-align:left}
+#loi-ich .hc figcaption{justify-items:start}
+#loi-ich .tcb figcaption{text-align:left}
+#loi-ich .tcb img{margin:0 0 12px}
+.pg .dn>div{min-width:0}
+/* 5. Thẻ báo Tiền Phong: logo nằm giữa khoảng trống, ảnh sát phần chữ */
+#loi-ich .bao img.lg{flex:1 1 0;min-height:110px;object-fit:contain;padding:24px 14%}
+#loi-ich .bao img.lg+img{flex:none;min-height:0;height:auto}
+#loi-ich .bao p b,#loi-ich .bao p time{display:block}
+#loi-ich .bao p time{margin-top:4px;font-size:1.0625rem;color:#54443A}
+/* 6. Dòng tổng tiền: số tiền không xuống dòng */
+.pg .sum{align-items:baseline;gap:12px}
+.pg .sum b{white-space:nowrap}
+@media (min-width:821px){
+.pg .order .wrap{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+}
+@media (max-width:820px){
+.pg .gift,.pg .use,.pg .brew,.pg .rv,#loi-ich .bao{gap:12px}
+#loi-ich .hc{gap:12px}
+.pg .gift>div,.pg .dn,#loi-ich .rutin,.pg .brew>div,.pg .use section,#loi-ich .tcb{padding:16px}
+.pg .rv figcaption,#loi-ich .bao p{padding:14px 16px 16px}
+#loi-ich .hc figcaption{padding:12px 12px 14px}
+.pg h1 .h1-phu{font-size:.78em}
+#loi-ich .bao img.lg{flex:none;width:100%;height:auto;min-height:0;max-height:none;box-sizing:border-box;padding:18px 20%}
+.pg .pledge .wrap{column-gap:12px}
+.pg .pledge span{font-size:1rem}
+}
+.pg .an-chu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre}
+/* Máy tính: hai logo báo rộng bằng nhau (chiều cao đủ chỗ để ảnh co theo chiều rộng) */
+@media (min-width:821px){
+#loi-ich .bao img.lg{width:220px;min-height:124px;padding:24px 0}
+}
