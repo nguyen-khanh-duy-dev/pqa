@@ -19,8 +19,55 @@ import ContactBar from '../components/tba/ContactBar.astro';
 import HopDatHang from '../components/tba/HopDatHang.astro';
 import og from '../assets/trabinhan/tra-binh-an-og.jpg';
 import { TBA as c } from '../types';
+
+// Dữ liệu có cấu trúc cho Google. Trang build tĩnh: đổi giá hoặc ngày ưu đãi thì phải deploy lại.
+// Không thêm aggregateRating, review (chưa có hệ thống đánh giá thật); không dùng loại Drug, DietarySupplement.
+const p = c.product;
+const pageUrl = new URL(`/${c.slug}/`, Astro.site).href;
+const orgId = new URL('/#pqa', Astro.site).href;
+const offerOn = c.offerEnd && Date.parse(`${c.offerEnd}T23:59:59+07:00`) > Date.now();
+const product = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Trà Bình An, hộp 10 lọ × 20g',
+  sku: p.id,
+  description: 'Hộp quà trà thảo mộc 6 vị: tam giác mạch, hòe hoa, nhân sâm, lá bạch quả, nếp cái hoa vàng, cỏ ngọt. Không đường kính, kèm túi quà Tết.',
+  image: [new URL(og.src, Astro.site).href],
+  brand: { '@type': 'Brand', name: 'PQA' },
+  offers: {
+    '@type': 'Offer',
+    url: pageUrl,
+    price: String(p.price),
+    priceCurrency: p.currency,
+    availability: 'https://schema.org/InStock',
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: { '@id': orgId },
+    ...(offerOn ? { priceValidUntil: c.offerEnd } : {}),
+  },
+};
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': orgId,
+  name: 'Công ty Cổ phần Dược phẩm PQA',
+  url: 'https://pqa.com.vn/',
+  foundingDate: '2011',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Thửa 99, đường 10, phường Trường Thi',
+    addressRegion: 'Ninh Bình',
+    addressCountry: 'VN',
+  },
+  sameAs: [
+    'https://www.facebook.com/PQAofficialVN',
+    'https://www.youtube.com/@duocphampqa.officialVN',
+    'https://www.tiktok.com/@pqapharmavn',
+  ],
+};
+const ld = JSON.stringify([product, organization]).replace(/</g, '\\u003c');
 ---
 <Base title={c.seo.title} description={c.seo.description} theme="tet" slug={c.slug} ogImage={og.src} contentName="landing-pqa">
+  <script is:inline slot="head" type="application/ld+json" set:html={ld} />
   <div class="pg" id="top">
     <Header />
     <main>

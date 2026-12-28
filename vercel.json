@@ -1,5 +1,8 @@
 {
   "regions": ["sin1"],
+  "redirects": [
+    { "source": "/trabinhan", "destination": "/trabinhan/", "statusCode": 301 }
+  ],
   "headers": [
     {
       "source": "/_astro/(.*)",

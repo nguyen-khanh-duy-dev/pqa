@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 Disallow: /cam-on
 Disallow: /api/
+
+Sitemap: https://chinhhang.pqa.com.vn/sitemap-index.xml

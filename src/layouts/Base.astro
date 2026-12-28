@@ -45,6 +45,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href={fonts} />
+    <slot name="head" />
   </head>
   <body data-slug={slug} data-content-name={contentName} class={tet ? 'tet' : undefined}>
     {tet ? <slot /> : (

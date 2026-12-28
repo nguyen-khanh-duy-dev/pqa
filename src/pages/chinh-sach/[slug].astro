@@ -10,7 +10,7 @@ const { policy } = Astro.props;
 ---
 <Base title={`${policy.title} | Trà Bình An`} description={`${policy.title} khi mua Trà Bình An của Dược phẩm PQA.`} theme="tet" slug="chinh-sach" contentName="landing-pqa">
   <div class="pg" id="top">
-    <Header base={`/${c.slug}`} />
+    <Header base={`/${c.slug}/`} />
     <main><div class="band"><div class="wrap doc">
       <h1>{policy.title}</h1>
       {policy.body.map((x) => <p>{x}</p>)}
