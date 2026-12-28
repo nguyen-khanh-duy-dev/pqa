@@ -1,9 +1,0 @@
----
-import RutinInfo from './RutinInfo.astro';
-import { TBA as c } from '../../types';
----
-<section class="band" id="loi-ich" data-section="loi-ich"><div class="wrap">
-  <h2>Vì sao chọn Trà Bình An?</h2>
-  <div class="why">{c.why.map((x) => <div><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
-  {c.showRutinInfo && <RutinInfo />}
-</div></section>

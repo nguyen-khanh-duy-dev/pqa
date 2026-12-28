@@ -18,8 +18,9 @@ const ALLOW = [
 ];
 // Chỉ được phép trong đúng file ghi ở đây
 const ALLOW_IN = {
-  // Khối mặc định tắt (showRutinInfo), chỉ bật khi pháp chế đồng ý. Chỉ cho đúng nguyên câu này.
-  'RutinInfo.astro': ['rutin có tác dụng tốt đối với mạch máu, tim mạch, tế bào thần kinh và chống oxy hóa'],
+  // Khối showRutinInfo, cần pháp chế đồng ý. Chỉ cho đúng nguyên câu này, các từ vẫn bị cấm ở mọi chỗ khác.
+  'RutinInfo.astro': ['hoạt tính chống oxy hóa, bảo vệ mạch máu, tim mạch và tế bào thần kinh'],
+  'LoiIch.astro': ['chi cục an toàn thực phẩm ninh bình'], // tên cơ quan
   'hen-suyen.json': ['"hotline":', '{hotline}'], // tên trường, không phải chữ hiện trên trang
 };
 // Câu đã có sẵn trên trang đang chạy: chỉ nhắc, chờ chủ dự án đổi
