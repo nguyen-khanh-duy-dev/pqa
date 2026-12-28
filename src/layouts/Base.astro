@@ -20,7 +20,7 @@ interface Props {
 const { title, description, noindex = false, theme, slug = CONTENT.slug, ogImage, contentName } = Astro.props;
 const tet = theme === 'tet';
 const fonts = tet
-  ? 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@800&display=swap'
+  ? 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap'
   : 'https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400&family=Paytone+One&family=Anton&subset=vietnamese&display=swap';
 const GA_ID = import.meta.env.PUBLIC_GA_ID;
 const CLARITY_ID = import.meta.env.PUBLIC_CLARITY_ID;
