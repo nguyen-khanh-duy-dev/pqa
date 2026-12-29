@@ -155,32 +155,6 @@
     { "name": "Anh Lăng", "photo": "trabinhan/phan-hoi-anh-lang.jpg", "alt": "Tin nhắn của anh Lăng: Trà thơm dễ uống", "consent": true },
     { "name": "Bác Tùng", "photo": "trabinhan/phan-hoi-bac-tung.jpg", "alt": "Tin nhắn của bác Tùng: Trà Bình An uống ổn phết nhỉ, nhẹ nhàng, êm dịu", "consent": true }
   ],
-  "faq": [
-    {
-      "q": "Trà Bình An gồm những gì?",
-      "a": "Tam giác mạch, nhân sâm, cỏ ngọt, hòe hoa, nếp cái hoa vàng, lá bạch quả. Sản phẩm có chứa gluten."
-    },
-    {
-      "q": "Trà có đường không?",
-      "a": "Không có đường kính, vị ngọt tự nhiên từ cỏ ngọt."
-    },
-    {
-      "q": "Vì sao có cặn dưới đáy ấm?",
-      "a": "Trà ở dạng cốm không tan. Phần cặn là bã thảo mộc và tinh bột, bạn chỉ cần rót phần nước phía trên."
-    },
-    {
-      "q": "Hạn sử dụng bao lâu?",
-      "a": "36 tháng kể từ ngày sản xuất."
-    },
-    {
-      "q": "Có được xem hàng trước không?",
-      "a": "Có. Bạn kiểm tra hàng rồi mới thanh toán, miễn phí giao hàng tận nơi."
-    },
-    {
-      "q": "Một hộp pha được mấy ấm?",
-      "a": "10 ấm. Mỗi lọ 20g pha một ấm 400–700ml."
-    }
-  ],
   "facts": [
     {
       "value": "2011",

@@ -6,7 +6,7 @@
 .pg .buy{align-items:start}
 .pg h1 .h1-phu{display:block;margin-top:6px;font-size:.62em;line-height:1.35;text-wrap:balance}
 /* 3. Các phần 2 cột: cùng khoảng cách nên mép cột thẳng nhau từ trên xuống dưới */
-#loi-ich .why,.pg .faq,.pg .dn{column-gap:32px}
+#loi-ich .why,.pg .dn{column-gap:32px}
 .pg .gift,.pg .use,.pg .brew{gap:20px}
 /* 4. Mọi thẻ: chữ cách mép 20px, căn trái */
 .pg .gift>div,.pg .dn,#loi-ich .rutin,.pg .brew>div,.pg .use section{padding:20px}

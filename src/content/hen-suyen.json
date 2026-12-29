@@ -329,32 +329,6 @@
     "submit": "Gửi yêu cầu tư vấn",
     "note": "Tư vấn viên sẽ gọi lại hỏi tình trạng, bệnh nền và hướng dẫn cách dùng phù hợp."
   },
-  "faq": [
-    {
-      "q": "Người cao huyết áp dùng được không?",
-      "a": "Không. Sản phẩm không dùng cho người cao huyết áp, phụ nữ có thai và người mẫn cảm với thành phần."
-    },
-    {
-      "q": "Đang dùng thuốc bác sĩ có dùng kèm được không?",
-      "a": "Tiếp tục dùng thuốc theo chỉ định và hỏi ý kiến bác sĩ trước khi dùng kèm."
-    },
-    {
-      "q": "Một chai 250ml dùng được bao lâu?",
-      "a": "Khoảng 4 ngày theo liều 20ml × 3 lần/ngày."
-    },
-    {
-      "q": "Nên dùng trong bao lâu?",
-      "a": "Mỗi đợt 3 tháng. Người bị lâu năm có thể dùng 2–3 đợt."
-    },
-    {
-      "q": "Giá bao nhiêu?",
-      "a": "Chai 250ml 287.000đ. Liệu trình nửa tháng (4 chai + 1 hộp Thập Toàn Đại Bổ) 1.369.000đ."
-    },
-    {
-      "q": "Mua ở đâu để đúng hàng chính hãng?",
-      "a": "Đặt qua trang này, gọi {hotline} hoặc nhắn Zalo {zalo}. Được kiểm tra hàng trước khi thanh toán."
-    }
-  ],
   "contact": {
     "hotline": "0367352792",
     "zalo": "0915742369",

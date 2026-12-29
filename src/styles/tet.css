@@ -71,7 +71,6 @@ body.tet{
 .tet .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
 .tet .facts b{display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:2.125rem;line-height:1.2;color:#A3161B}
 .tet .facts span{font-size:1.125rem;line-height:1.4}
-.tet .faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
 .tet .q{padding:14px 0;border-top:1px solid #E3CC9F;font-size:1.125rem;line-height:1.55}
 .tet .order{background:#7A0F13;color:#FFF1D6}
 .tet .order .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:44px;align-items:start}
@@ -97,7 +96,7 @@ body.tet{
 .tet .price{margin:10px 0 2px}.tet .price b{font-size:2.25rem}
 .tet .act{margin:12px 0 14px}
 .tet .pledge .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-.tet .order .wrap,.tet .foot .wrap,.tet .faq,.tet .use,.tet .brew{grid-template-columns:minmax(0,1fr)}
+.tet .order .wrap,.tet .foot .wrap,.tet .use,.tet .brew{grid-template-columns:minmax(0,1fr)}
 .tet .order .wrap{gap:20px}.tet .use,.tet .brew{gap:12px}
 .tet .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tet .facts b{font-size:1.75rem}
 .tet .brew div{padding:14px 16px}.tet .brew b{font-size:1.5625rem}

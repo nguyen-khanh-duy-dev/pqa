@@ -180,32 +180,6 @@
       ]
     }
   ],
-  "faq": [
-    {
-      "q": "Bao lâu thì thấy hiệu quả?",
-      "a": "Tùy cơ địa mỗi người, không có mốc ngày chung. PQA hướng dẫn mỗi đợt dùng 3 tháng. Nếu dùng mà không đỡ, bạn nên đi khám để tìm nguyên nhân."
-    },
-    {
-      "q": "Trẻ nhỏ dùng được không?",
-      "a": "Trẻ từ 2 tuổi dùng theo bảng liều. Trẻ dưới 2 tuổi cần hỏi bác sĩ trước."
-    },
-    {
-      "q": "Có đường không?",
-      "a": "Không có đường kính (saccarose). Phụ liệu là lactose, nên người tiểu đường hoặc không dung nạp lactose cần hỏi bác sĩ trước."
-    },
-    {
-      "q": "Đang uống thuốc khác thì sao?",
-      "a": "Hãy hỏi bác sĩ đang điều trị. Sản phẩm không thay thế thuốc được kê."
-    },
-    {
-      "q": "Giá bao nhiêu một hộp?",
-      "a": "{price} một hộp 25 gói × 5g, miễn phí giao hàng tận nơi."
-    },
-    {
-      "q": "Bảo quản thế nào?",
-      "a": "Để nơi khô ráo, tránh ánh sáng trực tiếp, xa tầm tay trẻ em."
-    }
-  ],
   "legal": {
     "registration": "14/2018/ĐKSP",
     "adApproval": "01461/2019/ATTP-XNQC",
