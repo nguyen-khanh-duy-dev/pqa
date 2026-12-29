@@ -17,7 +17,7 @@ import { NT as c, vnd } from '../types';
 const p = c.product;
 const k = c.contact;
 const pic = (f: string) => img(`nhuan-trang/${f}.jpg`);
-const nav = [['cong-dung', 'Công dụng'], ['thanh-phan', 'Thành phần'], ['cach-dung', 'Cách dùng'], ['luu-y', 'Ai không nên dùng'], ['giay-to', 'Giấy tờ'], ['hoi-dap', 'Hỏi đáp']];
+const nav = [['cong-dung', 'Công dụng'], ['thanh-phan', 'Thành phần'], ['cach-dung', 'Cách dùng'], ['luu-y', 'Ai không nên dùng'], ['giay-to', 'Giấy tờ']];
 // Không dùng loại Drug, DietarySupplement; không thêm đánh giá khi chưa có thật
 const ld = ldJson({
   '@context': 'https://schema.org', '@type': 'Product',
@@ -132,12 +132,6 @@ const ld = ldJson({
         <h3 class="qt">Mỗi hộp qua ba lần kiểm tra</h3>
         <ol class="flow"><li><b>Dược liệu</b><span>Kiểm tra lần 1</span></li><li><b>Chiết xuất, cô đặc</b></li><li><b>Trộn, tạo hạt, sấy</b><span>Kiểm tra lần 2</span></li><li><b>Đóng gói, đóng hộp</b><span>Kiểm tra lần 3</span></li><li><b>Lưu kho, giao hàng</b></li></ol>
         <p class="note">Số đăng ký bản công bố: {c.legal.registration}. Xác nhận quảng cáo: {c.legal.adApproval}. Hạn dùng: {c.legal.shelfLife}, in trên bao bì. Số khách hàng và nhà thuốc theo pqa.com.vn, tính cho toàn bộ sản phẩm PQA.</p>
-      </div></section>
-
-      <section class="b g" id="hoi-dap" data-section="faq"><div class="w">
-        <h2>Câu hỏi thường gặp</h2>
-        <div class="faq">{c.faq.map((x) => <div><h3>{x.q}</h3><p>{x.a.replace('{price}', vnd(p.price))}</p></div>)}</div>
-        <KeuGoi class="last" text="Còn câu hỏi khác? Tư vấn viên PQA trả lời trực tiếp." />
       </div></section>
 
       <OrderForm />
