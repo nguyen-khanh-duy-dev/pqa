@@ -96,3 +96,7 @@
 .tet .tb-play{width:64px;height:64px}
 .tet .tb-vn{text-align:left}
 }
+/* Khung ảnh trống trong thẻ phân tích (chỉ hiện trên máy và Preview) */
+.tet .tb-anh .lon{aspect-ratio:4/3;object-fit:contain}
+.tet .tb-trong{display:grid;place-items:center;border:2px dashed #C9B48A;background:#FBF6EC;color:#54443A;font-size:1rem;text-align:center;overflow-wrap:anywhere}
+.tet .tb-trong.lon{border-radius:14px}
