@@ -1,4 +1,4 @@
-// Hộp đặt hàng (#hop-dat), dùng chung cho /trabinhan và /nhuan-trang
+// Hộp đặt hàng (#hop-dat), dùng chung cho /trabinhan, /nhuan-trang và /hen-suyen
 import { send } from './track.js';
 const hop = document.getElementById('hop-dat') as HTMLDialogElement | null;
 const form = document.querySelector<HTMLFormElement>('#dat-hang form[data-lead-form]');

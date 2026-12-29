@@ -1,12 +1,12 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
-import { CONTENTS, SHOPS, TBA_MAX_QTY, leadValue, pkgLabel, validPkg, vnd } from '../../types';
+import { HS, SHOPS, TBA_MAX_QTY, oldPkg, vnd } from '../../types';
 
 export const prerender = false; // chạy server trên Vercel Function (region sin1 theo vercel.json)
 
-// /hen-suyen: lead tư vấn, chỉ Họ tên + Số điện thoại. Tư vấn viên gọi lại, không chốt đơn trên trang.
-// /trabinhan, /nhuan-trang, /thu-can-duong-huyet (SHOPS): đơn đặt hàng, thêm địa chỉ (bắt buộc) và số hộp; giá luôn tính lại ở server.
+// Các trang trong SHOPS: đơn đặt hàng, thêm địa chỉ (bắt buộc) và số hộp; giá luôn tính lại ở server.
 //             kind "callback" (ô "Gọi lại"): chỉ có số điện thoại, chưa phải đơn hàng. Form "Đăng ký tư vấn" gửi thêm tên.
+// Trang /hen-suyen cũ (trước 29/12/2026) gửi lead chỉ có tên + SĐT, không có kind và địa chỉ: vẫn nhận để không mất khách còn kẹt trong máy.
 const sha256 = (s: string) => createHash('sha256').update(s.trim().toLowerCase()).digest('hex');
 const PHONE = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
 const clean = (p: string) => p.replace(/[\s.\-]/g, '');
@@ -28,9 +28,9 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   try { d = await request.json(); } catch { return json({ ok: false }, 400); }
 
   if (d.website) return json({ ok: true }); // honeypot
-  const shop = Object.hasOwn(SHOPS, String(d.slug)) ? SHOPS[d.slug] : undefined;
+  const c = d.slug === HS.slug && d.kind !== 'callback' && d.package !== HS.product.id ? HS : undefined; // lead kiểu cũ của Hen Suyễn
+  const shop = !c && Object.hasOwn(SHOPS, String(d.slug)) ? SHOPS[d.slug] : undefined;
   const tea = !!shop;
-  const c = tea || !Object.hasOwn(CONTENTS, String(d.slug)) ? undefined : CONTENTS[d.slug];
   const callback = tea && d.kind === 'callback';
   const askName = !callback || d.name !== undefined;
   const name = askName ? str(d.name, 60) : '';
@@ -43,11 +43,12 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   const slug = c?.slug ?? shop!.slug;
   const src0 = callback ? 'goi-lai' : (tea ? TBA_SOURCE.includes(d.source) : SOURCE[d.source]) ? d.source : 'trang';
-  // Gói khách chọn trong popup liệu trình (nếu có). Mã lạ → bỏ, giá trị tính lại ở server.
-  const pkg = callback ? (shop!.quoteId && d.package === shop!.quoteId ? shop!.quoteId : shop!.callbackId) : !c ? shop!.product.id : typeof d.package === 'string' && validPkg(c, d.package) ? d.package : '';
-  const value = c ? leadValue(c, pkg || undefined) : shop!.product.price * quantity;
+  // Lead cũ: gói khách chọn trong popup liệu trình (nếu có). Mã lạ → bỏ, giá trị tính lại ở server.
+  const old = c ? oldPkg(d.package) : undefined;
+  const pkg = callback ? (shop!.quoteId && d.package === shop!.quoteId ? shop!.quoteId : shop!.callbackId) : !c ? shop!.product.id : old?.id ?? '';
+  const value = c ? old?.price ?? c.product.price : shop!.product.price * quantity;
   // Ghi gói vào cột source để không phải đổi cấu trúc Sheet: "popup-lieu-trinh | Liệu trình nửa tháng"
-  const source = !c ? `${src0}|${pkg}` : pkg ? `${src0} | ${pkgLabel(c, pkg)}` : src0;
+  const source = !c ? `${src0}|${pkg}` : old ? `${src0} | ${old.label}` : src0;
   // Lead gửi lại muộn giữ đúng giờ khách bấm (tối đa 7 ngày trước)
   const now = Date.now();
   const at = typeof d.at === 'number' && d.at <= now && now - d.at < 7 * 86400_000 ? d.at : now;
@@ -100,7 +101,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   // Telegram: báo lead mới, đồng thời là nơi lưu dự phòng khi Sheet lỗi cả 3 lần
   const message = c
-    ? `Khách cần tư vấn – ${c.slug} (${SOURCE[src0] ?? src0})${pkg ? `\nGói: ${pkgLabel(c, pkg)} – ${vnd(value)}` : ''}\n${name} – ${phone}`
+    ? `Khách cần tư vấn – ${c.slug} (${SOURCE[src0] ?? src0})${old ? `\nGói: ${old.label} – ${vnd(value)}` : ''}\n${name} – ${phone}`
     : callback ? `Khách xin gọi lại, ${shop!.product.name}${name ? ` · ${name}` : ''} · ${phone}`
     : `${shop!.icon}${shop!.product.name} × ${quantity} (${vnd(value)}) · ${name} · ${phone} · ${address} · nguồn: ${src0}`;
   const telegram = async (sheetOk: boolean) => {

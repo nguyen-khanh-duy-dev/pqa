@@ -1,28 +1,140 @@
 ---
+// Nội dung theo PQA-hen-suyen-don-gian.md. KHÔNG thêm: ảnh, lời khách có "không cần dùng xịt", "ngưng xịt", "không dùng thuốc tây", "khỏi rồi"
+// (người bệnh hen làm theo có thể nguy hiểm), câu hỏi thường gặp, liệu trình nửa tháng, Thập Toàn Đại Bổ.
+import '../styles/hen-suyen.css';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Hero from '../components/Hero.astro';
-import Signs from '../components/Signs.astro';
-import DailyImpact from '../components/DailyImpact.astro';
-import Education from '../components/Education.astro';
-import Tradition from '../components/Tradition.astro';
-import Product from '../components/Product.astro';
-import Certificates from '../components/Certificates.astro';
-import Feedback from '../components/Feedback.astro';
-import HowToUse from '../components/HowToUse.astro';
-import Packages from '../components/Packages.astro';
-import ConsultForm from '../components/ConsultForm.astro';
-import { CONTENT as c } from '../types';
+import HopDatHang from '../components/nt/HopDatHang.astro';
+import Icon from '../components/nt/Icon.astro';
+import Packs from '../components/nt/Packs.astro';
+import TuVan from '../components/nt/TuVan.astro';
+import Video from '../components/nt/Video.astro';
+import LeadError from '../components/tba/LeadError.astro';
+import { hasImg, img } from '../images';
+import { HS as c, vnd } from '../types';
+// false: bỏ hẳn phần "Khách hàng chia sẻ" và link menu "Khách hàng" khỏi HTML.
+// Chưa được công ty duyệt (mục 9 trong file yêu cầu) thì đổi thành false trước khi chạy quảng cáo.
+const HIEN_CHIA_SE = true;
+const p = c.product;
+const k = c.contact;
+const pic = (f: string) => img(['jpg', 'png', 'webp'].map((x) => `hen-suyen/${f}.${x}`).find(hasImg) ?? `hen-suyen/${f}.jpg`);
+const boAnh = [['hop-va-chai', 'Hộp, chai 250ml và cốc đong'], ['nhan-chai', 'Nhãn chai 250ml'], ['xac-nhan-quang-cao', 'Giấy xác nhận quảng cáo'], ['phieu-kiem-nghiem', 'Phiếu kiểm nghiệm']];
+const tinNhan = [['tin-nhan-diep-van', 'chị Diệp Vân'], ['tin-nhan-huong', 'chị Hương'], ['tin-nhan-hmoob', 'em Hmoob']];
 ---
-<Base title={c.seo.title} description={c.seo.description}>
-  <Hero />
-  <Signs />
-  <DailyImpact />
-  <Education />
-  <Tradition />
-  <Product />
-  <Certificates />
-  <Feedback />
-  <HowToUse />
-  <Packages />
-  <ConsultForm />
+<Base title={c.seo.title} description={c.seo.description} theme="nt" themeColor="#006004" slug={c.slug} contentName="hen-suyen">
+<div class="hsd" id="top">
+<header class="hd"><div class="w"><a href="#top"><Image src={img('nhuan-trang/logo-pqa.png')} alt="Dược phẩm PQA, Tinh hoa đất trời" width={264} loading="eager" /></a>
+<p><b>Công ty Cổ phần Dược phẩm PQA</b><span>Thành lập năm 2011, tự sản xuất và kiểm nghiệm tại Ninh Bình</span></p>
+<a class="tel" href="tel:0367352792" data-contact="call"><Icon name="phone" />0367 352 792</a></div></header>
+<nav class="nav" aria-label="Các phần của trang"><div class="w"><a href="#thanh-phan">Thành phần</a><a href="#cach-dung">Cách dùng</a>{HIEN_CHIA_SE && <a href="#phan-hoi">Khách hàng</a>}<a href="#san-xuat">Sản xuất</a><a href="#giay-to">Giấy tờ</a><a href="#cong-ty">Công ty</a></div></nav>
+
+<div class="w lay"><main>
+<section class="buy" id="mua" data-section="hero" data-price={p.price} data-product={c.slug}>
+<div data-bo-anh><div class="big">{boAnh.map(([f, t], i) => <Image src={pic(f)} alt={t} quality={90} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} hidden={i > 0} />)}</div>
+<div class="ths">{boAnh.map(([f, t], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={t}><Image src={pic(f)} alt="" width={200} loading={i ? 'lazy' : 'eager'} /></button>)}</div>
+<p class="cap" aria-live="polite">{boAnh[0][1]}</p></div>
+<div class="info">
+<h1>{p.fullName}</h1>
+<p class="gia"><span data-total>{vnd(p.price)}</span> <small><span data-qty>1</span> chai</small></p>
+<p>{p.benefit}</p>
+<ul class="fact"><li><b>Quy cách:</b> chai 250ml, kèm cốc đong</li><li><b>Dùng cho:</b> người lớn và trẻ từ 2 tuổi</li><li><b>Số công bố:</b> {c.legal.registration}</li></ul>
+<Packs name="goi" legend="Chọn số chai" shop={c} unit={c.unit} />
+<a class="btn" href="#dat-hang">Đặt hàng</a>
+<ul class="tick"><li>Miễn phí giao hàng tận nơi</li><li>Xem hàng trước, trả tiền khi nhận</li></ul>
+<div><form class="back" data-lead-form data-source="goi-lai" data-lead-kind="callback" data-package={c.callbackId} data-clarity-mask="true" novalidate>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+<label for="goi-lai">Để lại số điện thoại. Tư vấn miễn phí</label>
+<input id="goi-lai" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="Số điện thoại" required aria-describedby="goi-lai-e" />
+<button class="btn x" type="submit">Gọi lại</button>
+<p class="e" id="goi-lai-e" data-err="phone" aria-live="polite"></p>
+<LeadError />
+</form>
+<p class="done" data-lead-ok role="status" tabindex="-1" hidden>Đã nhận số của bạn. Tư vấn viên PQA sẽ gọi lại.</p></div>
+</div></section>
+
+<ul class="why" data-section="cam-ket"><li><b>Từ năm 2011</b><span>Công ty có nhà máy riêng tại Ninh Bình</span></li><li><b>8 dược liệu</b><span>Ghi rõ lượng từng vị trong mỗi chai</span></li><li><b>3 lần kiểm tra</b><span>Từ dược liệu đến khi đóng hộp</span></li><li><b>Có giấy xác nhận</b><span>Của Cục An toàn thực phẩm</span></li></ul>
+<section class="s" id="thanh-phan" data-section="thanh-phan"><h2>Thành phần trong một chai 250ml</h2>
+<p>Tổng cộng {c.herbsTotal} dược liệu từ 8 vị. Công thức theo bài cổ phương Định Suyễn Thang.</p>
+<table class="t vt" style="margin-top:20px"><thead><tr><th scope="col" colspan="2">Dược liệu</th><th scope="col">Công dụng theo Đông y</th></tr></thead><tbody>
+{c.herbs.map((h) => <tr><td><Image src={pic(h.key)} alt={`Dược liệu ${h.name.toLowerCase()}`} width={192} loading="lazy" /></td><th scope="row">{h.name}<span>{h.amount}</span></th><td>{h.use}</td></tr>)}
+</tbody></table>
+</section>
+
+<section class="s" id="video-hen-suyen" data-section="video-hen-suyen"><h2>Tìm hiểu về bệnh hen suyễn</h2>
+<Video id="IvGMxUTTq2M" dir="hen-suyen" pic="video-benh-hen" label="Tìm hiểu về bệnh hen suyễn, Sức khỏe 365, ANTV" alt="Bác sĩ khám cho người bệnh trong chương trình Sức khỏe 365" />
+<p class="note">Chương trình Sức khỏe 365, ANTV, ngày 02/04/2023. Video nói về bệnh hen, không giới thiệu sản phẩm này.</p></section>
+
+<section class="s"><h2>Tám vị phối hợp thế nào?</h2><div class="three">{c.actions.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
+</section>
+
+<section class="s"><h2>Dấu hiệu của bệnh hen suyễn?</h2><div class="two">
+<ul class="tick">{c.signs.map((x) => <li>{x}</li>)}</ul>
+<div><h3>Nên làm song song mỗi ngày</h3><p style="margin-top:6px">Khám hô hấp để biết rõ nguyên nhân. Dùng thuốc đều theo đơn, không tự bỏ thuốc xịt, thuốc hít. Giữ ấm, tránh khói thuốc và bụi.</p></div></div></section>
+
+<section class="s" id="cach-dung" data-section="cach-dung"><h2>Cách dùng</h2><div class="two">
+<div><p>Uống <b>3 lần mỗi ngày</b>. Lắc đều chai, đong đủ liều, pha với nước sôi rồi khuấy đều. Để bớt nóng cho khỏi bỏng, uống khi còn ấm.</p><p style="margin-top:12px">Hay khó thở về đêm thì uống thêm 1 lần trước khi đi ngủ.</p><p style="margin-top:12px">Người lớn uống 60ml mỗi ngày, nên một chai 250ml đủ hơn 4 ngày. Mở nắp rồi thì dùng trong 4 tuần.</p></div>
+<table class="t li"><thead><tr><th scope="col">Độ tuổi</th><th scope="col">Mỗi lần uống</th></tr></thead><tbody>{c.dose.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div></section>
+{HIEN_CHIA_SE && <section class="s" id="phan-hoi" data-section="phan-hoi"><h2>Khách hàng chia sẻ</h2>
+<figure class="vf"><Video id="1t1u5HcHnoQ" dir="hen-suyen" pic="video-khach-hang" label="Khách hàng tại TP. Hồ Chí Minh" /><figcaption class="vt2">Khách hàng tại TP. Hồ Chí Minh</figcaption></figure>
+{tinNhan.map(([f, ten]) => <figure class="tn">{['', '-dt'].map((d) => <Image class={d ? 'tn-d' : 'tn-n'} src={pic(f + d)} alt={`Tin nhắn của ${ten} gửi PQA, trước và sau khi dùng siro`} quality={88} loading="lazy" />)}</figure>)}
+<p class="note">Cảm nhận cá nhân của khách hàng, hiệu quả tùy cơ địa mỗi người. Siro PQA Hen Suyễn là thực phẩm bảo vệ sức khỏe, không phải là thuốc và không thay thuốc xịt, thuốc hít.</p></section>}
+
+<section class="s" id="san-xuat" data-section="san-xuat"><h2>Siro được sản xuất thế nào?</h2>
+<Video id="4HssuaObnIM" dir="hen-suyen" pic="video-san-xuat" label="Quy trình sản xuất siro tại PQA" alt="Nhân viên vận hành nồi chiết xuất dược liệu trong xưởng của Dược phẩm PQA" big={false} />
+<p class="note">Video quay quy trình làm siro tại nhà máy PQA, ví dụ là Siro PQA Hen trẻ em 60ml.</p>
+<ol class="buoc"><li>Chọn dược liệu <b>Kiểm tra lần 1</b></li><li>Chiết xuất, cô dịch</li><li>Ly tâm, pha chế <b>Kiểm tra lần 2</b></li><li>Đóng chai, đóng hộp <b>Kiểm tra lần 3</b></li><li>Lưu kho, giao hàng</li></ol></section>
+
+<section class="s" id="giay-to" data-section="giay-to"><h2>Giấy tờ và kết quả kiểm nghiệm</h2><div class="two">
+<figure class="doc"><Image src={pic('xac-nhan-quang-cao')} alt="Giấy xác nhận nội dung quảng cáo số 00227/2019/ATTP-XNQC, Siro PQA dùng cho người hen suyễn ở dòng số 2" quality={90} loading="lazy" /><figcaption><b>Giấy xác nhận nội dung quảng cáo</b>Số {c.legal.adApproval}, Cục An toàn thực phẩm</figcaption></figure>
+<figure class="doc"><Image src={pic('phieu-kiem-nghiem')} alt="Phiếu kết quả thử nghiệm Siro PQA dùng cho người hen suyễn lô 080422, tám chỉ tiêu đều đạt" quality={90} loading="lazy" /><figcaption><b>Phiếu kiểm nghiệm lô 080422</b>Tháng 4/2022: 8 trên 8 chỉ tiêu đạt</figcaption></figure></div>
+<table class="t kn li" style="margin-top:26px"><thead><tr><th scope="col">Kiểm tra gì</th><th scope="col">Yêu cầu</th><th scope="col">Kết quả</th></tr></thead><tbody>{c.labTest.map((r) => <tr>{r.map((t) => <td>{t}</td>)}</tr>)}</tbody></table></section>
+
+<section class="s" id="cong-ty" data-section="cong-ty"><h2>Công ty Cổ phần Dược phẩm PQA</h2><div class="two">
+<figure class="anh"><Image src={img('nhuan-trang/tru-so-pqa.jpg')} alt="Cổng và tòa nhà Công ty Cổ phần Dược phẩm PQA" widths={[420, 840, 1200]} sizes="(max-width: 760px) calc(100vw - 36px), 440px" loading="lazy" /><figcaption>Trụ sở công ty tại Ninh Bình</figcaption></figure>
+<ul class="ct"><li><b>Mã số thuế</b><span>0600829751, hoạt động từ ngày 04/10/2011</span></li><li><b>Địa chỉ</b><span>Thửa 99, đường 10, P. Trường Thi, Ninh Bình</span></li><li><b>Tổng đài công ty</b><span><a href="tel:18006845">1800 6845</a></span></li><li><b>Trang chính thức</b><span><a href="https://pqa.com.vn/" target="_blank" rel="noopener">pqa.com.vn</a></span></li><li><b>Quy mô</b><span>Hơn 160 sản phẩm, có mặt tại hơn 4.900 nhà thuốc (số liệu trên pqa.com.vn)</span></li></ul></div>
+<h3 style="margin: 30px 0 14px">Giải thưởng của công ty</h3><div class="two">
+<figure class="doc giai"><Image src={img('nhuan-trang/giai-top-20-2022.jpg')} alt="Chứng nhận Top 20 Sản phẩm chất lượng vàng vì quyền lợi người tiêu dùng năm 2022" loading="lazy" /><figcaption><b>Top 20 Sản phẩm chất lượng vàng 2022</b>Chương trình Hàng Việt tốt vì quyền lợi người tiêu dùng</figcaption></figure>
+<figure class="doc giai"><Image src={pic('hoi-nam-y-2020')} alt="Bảng biểu dương của Hội Nam Y Việt Nam năm 2020 cho Công ty Cổ phần Dược phẩm PQA" quality={90} loading="lazy" /><figcaption><b>Hội Nam Y Việt Nam biểu dương năm 2020</b>Trao cho công ty, bảng có ghi tên siro PQA cho người hen phế quản</figcaption></figure></div>
+<p class="note">Giải thưởng không phải là chứng nhận công dụng của sản phẩm.</p></section>
+
+<section class="s"><h2>Làm sao biết là hàng chính hãng?</h2><div class="two">
+<ol class="num"><li>Trên hộp có logo PQA, địa chỉ công ty và số tổng đài.</li><li>Có số công bố {c.legal.registration}, dung tích 250ml và hạn dùng.</li><li>Hộp còn nguyên, nắp chai chưa mở, nhãn không rách.</li><li>Còn nghi ngờ thì gọi tổng đài <a href="tel:18006845">1800 6845</a> để hỏi trước khi trả tiền.</li></ol>
+<div><h3>Bạn được xem hàng trước</h3><p style="margin-top:6px">Mở kiện, kiểm tra chai rồi mới trả tiền cho người giao. Hàng sai, chai nứt hoặc nhãn rách thì từ chối nhận và không phải trả tiền.</p></div></div></section>
+
+<section class="s" id="dat-hang" data-section="dat-hang"><div class="dat"><h2>Đặt {p.name}</h2><div class="two">
+<div><Packs name="goi-nhanh" legend="Chọn số chai" shop={c} unit={c.unit} /><ul class="tick" style="margin-top:18px"><li>Tư vấn viên gọi xác nhận đơn</li><li>Miễn phí giao hàng tận nơi</li><li>Xem hàng trước, trả tiền khi nhận</li></ul></div>
+<div><div>
+<form class="o" data-lead-form data-source="tu-van" data-order={p.id} data-price={p.price} data-clarity-mask="true" novalidate>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+<input type="hidden" name="quantity" value="1" data-qty-input />
+<div class="f"><label for="ho-ten">Họ và tên<input id="ho-ten" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Nguyễn Văn A" required aria-describedby="ho-ten-e" /></label>
+<p class="e" id="ho-ten-e" data-err="name" aria-live="polite"></p></div>
+<div class="f"><label for="dien-thoai">Số điện thoại<input id="dien-thoai" name="phone" type="tel" maxlength="16" inputmode="numeric" autocomplete="tel" placeholder="09xx xxx xxx" required aria-describedby="dien-thoai-e" /></label>
+<p class="e" id="dien-thoai-e" data-err="phone" aria-live="polite"></p></div>
+<div class="f"><label for="dia-chi">Địa chỉ nhận hàng<input id="dia-chi" name="address" type="text" maxlength="200" autocomplete="street-address" placeholder="Số nhà, xã/phường, tỉnh/thành" required aria-describedby="dia-chi-e" /></label>
+<p class="e" id="dia-chi-e" data-err="address" aria-live="polite"></p></div>
+<div class="f"><label class="ck" for="xac-nhan"><input id="xac-nhan" name="xac_nhan" value="co" type="checkbox" required aria-describedby="xac-nhan-e" /><span>Người uống không bị cao huyết áp, không mang thai</span></label>
+<p class="e" id="xac-nhan-e" data-err="xac_nhan" aria-live="polite"></p></div>
+<p class="sum"><span><span data-qty>1</span> chai, đã gồm phí giao</span><b data-total>{vnd(p.price)}</b></p>
+<LeadError />
+<button class="btn" type="submit">Đặt hàng, trả tiền khi nhận</button>
+</form>
+<p class="done" data-lead-ok role="status" tabindex="-1" hidden>Cảm ơn bạn đã đặt hàng. Tư vấn viên PQA sẽ gọi để xác nhận đơn.</p></div></div></div></div></section>
+
+</main>
+<TuVan quoteId={c.quoteId} unit={c.unit} />
+</div>
+
+<footer class="ft" data-section="footer"><div class="w two">
+  <div><b>Công ty Cổ phần Dược phẩm PQA</b><br />Thửa 99, đường 10, P. Trường Thi, Ninh Bình<br />Mã số thuế 0600829751<br />Tư vấn: <a href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a>, Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zaloDisplay}</a></div>
+  <p><b>{c.disclaimer}</b><br />Không dùng cho người cao huyết áp, phụ nữ có thai, người mẫn cảm với thành phần. Đang uống thuốc hoặc có bệnh nền: hỏi bác sĩ trước. Không dùng để xử lý cơn hen cấp.<br />Số công bố {c.legal.registration}. Xác nhận quảng cáo {c.legal.adApproval}.</p>
+</div></footer>
+<nav class="goc" aria-label="Gọi và nhắn Zalo"><a href={`tel:${k.phone}`} data-contact="call" aria-label={`Gọi ${k.phoneDisplay}`}><Icon name="phone" /></a><a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><Icon name="zalo" /></a></nav>
+<nav class="bar" aria-label="Liên hệ nhanh"><a href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />Gọi</a><a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><Icon name="zalo" /></a><a class="m" href="#dat-hang"><span>Đặt hàng</span></a></nav>
+<HopDatHang shop={c} unit={c.unit} />
+</div>
 </Base>
+<script>
+  import '../scripts/tba';
+  import '../scripts/anh-video';
+</script>

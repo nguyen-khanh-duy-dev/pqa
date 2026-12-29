@@ -1,13 +1,13 @@
 ---
 import Pic from './Pic.astro';
-import { CONTENT as c } from '../types';
+import { HS as c } from '../types';
 ---
 <header class="fixed-col hd">
-  <a href={`/${c.slug}`} class="logo" aria-label={c.header.brand}>
-    <Pic src={c.header.logo} alt={`Logo ${c.header.brand}`} width={70} />
+  <a href={`/${c.slug}/`} class="logo" aria-label="Dược phẩm PQA">
+    <Pic src="logo.png" alt="Logo Dược phẩm PQA" width={70} />
     <span class="brand">Siro PQA<br />Hen suyễn</span>
   </a>
-  <a href="#tu-van" class="hd-btn pulse">Nhận tư vấn ngay</a>
+  <a href={`/${c.slug}/#tu-van`} class="hd-btn pulse">Nhận tư vấn ngay</a>
 </header>
 <style>
   .hd{top:0;height:var(--header-h);background:var(--green-dark);display:flex;align-items:center;justify-content:space-between;padding:0 12px}
