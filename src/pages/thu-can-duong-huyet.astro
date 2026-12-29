@@ -129,20 +129,6 @@ const ld = ldJson({
 </fieldset><div class="qb"><a class="btn" href="#dat-hang"><span>Đặt <span data-qty>1</span> chai, <span data-total>{gia}</span></span></a><p>Miễn phí giao hàng, xem hàng rồi trả tiền</p></div></div>
 </div></section>
 
-<section class="b" id="hai-loai" data-section="hai-loai"><div class="w">
-<h2>Hai loại cùng tên, đừng mua nhầm</h2>
-<p class="sub">PQA có hai sản phẩm tên Thư Can Dưỡng Huyết. Công thức, liều uống và giá đều khác nhau.</p>
-<div class="cmpw"><table class="cmp"><thead><tr><th scope="col"><span class="vh">Tiêu chí</span></th><th scope="col">Chai 250ml<br><small>Trang này bán loại này</small></th><th scope="col">Chai 125ml</th></tr></thead><tbody>
-<tr><th scope="row">Màu hộp</th><td>Xanh dương, trắng</td><td>Xanh lá</td></tr>
-<tr><th scope="row">Công thức</th><td>12 vị, thục địa là vị chính</td><td>8 vị, nhiều nhất là tang chi, đương quy</td></tr>
-<tr><th scope="row">Đường kính</th><td>Không có</td><td>Không có</td></tr>
-<tr><th scope="row">Liều người lớn</th><td>30ml, 3 lần mỗi ngày</td><td>20ml, 3 lần mỗi ngày</td></tr>
-<tr><th scope="row">Một chai dùng</th><td>Gần 3 ngày</td><td>Khoảng 2 ngày</td></tr>
-<tr><th scope="row">Giá một chai</th><td>{gia}</td><td>245.000đ</td></tr>
-</tbody></table></div>
-<div class="hoi"><p>Chưa biết nên chọn loại nào? Hỏi tư vấn viên PQA trước khi đặt.</p><div class="cb"><a class="btn" href="#dat-hang">Đặt hàng</a><a class="btn call" href="tel:0367352792" data-contact="call"><svg class="ic" aria-hidden="true"><use href="#i-goi"/></svg>Gọi điện</a><a class="btn zalo" href="https://zalo.me/0915742369" target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn tin qua Zalo"><svg class="ic zl" aria-hidden="true"><use href="#i-zalo"/></svg>Nhắn tin</a></div></div>
-</div></section>
-
 {phanHoi.length > 0 && (
   <section class="b g" id="phan-hoi" data-section="phan-hoi"><div class="w">
     <h2>Khách hàng nói gì về PQA</h2>
@@ -483,14 +469,6 @@ body{margin:0;background:#fff}
 .nt .sheet input[type=text],.nt .sheet input[type=tel]{height:50px}
 .nt .sheet .cb .btn{display:flex!important}
 }
-.nt .cmpw{overflow-x:auto;margin-top:24px;border:1.5px solid #BBD6EA;border-radius:14px}
-.nt .cmp{width:100%;border-collapse:collapse;font-size:1.1875rem;table-layout:fixed}
-.nt .cmp th,.nt .cmp td{padding:14px 20px;text-align:left;vertical-align:top;line-height:1.4}
-.nt .cmp thead th{background:#0A4A82;color:#fff;font-size:1.25rem}
-.nt .cmp small{font-size:1rem;font-weight:500}
-.nt .cmp tbody tr+tr>*{border-top:1.5px solid #BBD6EA}
-.nt .cmp td:nth-child(2){background:#E8F3FB;font-weight:700;color:#0A4A82}
-.nt .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .nt .hoi.dark .zalo,.nt .ord .zalo{box-shadow:inset 0 0 0 2px #fff}
 .nt .pic{max-height:820px}
 .nt a[href="#mua"]{white-space:nowrap}
@@ -500,10 +478,6 @@ body{margin:0;background:#fff}
 .nt .hs h3{font-size:1.0625rem}
 .nt .hs p{font-size:1rem;line-height:1.35}
 .nt .pack em{font-size:1.0625rem;letter-spacing:-.02em}
-.nt .cmp{font-size:1.0625rem}
-.nt .cmp th,.nt .cmp td{padding:11px 10px}
-.nt .cmp thead th{font-size:1.0625rem}
-.nt .cmp th:first-child{width:28%}
 }
 @media (max-width:374px){
 .nt .pack em{font-size:.9375rem}
