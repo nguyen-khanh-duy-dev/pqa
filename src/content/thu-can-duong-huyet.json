@@ -1,0 +1,15 @@
+{
+  "slug": "thu-can-duong-huyet",
+  "callbackId": "thu-can-duong-huyet-goi-lai",
+  "product": {
+    "id": "thu-can-duong-huyet-250ml",
+    "name": "PQA Thư Can Dưỡng Huyết 250ml",
+    "price": 687000,
+    "currency": "VND"
+  },
+  "packs": [
+    { "n": 1, "days": "gần 3 ngày" },
+    { "n": 2, "days": "5–6 ngày" },
+    { "n": 3, "days": "8 ngày" }
+  ]
+}

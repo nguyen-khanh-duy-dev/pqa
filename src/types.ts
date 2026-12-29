@@ -1,6 +1,7 @@
 import data from './content/hen-suyen.json';
 import tba from './content/trabinhan.json';
 import nt from './content/nhuan-trang.json';
+import tc from './content/thu-can-duong-huyet.json';
 
 export interface FeedbackItem {
   displayName: string;
@@ -27,12 +28,15 @@ export const TBA = tba as Omit<typeof tba, 'offerEnd' | 'policies'> & { offerEnd
 export const TBA_MAX_QTY = 20;
 /** Trang Cốm Nhuận Tràng (/nhuan-trang) */
 export const NT = nt;
+/** Trang PQA Thư Can Dưỡng Huyết 250ml (/thu-can-duong-huyet) */
+export const TC = tc;
 
 /** Các trang nhận đơn trực tiếp (có địa chỉ, số hộp): /api/lead tra theo slug, giá lấy từ đây */
 export interface Shop { slug: string; callbackId: string; quoteId?: string; contentName: string; icon: string; product: { id: string; name: string; price: number } }
 export const SHOPS: Record<string, Shop> = {
   [TBA.slug]: { ...TBA, contentName: 'landing-pqa', icon: '🧧 ' },
   [NT.slug]: { ...NT, contentName: 'nhuan-trang', icon: '🌿 ' },
+  [TC.slug]: { ...TC, contentName: TC.slug, icon: '💧 ' },
 };
 /** Chính sách đã có nội dung (body rỗng = chờ công ty: chưa tạo trang, chưa hiện liên kết) */
 export const tbaPolicies = TBA.policies.filter((p) => p.body.length > 0);
