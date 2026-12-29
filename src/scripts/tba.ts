@@ -1,5 +1,5 @@
-// Trang bán một sản phẩm (Trà Bình An, Cốm Nhuận Tràng): số hộp, hạn ưu đãi, thanh đáy, form đặt hàng và ô "Gọi lại".
-// Khác /hen-suyen (form.ts): chỉ báo thành công khi server đã lưu; lỗi thì giữ nguyên chữ khách đã nhập.
+// Trang bán một sản phẩm (Trà Bình An, Cốm Nhuận Tràng, Thư Can, Hen Suyễn): số hộp, hạn ưu đãi, thanh đáy, form đặt hàng và ô "Gọi lại".
+// Chỉ báo thành công khi server đã lưu; lỗi thì giữ nguyên chữ khách đã nhập.
 import { track, getFbc, getFbp } from './pixel';
 import { send, drop } from './outbox';
 import { send as sendEvent } from './track.js';
@@ -88,10 +88,12 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
     const phone = cleanPhone(String(fd.get('phone') || ''));
     const name = String(fd.get('name') || '').trim();
     const address = String(fd.get('address') || '').trim().replace(/\s+/g, ' ');
+    const oXacNhan = form.querySelector<HTMLInputElement>('input[name=xac_nhan]'); // chỉ trang Hen Suyễn có
     const checks = [
       ...(askName ? [showErr('name', name.length < 2 ? 'Vui lòng nhập họ tên.' : '')] : []),
       showErr('phone', PHONE.test(phone) ? '' : 'Số điện thoại chưa đúng (ví dụ 0912345678).'),
       ...(callback ? [] : [showErr('address', address.length < 5 ? 'Vui lòng nhập địa chỉ nhận hàng.' : '')]),
+      ...(oXacNhan ? [showErr('xac_nhan', oXacNhan.checked ? '' : 'Người cao huyết áp, đang mang thai không dùng sản phẩm này. Bạn gọi 0367 352 792 để được tư vấn.')] : []),
     ];
     if (checks.includes(false)) {
       const bad = [...form.querySelectorAll<HTMLInputElement>('[aria-invalid="true"]')];

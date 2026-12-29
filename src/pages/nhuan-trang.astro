@@ -81,7 +81,7 @@ const ld = ldJson({
       <ul class="why" data-section="cam-ket"><li><b>Từ năm 2011</b><span>Công ty có nhà máy riêng tại Ninh Bình</span></li><li><b>9 dược liệu</b><span>Ghi rõ lượng từng vị trong mỗi gói</span></li><li><b>3 lần kiểm tra</b><span>Từ dược liệu đến khi đóng hộp</span></li><li><b>Có giấy xác nhận</b><span>Của Cục An toàn thực phẩm</span></li></ul>
 
       <section class="s" id="thanh-phan" data-section="thanh-phan"><h2>Thành phần trong một gói 5g</h2>
-        <p>Tổng cộng {tong} cao từ 9 dược liệu. Công thức đi từ bài Lục vị địa hoàng, PQA thêm huyền sâm, mạch môn và thảo quyết minh. Phụ liệu là lactose.</p>
+        <p>Tổng cộng {tong} cao từ 9 dược liệu. Công thức đi từ bài Lục vị địa hoàng, PQA thêm huyền sâm, mạch môn và thảo quyết minh.</p>
         <table class="t vt" style="margin-top:20px"><thead><tr><th scope="col" colspan="2">Dược liệu</th><th scope="col">Công dụng theo Đông y</th></tr></thead><tbody>
           {c.herbs.map((h) => <tr><td><Image src={pic(h.key)} alt={`Dược liệu ${h.name.toLowerCase()}`} width={192} loading="lazy" /></td><th scope="row">{h.name}<span>{h.mg}mg</span></th><td>{h.use}</td></tr>)}
         </tbody></table>
@@ -93,7 +93,7 @@ const ld = ldJson({
 
       <section class="s"><h2>Chín vị phối hợp thế nào?</h2><div class="three">{c.actions.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div></section>
 
-      <section class="s"><h2>Khi nào nên nghĩ đến táo bón?</h2><div class="two">
+      <section class="s"><h2>Dấu hiệu của bệnh táo bón?</h2><div class="two">
         <ul class="tick">{c.signs.map((x) => <li>{x}</li>)}</ul>
         <div><h3>Nên làm song song mỗi ngày</h3><p style="margin-top:6px">Ăn thêm rau và trái cây, uống đủ nước, đi bộ nhẹ, đi vệ sinh đúng giờ và không nhịn. Đi ngoài ra máu, sút cân hoặc đau bụng nhiều thì đi khám sớm.</p></div>
       </div></section>
@@ -176,36 +176,5 @@ const ld = ldJson({
 </Base>
 <script>
   import '../scripts/tba';
-
-  // Bấm ảnh nhỏ thì đổi ảnh lớn
-  document.querySelectorAll('[data-bo-anh]').forEach((bo) => {
-    const lon = [...bo.querySelectorAll<HTMLImageElement>('.big img')];
-    const nho = [...bo.querySelectorAll('.ths button')];
-    const chu = bo.querySelector('.cap');
-    nho.forEach((nut, i) => nut.addEventListener('click', () => {
-      lon.forEach((anh, n) => { anh.hidden = n !== i; });
-      nho.forEach((x, n) => x.setAttribute('aria-pressed', String(n === i)));
-      if (chu) chu.textContent = nut.getAttribute('aria-label');
-    }));
-  });
-
-  // Bấm video thì phát ngay trên trang. Mỗi lúc chỉ một video chạy.
-  const videos = [...document.querySelectorAll<HTMLAnchorElement>('.ntd a[data-yt]')];
-  videos.forEach((a) => {
-    a.dataset.goc = a.innerHTML;
-    a.addEventListener('click', (e) => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      if (a.querySelector('iframe')) return;
-      videos.forEach((v) => { if (v.querySelector('iframe')) v.innerHTML = v.dataset.goc!; });
-      const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
-      f.title = (a.getAttribute('aria-label') || 'Video').replace('Xem video: ', '');
-      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      f.allowFullscreen = true;
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      a.replaceChildren(f);
-      f.focus();
-    });
-  });
+  import '../scripts/anh-video';
 </script>

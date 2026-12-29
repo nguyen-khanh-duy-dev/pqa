@@ -2,11 +2,12 @@
 // Bấm Đặt hàng → form mở tại chỗ, mượn chính form ở #dat-hang (scripts/hop-dat.ts)
 import { NT } from '../../types';
 import Packs from './Packs.astro';
+const { shop = NT, unit = 'hộp' } = Astro.props as { shop?: { packs: { n: number; days: string }[]; product: { name: string; price: number } }; unit?: string };
 ---
 <dialog class="sheet" id="hop-dat" aria-labelledby="hop-dat-t">
-  <div class="sh"><p id="hop-dat-t">Đặt {NT.product.name}</p><button type="button" aria-label="Đóng" data-dong>×</button></div>
+  <div class="sh"><p id="hop-dat-t">Đặt {shop.product.name}</p><button type="button" aria-label="Đóng" data-dong>×</button></div>
   <div class="sb2">
-    <Packs name="goi-hop" legend="Chọn số hộp" />
+    <Packs name="goi-hop" legend={`Chọn số ${unit}`} shop={shop} unit={unit} />
     <div data-cho-form></div>
   </div>
 </dialog>
