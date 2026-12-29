@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "check:content": "node scripts/check-content.mjs",
-    "build": "npm run check:content && astro build",
+    "build": "npm run check:content && astro build && node scripts/check-content.mjs --built",
     "preview": "astro preview",
     "astro": "astro"
   },

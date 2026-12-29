@@ -151,27 +151,9 @@
   },
   "story": "Hoa tam giác mạch, biểu tượng của Hà Giang, được chọn làm vị chính của trà. Lựa chọn này tạo nên dấu ấn riêng cho Trà Bình An và góp phần nhỏ nâng đỡ sinh kế cho bà con vùng cao.",
   "messages": [
-    {
-      "name": "Chị Thanh",
-      "quote": "Mẹ chị nói uống ngon lắm…",
-      "photo": "trabinhan/nhan-xet-chi-thanh.jpg",
-      "alt": "Tin nhắn của chị Thanh về Trà Bình An: Mẹ chị nói uống ngon lắm",
-      "consent": true
-    },
-    {
-      "name": "Anh Lăng",
-      "quote": "Trà thơm dễ uống",
-      "photo": "trabinhan/nhan-xet-anh-lang.jpg",
-      "alt": "Tin nhắn của anh Lăng về Trà Bình An: Trà thơm dễ uống",
-      "consent": true
-    }
-  ],
-  "quotes": [
-    {
-      "name": "Bác Tùng",
-      "quote": "Uống ổn phết nhỉ! Nhẹ nhàng, êm dịu",
-      "consent": true
-    }
+    { "name": "Chị Thanh", "photo": "trabinhan/phan-hoi-chi-thanh.jpg", "alt": "Tin nhắn của chị Thanh: Mẹ chị nói uống ngon lắm mà thấy khoẻ nữa đó em", "consent": true },
+    { "name": "Anh Lăng", "photo": "trabinhan/phan-hoi-anh-lang.jpg", "alt": "Tin nhắn của anh Lăng: Trà thơm dễ uống", "consent": true },
+    { "name": "Bác Tùng", "photo": "trabinhan/phan-hoi-bac-tung.jpg", "alt": "Tin nhắn của bác Tùng: Trà Bình An uống ổn phết nhỉ, nhẹ nhàng, êm dịu", "consent": true }
   ],
   "faq": [
     {
