@@ -72,14 +72,13 @@ const ld = ldJson({
           <div><h2>Đi vệ sinh có đang là nỗi lo mỗi ngày?</h2><p style="margin-top:14px;font-size:1.1875rem">Người lớn tuổi, người ngồi nhiều, ăn ít rau hoặc uống ít nước thường dễ gặp táo bón. Bạn thử xem mình hay người nhà có những dấu hiệu này không.</p></div>
           <ul class="tick rows">{c.signs.map((x) => <li>{x}</li>)}</ul>
         </div>
-        <div class="w"><KeuGoi text="Có từ hai dấu hiệu trở lên? Hỏi tư vấn viên PQA trước khi mua." /></div>
+        <div class="w"><KeuGoi text="Tư vấn miễn phí" /></div>
       </section>
 
       <section class="b g" id="nguyen-nhan" data-section="nguyen-nhan"><div class="w">
         <h2>Vì sao hay bị táo bón, nên đổi gì mỗi ngày</h2>
         <p class="sub">Phần lớn đến từ ăn uống và sinh hoạt. Đổi thói quen là việc cần làm song song khi dùng sản phẩm.</p>
         <table class="why"><thead><tr><th scope="col">Thói quen dễ gây táo bón</th><th scope="col">Nên đổi thành</th></tr></thead><tbody>{c.habits.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
-        <p class="note">Một số thuốc đang uống cũng có thể gây táo bón. Hãy hỏi bác sĩ, đừng tự ngừng thuốc.</p>
       </div></section>
 
       <section class="b" id="cong-dung" data-section="cong-dung" style="background:#00602F;color:#fff"><div class="w">
@@ -94,7 +93,6 @@ const ld = ldJson({
         <p class="sub">Công thức phát triển từ bài Lục vị địa hoàng hoàn, thêm huyền sâm, mạch môn và thảo quyết minh. Hàm lượng tính cho một gói 5g.</p>
         <div class="hs">{c.herbs.map((h) => <figure><Image src={pic(h.key)} alt={`Vị thuốc ${h.name.toLowerCase()}`} widths={[240, 480]} sizes="(max-width: 900px) 45vw, 200px" loading="lazy" /><figcaption><h3>{h.name}</h3><b>{h.mg}mg</b><p>{h.role}</p></figcaption></figure>)}</div>
         <div class="h3s">{c.herbsMore.map((h) => <p><b>{h.name}</b><span>{h.mg}mg</span></p>)}</div>
-        <p class="note">Vai trò từng vị ghi theo Đông y, không phải công dụng riêng của sản phẩm. Phụ liệu: lactose vừa đủ 1 gói 5g.</p>
       </div></section>
 
       <section class="b g" id="cach-dung" data-section="cach-dung"><div class="w two">

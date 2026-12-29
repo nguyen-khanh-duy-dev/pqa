@@ -8,10 +8,12 @@ const p = c.product;
   <div class="card fit">
     <h3>Dùng cho</h3>
     <ul>{p.targetUsers.map((t) => <li>{t}</li>)}</ul>
+    <p class="med"><b>Đang dùng thuốc?</b> {p.medNote}</p>
   </div>
 </section>
 <style>
   .fit{background:#fff!important;border:2px solid var(--green-check);margin:0}
   h3{margin:0 0 8px;font-size:19px;line-height:1.4;color:var(--green-dark)}
   ul{margin:0;padding-left:20px;font-size:17px}
+  .med{margin:12px 0 0;padding-top:12px;border-top:1px solid #CFE3CF;font-size:17px}
 </style>
