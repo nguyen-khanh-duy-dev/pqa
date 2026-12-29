@@ -3,10 +3,11 @@
 //      → Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone → Deploy
 //      → copy URL (đuôi /exec) vào biến SHEETS_WEBHOOK_URL trên Vercel → Redeploy.
 // Sửa code sau này: Deploy → Manage deployments → bút chì → Version: New version → Deploy (URL giữ nguyên).
-// Kiểm tra: mở URL /exec trên trình duyệt phải thấy "PQA lead webhook v8".
+// Kiểm tra: mở URL /exec trên trình duyệt phải thấy "PQA lead webhook v9".
 //
 // Hàng 1 của sheet (đúng thứ tự):
-// time | slug | source | name | phone | utm | pageUrl | eventId | trạng thái gọi | ghi chú tư vấn | xưng hô | Địa chỉ | Số lượng
+// time | slug | source | name | phone | utm | pageUrl | eventId | trạng thái gọi | ghi chú tư vấn | xưng hô | Địa chỉ | Số lượng | Khách hỏi
+// Cột N "Khách hỏi": ghi chú khách gõ ở form "Đăng ký tư vấn" (/nhuan-trang). Khác cột J do tư vấn viên điền.
 // Cột L "Địa chỉ" và M "Số lượng" chỉ có ở đơn Trà Bình An (/trabinhan).
 // Cột "trạng thái gọi" do tư vấn viên điền. Ghi chữ có "chốt" hoặc "đặt" (VD: "Đã chốt 1 liệu trình")
 // thì thông báo trên trang hiện "đã đặt <gói khách chọn>" (lấy từ cột source); còn lại "vừa đăng ký nhận tư vấn".
@@ -40,7 +41,7 @@ const ORDERS = {
 function doGet(e) {
   const p = (e && e.parameter) || {};
   if (p.action === 'recent') {
-    if (String(p.secret || '').trim() !== SECRET.trim()) return out('forbidden v8');
+    if (String(p.secret || '').trim() !== SECRET.trim()) return out('forbidden v9');
     try {
       const sh = SpreadsheetApp.openById(SHEET_ID.trim()).getSheets()[0];
       const last = sh.getLastRow();
@@ -65,10 +66,10 @@ function doGet(e) {
       list.length = Math.min(list.length, RECENT_MAX);
       return json(list);
     } catch (err) {
-      return out('error v8: ' + (err && err.message ? err.message : String(err)));
+      return out('error v9: ' + (err && err.message ? err.message : String(err)));
     }
   }
-  return out('PQA lead webhook v8');
+  return out('PQA lead webhook v9');
 }
 
 function doPost(e) {
@@ -76,7 +77,7 @@ function doPost(e) {
     const d = JSON.parse(e.postData.contents);
     const got = String(d.secret || '').trim();
     if (got !== SECRET.trim()) {
-      return out('forbidden v8: nhận ' + got.length + ' ký tự, cần ' + SECRET.trim().length + ' ký tự');
+      return out('forbidden v9: nhận ' + got.length + ' ký tự, cần ' + SECRET.trim().length + ' ký tự');
     }
     const lock = LockService.getScriptLock();
     lock.waitLock(15000);
@@ -89,13 +90,14 @@ function doPost(e) {
         d.time, d.slug, d.source, d.name, "'" + d.phone, JSON.stringify(d.utm || {}), d.pageUrl, d.eventId,
         '', '', '', // I, J, K do tư vấn viên điền
         d.address ? "'" + d.address : '', d.quantity || '', // L, M
+        d.note ? "'" + d.note : '', // N, ghi dạng văn bản
       ]);
     } finally {
       lock.releaseLock();
     }
     return out('ok');
   } catch (err) {
-    return out('error v8: ' + (err && err.message ? err.message : String(err)));
+    return out('error v9: ' + (err && err.message ? err.message : String(err)));
   }
 }
 

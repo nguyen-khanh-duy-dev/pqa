@@ -1,0 +1,34 @@
+---
+// Cột tư vấn bên phải (từ 1100px trở xuống nằm dưới phần hỏi đáp). Form gọi lại có tên và ghi chú, mã quoteId.
+// Chưa ghi "Nhà máy chuẩn GMP-WHO": chờ giấy còn hạn (mục 10 PQA-nhuan-trang-cap-nhat.md)
+import { Image } from 'astro:assets';
+import { img } from '../../images';
+import { NT } from '../../types';
+import LeadError from '../tba/LeadError.astro';
+import Icon from './Icon.astro';
+const k = NT.contact;
+---
+<aside class="tv" id="tu-van" data-section="tu-van" aria-label="Tư vấn miễn phí"><div class="tv-in">
+  <a class="tv-g" href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" /><span>Tư vấn miễn phí<b>{k.phoneDisplay}</b></span></a>
+  <figure class="tv-a"><Image src={img('nhuan-trang/kho-gsp.jpg')} alt="Đội ngũ Dược phẩm PQA" widths={[380, 760]} sizes="(max-width: 700px) calc(100vw - 40px), 420px" loading="lazy" /><figcaption>Đội ngũ Dược phẩm PQA</figcaption></figure>
+  <div class="tv-c">
+    <a class="z" href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo"><Icon name="zalo" />Chat Zalo với PQA</a>
+    <a class="f" href={k.facebook} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0866FF" /><path fill="#fff" d="M13.4 20v-7h2.3l.4-2.8h-2.700V8.500c0-.8.3-1.400 1.400-1.400h1.400V4.600c-.3 0-1.100-.1-2.100-.1-2.100 0-3.500 1.300-3.500 3.600v2.100H8.200V13h2.400v7z" /></svg>Chat Facebook với PQA</a>
+  </div>
+  <div class="tv-k"><h3>Cam kết từ PQA</h3><ul class="tick"><li>Kiểm tra dược liệu đầu vào</li><li>Mỗi hộp qua ba lần kiểm tra</li><li>Xem hàng rồi mới trả tiền</li></ul></div>
+  <div class="tv-f"><h3>Đăng ký tư vấn miễn phí</h3>
+    <div>
+      <form data-lead-form data-source="cot-tu-van" data-lead-kind="callback" data-package={NT.quoteId} data-clarity-mask="true" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+        <input name="name" type="text" maxlength="60" autocomplete="name" aria-label="Họ và tên" placeholder="Họ và tên" required aria-describedby="tv-ten-e" />
+        <p class="e" id="tv-ten-e" data-err="name" aria-live="polite"></p>
+        <input name="phone" type="tel" maxlength="16" inputmode="numeric" autocomplete="tel" aria-label="Số điện thoại" placeholder="Số điện thoại" required aria-describedby="tv-dt-e" />
+        <p class="e" id="tv-dt-e" data-err="phone" aria-live="polite"></p>
+        <textarea name="note" rows="2" maxlength="300" aria-label="Bạn cần hỏi gì" placeholder="Bạn cần hỏi gì?"></textarea>
+        <LeadError />
+        <button class="btn" type="submit">Đăng ký tư vấn</button>
+      </form>
+      <p class="ok" data-lead-ok role="status" tabindex="-1" hidden>Đã nhận thông tin. Tư vấn viên PQA sẽ gọi lại cho bạn.</p>
+    </div>
+  </div>
+</div></aside>

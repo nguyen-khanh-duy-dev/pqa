@@ -12,6 +12,7 @@
     "currency": "VND"
   },
   "callbackId": "nhuan-trang-goi-lai",
+  "quoteId": "nhuan-trang-tu-van",
   "contact": {
     "phone": "0367352792",
     "phoneDisplay": "0367 352 792",
@@ -34,10 +35,10 @@
     }
   ],
   "benefits": [
-    { "title": "Hỗ trợ người bị táo bón", "text": "Kể cả táo bón lâu ngày" },
-    { "title": "Nhuận tràng", "text": "Giúp phân bớt khô" },
-    { "title": "Thông tiện", "text": "Hỗ trợ đi tiêu thuận lợi hơn" },
-    { "title": "Tư âm, dưỡng huyết", "text": "Bồi bổ phần âm và huyết" }
+    "Hỗ trợ người bị táo bón",
+    "Tư âm, dưỡng huyết",
+    "Sinh tân, nhuận tràng",
+    "Phá kết, thông tiện"
   ],
   "signs": [
     "Đi tiêu ít hơn 3 lần mỗi tuần",
@@ -70,67 +71,131 @@
   "actions": [
     {
       "title": "Tư âm, dưỡng huyết",
-      "text": "Theo Đông y, cơ thể khô nóng, huyết kém dễ làm phân khô. Bước này bồi bổ phần âm và huyết."
+      "text": "Theo Đông y, cơ thể khô nóng, huyết kém dễ làm phân khô. Bước này bồi bổ phần âm và huyết.",
+      "herbs": "Sinh địa, huyền sâm, mạch môn, sơn thù"
     },
     {
       "title": "Sinh tân, nhuận tràng",
-      "text": "Sinh thêm tân dịch để lòng ruột đủ ẩm, giúp phân bớt khô."
+      "text": "Sinh thêm tân dịch để lòng ruột đủ ẩm, giúp phân bớt khô.",
+      "herbs": "Huyền sâm, mạch môn, sinh địa"
     },
     {
       "title": "Phá kết, thông tiện",
-      "text": "Hỗ trợ việc đi tiêu thuận lợi hơn khi phân bị kết lại."
+      "text": "Hỗ trợ việc đi tiêu thuận lợi hơn khi phân bị kết lại.",
+      "herbs": "Thảo quyết minh, cùng các vị nhuận"
     }
   ],
-  "herbs": [
+  "herbGroups": [
     {
-      "key": "huyen-sam",
-      "name": "Huyền sâm",
-      "mg": 420,
-      "role": "Tư âm, nhuận táo"
+      "cls": "g1",
+      "title": "Ba vị PQA thêm vào",
+      "text": "Góp phần nhiều nhất trong gói cốm. Thêm vào để tăng phần sinh tân dịch và nhuận tràng.",
+      "herbs": [
+        {
+          "key": "huyen-sam",
+          "name": "Huyền sâm",
+          "mg": 420,
+          "use": "Làm mát, giảm khô nóng trong người, giúp phân bớt khô",
+          "role": "Tư âm, nhuận táo",
+          "compound": "Harpagosid, nhóm iridoid",
+          "compoundAlt": "Công thức hóa học của harpagosid",
+          "part": "Rễ củ"
+        },
+        {
+          "key": "mach-mon",
+          "name": "Mạch môn",
+          "mg": 420,
+          "use": "Bổ sung tân dịch, giúp lòng ruột đủ ẩm và trơn hơn",
+          "role": "Dưỡng vị, sinh tân",
+          "compound": "Ophiopogonin D, nhóm saponin",
+          "compoundAlt": "Công thức hóa học của ophiopogonin d",
+          "part": "Rễ củ"
+        },
+        {
+          "key": "thao-quyet-minh",
+          "name": "Thảo quyết minh",
+          "mg": 350,
+          "use": "Giúp nhuận tràng, đi tiêu dễ hơn",
+          "role": "Nhuận tràng, thông tiện",
+          "compound": "Chrysophanol, nhóm anthranoid",
+          "compoundAlt": "Công thức hóa học của chrysophanol",
+          "part": "Hạt"
+        }
+      ]
     },
     {
-      "key": "mach-mon",
-      "name": "Mạch môn",
-      "mg": 420,
-      "role": "Dưỡng vị, sinh tân"
+      "cls": "g2",
+      "title": "Ba vị bổ của Lục vị",
+      "text": "Đông y gọi là “tam bổ”, bồi bổ phần âm và huyết.",
+      "herbs": [
+        {
+          "key": "sinh-dia",
+          "name": "Sinh địa",
+          "mg": 420,
+          "use": "Bồi bổ âm huyết, làm mát từ bên trong",
+          "role": "Bổ âm, sinh huyết dịch",
+          "compound": "Catalpol, nhóm iridoid",
+          "compoundAlt": "Công thức hóa học của catalpol",
+          "part": "Rễ củ"
+        },
+        {
+          "key": "hoai-son",
+          "name": "Hoài sơn",
+          "mg": 210,
+          "use": "Bồi bổ tỳ vị, giúp tiêu hóa ổn định hơn",
+          "role": "Bổ tỳ vị",
+          "compound": "Allantoin, cùng tinh bột và chất nhầy",
+          "compoundAlt": "Công thức hóa học của allantoin",
+          "part": "Rễ củ"
+        },
+        {
+          "key": "son-thu",
+          "name": "Sơn thù",
+          "mg": 210,
+          "use": "Bồi bổ can thận, giữ gìn phần âm của cơ thể",
+          "role": "Bổ can thận",
+          "compound": "Loganin, nhóm iridoid",
+          "compoundAlt": "Công thức hóa học của loganin",
+          "part": "Quả bỏ hạt"
+        }
+      ]
     },
     {
-      "key": "sinh-dia",
-      "name": "Sinh địa",
-      "mg": 420,
-      "role": "Bổ âm, sinh huyết dịch"
-    },
-    {
-      "key": "thao-quyet-minh",
-      "name": "Thảo quyết minh",
-      "mg": 350,
-      "role": "Nhuận tràng, thông tiện"
-    },
-    {
-      "key": "hoai-son",
-      "name": "Hoài sơn",
-      "mg": 210,
-      "role": "Bổ tỳ vị"
-    },
-    {
-      "key": "son-thu",
-      "name": "Sơn thù",
-      "mg": 210,
-      "role": "Bổ can thận"
-    }
-  ],
-  "herbsMore": [
-    {
-      "name": "Bạch linh",
-      "mg": 170
-    },
-    {
-      "name": "Mẫu đơn bì",
-      "mg": 160
-    },
-    {
-      "name": "Trạch tả",
-      "mg": 160
+      "cls": "g3",
+      "title": "Ba vị tả của Lục vị",
+      "text": "Đông y gọi là “tam tả”, đi cùng ba vị bổ để bổ mà không trệ.",
+      "herbs": [
+        {
+          "key": "bach-linh",
+          "name": "Bạch linh",
+          "mg": 170,
+          "use": "Giúp tỳ vị vận hóa tốt hơn, bớt nặng bụng",
+          "role": "Kiện tỳ, lợi thủy",
+          "compound": "Axit pachymic, nhóm triterpen",
+          "compoundAlt": "Công thức hóa học của axit pachymic",
+          "part": "Thể quả nấm phục linh"
+        },
+        {
+          "key": "mau-don-bi",
+          "name": "Mẫu đơn bì",
+          "mg": 160,
+          "use": "Làm mát huyết, giảm cảm giác nóng trong người",
+          "role": "Thanh nhiệt",
+          "compound": "Paeonol, nhóm phenol",
+          "compoundAlt": "Công thức hóa học của paeonol",
+          "part": "Vỏ rễ"
+        },
+        {
+          "key": "trach-ta",
+          "name": "Trạch tả",
+          "mg": 160,
+          "use": "Lợi tiểu, giúp cơ thể bớt tích nước và nhiệt",
+          "role": "Lợi thủy, thanh nhiệt",
+          "compound": "Alisol A, nhóm triterpen",
+          "compoundAlt": "Công thức hóa học của alisol a",
+          "part": "Thân rễ"
+        }
+      ]
     }
   ],
   "dose": [
@@ -155,30 +220,75 @@
       "Hỏi ý kiến bác sĩ"
     ]
   ],
-  "care": [
+  "faq": [
     {
-      "title": "Không dùng cho",
-      "items": [
-        "Phụ nữ có thai",
-        "Người mẫn cảm với bất kỳ thành phần nào"
-      ]
+      "q": "Bao lâu thì thấy hiệu quả?",
+      "a": "Tùy cơ địa mỗi người, không có mốc ngày chung. PQA hướng dẫn mỗi đợt dùng 3 tháng. Nếu dùng mà không đỡ, bạn nên đi khám để tìm nguyên nhân."
     },
     {
-      "title": "Hỏi bác sĩ trước khi dùng",
-      "items": [
-        "Phụ nữ đang cho con bú",
-        "Người đang dùng thuốc hoặc có bệnh nền",
-        "Người mắc tiểu đường, vì cốm có lactose"
-      ]
+      "q": "Dùng lâu dài được không?",
+      "a": "PQA hướng dẫn mỗi đợt 3 tháng. Cốm có thảo quyết minh, vị chứa nhóm anthranoid gây nhuận tràng, nên hãy hỏi bác sĩ nếu muốn dùng kéo dài. Ngừng dùng và hỏi bác sĩ nếu đau bụng hoặc đi ngoài lỏng."
     },
     {
-      "title": "Đi khám sớm, đừng tự xử lý",
-      "items": [
-        "Đi tiêu ra máu, sụt cân",
-        "Đau bụng dữ dội, nôn, không đánh hơi được",
-        "Táo bón mới xuất hiện hoặc kéo dài trên 3 tuần"
-      ]
+      "q": "Trẻ nhỏ dùng được không?",
+      "a": "Trẻ từ 2 tuổi dùng theo bảng liều. Trẻ dưới 2 tuổi cần hỏi bác sĩ trước."
+    },
+    {
+      "q": "Có đường không?",
+      "a": "Không có đường kính (saccarose). Phụ liệu là lactose, nên người tiểu đường hoặc không dung nạp lactose cần hỏi bác sĩ trước."
+    },
+    {
+      "q": "Đang uống thuốc khác thì sao?",
+      "a": "Hãy hỏi bác sĩ đang điều trị. Sản phẩm không thay thế thuốc được kê."
+    },
+    {
+      "q": "Vì sao cốm có phần lắng?",
+      "a": "Phần lắng là cao thảo dược. Bạn khuấy đều và uống hết."
+    },
+    {
+      "q": "Giá bao nhiêu một hộp?",
+      "a": "{price} một hộp 25 gói × 5g, miễn phí giao hàng tận nơi."
+    },
+    {
+      "q": "Bảo quản thế nào?",
+      "a": "Để nơi khô ráo, tránh ánh sáng trực tiếp, xa tầm tay trẻ em."
+    },
+    {
+      "q": "Ai không nên dùng?",
+      "a": "Không dùng cho phụ nữ có thai và người mẫn cảm với bất kỳ thành phần nào. Đang cho con bú, đang dùng thuốc hoặc có bệnh nền: hỏi bác sĩ trước."
     }
+  ],
+  "labTest": [
+    [
+      "Khối lượng mỗi gói",
+      "5g, lệch tối đa 7,5%",
+      "5,05–5,07g"
+    ],
+    [
+      "Thử định tính 5 dược liệu",
+      "Có huyền sâm, mạch môn, sinh địa, thảo quyết minh, mẫu đơn bì",
+      "Có đủ cả 5"
+    ],
+    [
+      "Vi sinh vật hiếu khí",
+      "Không quá 10.000 CFU/g",
+      "Dưới 100 CFU/g"
+    ],
+    [
+      "Nấm men, nấm mốc",
+      "Không quá 100 CFU/g",
+      "Dưới 100 CFU/g"
+    ],
+    [
+      "Coliform, E. coli, Cl. perfringens",
+      "Không quá 10 CFU/g mỗi loại",
+      "Không phát hiện"
+    ],
+    [
+      "Salmonella",
+      "Không được có",
+      "Không phát hiện"
+    ]
   ],
   "legal": {
     "registration": "14/2018/ĐKSP",

@@ -7,6 +7,7 @@ import Icon from '../components/nt/Icon.astro';
 import KeuGoi from '../components/nt/KeuGoi.astro';
 import OrderForm from '../components/nt/OrderForm.astro';
 import Packs from '../components/nt/Packs.astro';
+import TuVan from '../components/nt/TuVan.astro';
 import LeadError from '../components/tba/LeadError.astro';
 import og from '../assets/nhuan-trang/og.jpg';
 import { img } from '../images';
@@ -17,7 +18,10 @@ import { NT as c, vnd } from '../types';
 const p = c.product;
 const k = c.contact;
 const pic = (f: string) => img(`nhuan-trang/${f}.jpg`);
-const nav = [['cong-dung', 'Công dụng'], ['thanh-phan', 'Thành phần'], ['cach-dung', 'Cách dùng'], ['luu-y', 'Ai không nên dùng'], ['giay-to', 'Giấy tờ']];
+const nav = [['thanh-phan', 'Thành phần'], ['phan-tich', 'Phân tích'], ['cach-dung', 'Cách dùng'], ['giay-to', 'Kiểm nghiệm'], ['hoi-dap', 'Hỏi đáp']];
+const maxMg = Math.max(...c.herbGroups.flatMap((g) => g.herbs.map((h) => h.mg)));
+const tong = (l: { mg: number }[]) => new Intl.NumberFormat('vi-VN').format(l.reduce((t, h) => t + h.mg, 0)) + 'mg';
+const oAnh = '(max-width: 700px) 45vw, 240px';
 // Không dùng loại Drug, DietarySupplement; không thêm đánh giá khi chưa có thật
 const ld = ldJson({
   '@context': 'https://schema.org', '@type': 'Product',
@@ -35,7 +39,7 @@ const ld = ldJson({
     <header class="top"><div class="w">
       <a class="logo" href="#top"><b>PQA</b>Nhuận Tràng</a>
       <nav class="nav" aria-label="Các phần của trang">
-        {nav.map(([id, t], i) => <a class={i > 3 ? 'x' : undefined} href={`#${id}`}>{t}</a>)}
+        {nav.map(([id, t], i) => <a class={i > 2 ? 'x' : undefined} href={`#${id}`}>{t}</a>)}
         <a class="c" href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />{k.phoneDisplay}</a>
         <a class="o" href="#dat-hang">Đặt hàng</a>
       </nav>
@@ -47,14 +51,15 @@ const ld = ldJson({
         <div class="info">
           <p class="kind">Thực phẩm bảo vệ sức khỏe</p>
           <h1>{p.name}</h1>
-          <p class="lead">Hỗ trợ người bị táo bón, táo bón lâu ngày. Dùng được cho người lớn và trẻ từ 2 tuổi.</p>
+          <p class="lead">Hỗ trợ người bị táo bón, táo bón lâu ngày.</p>
+          <p class="spec"><b>{tong(c.herbGroups.flatMap((g) => g.herbs))}</b> cao từ <b>9 dược liệu</b> trong mỗi gói 5g. Dùng cho người lớn và trẻ từ 2 tuổi.</p>
           <Packs name="goi" legend="Chọn số hộp (25 gói × 5g mỗi hộp)" />
           <div class="buy"><strong data-total>{vnd(p.price)}</strong><a class="btn" href="#dat-hang">Đặt hàng</a></div>
           <ul class="tick"><li>Miễn phí giao hàng tận nơi</li><li>Kiểm tra hàng trước, thanh toán khi nhận</li></ul>
           <div>
             <form class="back" data-lead-form data-source="goi-lai" data-lead-kind="callback" data-package={c.callbackId} data-clarity-mask="true" novalidate>
               <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
-              <label for="goi-lai">Cần hỏi thêm? Để lại số, PQA gọi lại</label>
+              <label for="goi-lai">Để lại số điện thoại. Tư vấn miễn phí</label>
               <input id="goi-lai" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="Số điện thoại" required aria-describedby="goi-lai-e" />
               <button class="btn" type="submit">Gọi lại</button>
               <p class="e" id="goi-lai-e" data-err="phone" aria-live="polite"></p>
@@ -65,37 +70,59 @@ const ld = ldJson({
         </div>
       </section>
 
-      <section class="strip" data-section="cam-ket" aria-label="Công dụng"><div class="w">{c.benefits.map((x) => <div><b>{x.title}</b><span>{x.text}</span></div>)}</div></section>
+      <section class="strip" data-section="cam-ket" aria-label="Công dụng"><div class="w">{c.benefits.map((x) => <div>{x}</div>)}</div></section>
+
+      <div class="than">
+      <div class="chinh">
+      <section class="b" id="thanh-phan" data-section="thanh-phan"><div class="w">
+        <div class="goi">
+          <div>
+            <h2>Trong một gói 5g có gì?</h2>
+            <p class="big"><b>{tong(c.herbGroups.flatMap((g) => g.herbs))}</b>cao từ 9 dược liệu, khoảng một nửa khối lượng gói cốm</p>
+            <p class="goi-p">Công thức đi từ bài Lục vị địa hoàng gồm sáu vị. PQA thêm huyền sâm, mạch môn và thảo quyết minh để hướng về nhuận tràng.</p>
+            <p class="goi-p">Phần còn lại là phụ liệu lactose. Không có đường kính (saccarose).</p>
+          </div>
+          <div class="chart" role="group" aria-label="Hàm lượng cao của từng dược liệu trong một gói 5g">
+            {c.herbGroups.map((g) => <div class={`cg ${g.cls}`}><p class="cg-h"><b>{g.title}</b><span>{tong(g.herbs)}</span></p>{g.herbs.map((h) => <div class="cr"><span>{h.name}</span><i><em style={`width:${((h.mg / maxMg) * 100).toFixed(1)}%`}></em></i><b>{h.mg}mg</b></div>)}</div>)}
+          </div>
+        </div>
+      </div></section>
+
+      <section class="b g" id="phan-tich" data-section="phan-tich"><div class="w">
+        <h2>Phân tích từng dược liệu</h2>
+        {c.herbGroups.map((g) => (
+          <div class={`nhom ${g.cls}`}><h3>{g.title}</h3><p>{g.text}</p></div>
+          <div class="vis">{g.herbs.map((h) => (
+            <article class="vi">
+              <div class="vi-a"><Image src={pic(h.key)} alt={`Dược liệu ${h.name.toLowerCase()}`} widths={[240, 480]} sizes={oAnh} loading="lazy" /><Image src={img(`nhuan-trang/ct-${h.key}.png`)} alt={h.compoundAlt} widths={[480, 960]} sizes={oAnh} loading="lazy" /></div>
+              <div class="vi-b"><h4>{h.name}<b>{h.mg}mg</b></h4><p class="loi">{h.use}</p><dl><div><dt>Đông y gọi là</dt><dd>{h.role}</dd></div><div><dt>Chất tiêu biểu</dt><dd>{h.compound}</dd></div><div><dt>Bộ phận dùng</dt><dd>{h.part}</dd></div></dl></div>
+            </article>
+          ))}</div>
+        ))}
+        <p class="note">Công dụng từng vị ghi theo Đông y, là thông tin về dược liệu, không phải công dụng riêng của sản phẩm. Chất tiêu biểu là chất đã được ghi nhận trong dược liệu, không phải hàm lượng đo trong gói cốm.</p>
+        <KeuGoi text="Tư vấn miễn phí" />
+      </div></section>
+
+      <section class="b" id="cong-dung" data-section="cong-dung" style="background:#00602F;color:#fff"><div class="w">
+        <h2 style="color:#fff">Chín vị phối hợp thành ba công năng</h2>
+        <div class="act">{c.actions.map((x) => <div><h3>{x.title}</h3><p>{x.text}</p><p class="lq"><span>Vị liên quan</span>{x.herbs}</p></div>)}</div>
+      </div></section>
 
       <section class="b" data-section="dau-hieu">
         <div class="w two">
           <div><h2>Đi vệ sinh có đang là nỗi lo mỗi ngày?</h2><p style="margin-top:14px;font-size:1.1875rem">Người lớn tuổi, người ngồi nhiều, ăn ít rau hoặc uống ít nước thường dễ gặp táo bón. Bạn thử xem mình hay người nhà có những dấu hiệu này không.</p></div>
           <ul class="tick rows">{c.signs.map((x) => <li>{x}</li>)}</ul>
         </div>
-        <div class="w"><KeuGoi text="Tư vấn miễn phí" /></div>
       </section>
 
       <section class="b g" id="nguyen-nhan" data-section="nguyen-nhan"><div class="w">
         <h2>Vì sao hay bị táo bón, nên đổi gì mỗi ngày</h2>
         <p class="sub">Phần lớn đến từ ăn uống và sinh hoạt. Đổi thói quen là việc cần làm song song khi dùng sản phẩm.</p>
         <table class="why"><thead><tr><th scope="col">Thói quen dễ gây táo bón</th><th scope="col">Nên đổi thành</th></tr></thead><tbody>{c.habits.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
+        <p class="note">Một số thuốc đang uống cũng có thể gây táo bón. Hãy hỏi bác sĩ, đừng tự ngừng thuốc.</p>
       </div></section>
 
-      <section class="b" id="cong-dung" data-section="cong-dung" style="background:#00602F;color:#fff"><div class="w">
-        <h2 style="color:#fff">Ba công năng trong một gói cốm</h2>
-        <div class="act">{c.actions.map((x) => <div><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
-        <p style="margin-top:28px;font-size:1.0625rem;color:#F2F8E9">Công năng in trên hộp sản phẩm. Phần giải thích theo quan niệm Đông y. Hiệu quả tùy cơ địa mỗi người.</p>
-        <KeuGoi class="dark" text="Muốn dùng thử? Bạn kiểm tra hàng rồi mới trả tiền." button="Đặt hàng ngay" />
-      </div></section>
-
-      <section class="b" id="thanh-phan" data-section="thanh-phan"><div class="w">
-        <h2>9 cao dược liệu, ghi rõ từng miligam</h2>
-        <p class="sub">Công thức phát triển từ bài Lục vị địa hoàng hoàn, thêm huyền sâm, mạch môn và thảo quyết minh. Hàm lượng tính cho một gói 5g.</p>
-        <div class="hs">{c.herbs.map((h) => <figure><Image src={pic(h.key)} alt={`Vị thuốc ${h.name.toLowerCase()}`} widths={[240, 480]} sizes="(max-width: 900px) 45vw, 200px" loading="lazy" /><figcaption><h3>{h.name}</h3><b>{h.mg}mg</b><p>{h.role}</p></figcaption></figure>)}</div>
-        <div class="h3s">{c.herbsMore.map((h) => <p><b>{h.name}</b><span>{h.mg}mg</span></p>)}</div>
-      </div></section>
-
-      <section class="b g" id="cach-dung" data-section="cach-dung"><div class="w two">
+      <section class="b" id="cach-dung" data-section="cach-dung"><div class="w two">
         <div><h2>Uống 3 lần mỗi ngày, sau khi ăn</h2><p style="margin-top:14px;font-size:1.1875rem">Pha gói cốm với nước ấm, khuấy đều và uống hết cả phần lắng. Phần lắng là cao thảo dược.</p><p style="margin-top:14px"><b>Một hộp dùng được bao lâu?</b> Người lớn dùng 6–9 gói mỗi ngày, nên một hộp 25 gói đủ khoảng 3–4 ngày.</p></div>
         <table class="dose"><thead><tr><th scope="col">Độ tuổi</th><th scope="col">Mỗi lần uống</th></tr></thead><tbody>{c.dose.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
       </div></section>
@@ -103,12 +130,6 @@ const ld = ldJson({
       <section class="b quick" data-section="chon-hop" aria-label="Đặt hàng nhanh"><div class="w">
         <h2>Chọn số hộp, đặt ngay tại đây</h2>
         <div class="qg"><Packs name="goi-nhanh" legend="Thời gian dùng tính cho người lớn" /><div class="qb"><a class="btn" href="#dat-hang"><span>Đặt <span data-qty>1</span> hộp, <span data-total>{vnd(p.price)}</span></span></a><p>Miễn phí giao hàng, xem hàng rồi trả tiền</p></div></div>
-      </div></section>
-
-      <section class="b" id="luu-y" data-section="luu-y"><div class="w">
-        <h2>Đọc trước khi mua</h2>
-        <div class="care">{c.care.map((x, i) => <section class={i === 2 ? 'stop' : undefined}><h3>{x.title}</h3><ul>{x.items.map((t) => <li>{t}</li>)}</ul></section>)}</div>
-        <KeuGoi text="Chưa chắc mình có dùng được không? Hỏi tư vấn viên PQA trước khi đặt." />
       </div></section>
 
       <section class="b g" id="nhan-hang" data-section="nhan-hang"><div class="w two mid">
@@ -119,7 +140,7 @@ const ld = ldJson({
       </div></section>
 
       <section class="b" id="giay-to" data-section="giay-to"><div class="w">
-        <h2>Giấy tờ và nơi sản xuất</h2>
+        <h2>Giấy tờ, kiểm nghiệm và sản xuất</h2>
         <p class="sub">Dược phẩm PQA thành lập năm 2011, tự sản xuất và kiểm nghiệm tại Ninh Bình.</p>
         <p class="num"><span><b>160.000+</b> khách hàng</span><span><b>4.900+</b> nhà thuốc</span></p>
         <div class="docs">
@@ -127,10 +148,21 @@ const ld = ldJson({
           <figure><Image src={pic('phieu-kiem-nghiem')} alt="Phiếu kết quả thử nghiệm PQA Nhuận Tràng lô 221221, chín chỉ tiêu đều đạt" loading="lazy" /><figcaption><h3>Phiếu kiểm nghiệm</h3><p>Lô 221221, tháng 12/2021: 9 trên 9 chỉ tiêu đạt</p></figcaption></figure>
           <figure><Image src={pic('kho-gsp')} alt="Nhân viên PQA trước kho bảo quản GSP" widths={[380, 760]} sizes="(max-width: 900px) calc(100vw - 40px), 400px" loading="lazy" /><figcaption><h3>Kho bảo quản GSP</h3><p>Nơi cất giữ sản phẩm trước khi giao</p></figcaption></figure>
         </div>
+        <h3 class="qt">Đọc nhanh phiếu kiểm nghiệm lô 221221</h3>
+        <table class="kn"><thead><tr><th scope="col">Kiểm tra gì</th><th scope="col">Yêu cầu</th><th scope="col">Kết quả</th></tr></thead><tbody>{c.labTest.map((r) => <tr>{r.map((t) => <td>{t}</td>)}</tr>)}</tbody></table>
         <h3 class="qt">Mỗi hộp qua ba lần kiểm tra</h3>
         <ol class="flow"><li><b>Dược liệu</b><span>Kiểm tra lần 1</span></li><li><b>Chiết xuất, cô đặc</b></li><li><b>Trộn, tạo hạt, sấy</b><span>Kiểm tra lần 2</span></li><li><b>Đóng gói, đóng hộp</b><span>Kiểm tra lần 3</span></li><li><b>Lưu kho, giao hàng</b></li></ol>
         <p class="note">Số đăng ký bản công bố: {c.legal.registration}. Xác nhận quảng cáo: {c.legal.adApproval}. Hạn dùng: {c.legal.shelfLife}, in trên bao bì. Số khách hàng và nhà thuốc theo pqa.com.vn, tính cho toàn bộ sản phẩm PQA.</p>
       </div></section>
+
+      <section class="b g" id="hoi-dap" data-section="hoi-dap"><div class="w">
+        <h2>Câu hỏi thường gặp</h2>
+        <div class="faq">{c.faq.map((x, i) => <div class={i === c.faq.length - 1 ? 'rong' : undefined}><h3>{x.q}</h3><p>{x.a.replace('{price}', vnd(p.price))}</p></div>)}</div>
+        <KeuGoi class="last" text="Còn câu hỏi khác? Tư vấn viên PQA trả lời trực tiếp." />
+      </div></section>
+      </div>
+      <TuVan />
+      </div>
 
       <OrderForm />
     </div></main>
@@ -140,13 +172,11 @@ const ld = ldJson({
       <p style="font-weight:700">{c.disclaimer}</p>
     </div></footer>
 
-    <nav class="dock" aria-label="Nút liên hệ luôn hiển thị">
-      <a href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />Gọi</a>
-      <a class="soc" href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><span style="color:#0068FF"><Icon name="zalo" /></span>Zalo</a>
-      <a class="soc" href={k.facebook} target="_blank" rel="noopener" aria-label="Mở trang Facebook"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0866FF" /><path fill="#fff" d="M13.4 20v-7h2.3l.4-2.8h-2.700V8.500c0-.8.3-1.400 1.400-1.400h1.400V4.600c-.3 0-1.100-.1-2.100-.1-2.100 0-3.500 1.300-3.500 3.600v2.100H8.200V13h2.400v7z" /></svg>Facebook</a>
-      <a class="m" href="#dat-hang">Đặt hàng</a>
+    <nav class="nut-goc" aria-label="Gọi và nhắn Zalo">
+      <a class="g" href={`tel:${k.phone}`} data-contact="call" aria-label={`Gọi ${k.phoneDisplay}`}><Icon name="phone" /><span>Gọi</span></a>
+      <a class="z" href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><Icon name="zalo" /><span>Zalo</span></a>
     </nav>
-    <nav class="bar" aria-label="Liên hệ nhanh"><a href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />Gọi điện</a><a class="m" href="#dat-hang"><span>Đặt hàng <span data-total>{vnd(p.price)}</span></span></a></nav>
+    <nav class="bar" aria-label="Đặt hàng nhanh"><a class="m" href="#dat-hang"><span>Đặt hàng <span data-total>{vnd(p.price)}</span></span></a></nav>
     <HopDatHang />
   </div>
 </Base>
