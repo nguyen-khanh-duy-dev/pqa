@@ -22,6 +22,10 @@ const ALLOW_IN = {
   // Cốm Nhuận Tràng: chỉ cho đúng các câu khuyên khách đi hỏi bác sĩ và tên cơ quan
   'nhuan-trang.json': ['hỏi bác sĩ đang điều trị', 'hỏi bác sĩ'],
   'nt/nhuan-trang.astro': ['hỏi bác sĩ, đừng tự ngừng thuốc', 'cục an toàn thực phẩm'],
+  // Thư Can Dưỡng Huyết: chỉ đúng các câu khuyên đi khám và tên cơ quan
+  'thu-can-duong-huyet.astro': [
+    'cục an toàn thực phẩm', 'hỏi bác sĩ kê đơn, không tự ngừng thuốc', 'hỏi bác sĩ trước khi', 'nên hỏi bác sĩ',
+  ],
   'hen-suyen.json': ['"hotline":', '{hotline}'], // tên trường, không phải chữ hiện trên trang
 };
 // Câu đã có sẵn trên trang đang chạy: chỉ nhắc, chờ chủ dự án đổi
@@ -30,6 +34,8 @@ const WARN_IN = { 'hen-suyen.json': ['mua hàng yên tâm'] };
 const BANNED_TBA = ['phòng ngừa', 'huyết áp', 'tiểu đường', 'mỡ máu', 'đề kháng', 'giải độc', 'an thần', 'bổ não', 'tim mạch', 'mạch máu', 'mao mạch', 'đường huyết', 'thần kinh', 'chống oxy hóa', 'khoẻ nữa', 'khỏe nữa'];
 // Cốm Nhuận Tràng: theo mục "Không đưa vào" trong PQA-nhuan-trang-nghien-cuu-trang-chay-ads.md
 const BANNED_NT = ['không quay trở lại', 'thánh dược', 'lô hội', 'đã bán', 'fda', 'hết táo bón', 'chống ung thư', 'suy nhược'];
+// Thư Can Dưỡng Huyết: theo mục 1 trong PQA-thu-can-duong-huyet.md
+const BANNED_TC = ['parkinson', 'khỏi', 'cam kết', 'cần điền'];
 const AFTER_X_DAYS = /sau\s+\d+\s+(ngày|tuần|tháng)/i;
 const TODO = 'CẦN XÁC NHẬN';
 // ALLOW_TODO=1 (chỉ dùng cho bản xem thử): ô chưa xác nhận chỉ cảnh báo, từ cấm vẫn chặn build
@@ -56,6 +62,7 @@ const stripSrc = (path) => {
 };
 const files = [
   ...readdirSync('src/components/nt').filter((f) => f.endsWith('.astro')).map((f) => [`nt/${f}`, stripSrc(`src/components/nt/${f}`)]),
+  ['thu-can-duong-huyet.astro', stripSrc('src/pages/thu-can-duong-huyet.astro')],
   ['nt/nhuan-trang.astro', stripSrc('src/pages/nhuan-trang.astro')],
   ...readdirSync('src/content').filter((f) => f.endsWith('.json')).map((f) => [f, maskSafety(f, readFileSync(`src/content/${f}`, 'utf8'))]),
   // Component: bỏ CSS và ghi chú, rồi quét cả bản còn thẻ (alt, aria-label) lẫn bản bỏ thẻ (cụm từ bị thẻ <b> cắt đôi)
@@ -71,7 +78,8 @@ for (const [f, raw] of files) {
   }
   for (const a of ALLOW) lower = lower.split(a).join(' ');
   const nt = f === 'nhuan-trang.json' || f.startsWith('nt/');
-  for (const w of nt ? [...BANNED, ...BANNED_NT] : f === 'trabinhan.json' || f.endsWith('.astro') ? [...BANNED, ...BANNED_TBA] : BANNED) {
+  const tc = f.startsWith('thu-can-duong-huyet.');
+  for (const w of tc ? [...BANNED, ...BANNED_TC] : nt ? [...BANNED, ...BANNED_NT] : f === 'trabinhan.json' || f.endsWith('.astro') ? [...BANNED, ...BANNED_TBA] : BANNED) {
     const re = new RegExp(`(^|[^\\p{L}])${w.replaceAll('.', '\\.')}([^\\p{L}]|$)`, 'iu');
     if (re.test(lower)) { console.error(`✖ ${f}: có từ cấm "${w}"`); errors++; }
   }

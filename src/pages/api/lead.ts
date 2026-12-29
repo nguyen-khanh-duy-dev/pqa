@@ -5,7 +5,7 @@ import { CONTENTS, SHOPS, TBA_MAX_QTY, leadValue, pkgLabel, validPkg, vnd } from
 export const prerender = false; // chạy server trên Vercel Function (region sin1 theo vercel.json)
 
 // /hen-suyen: lead tư vấn, chỉ Họ tên + Số điện thoại. Tư vấn viên gọi lại, không chốt đơn trên trang.
-// /trabinhan, /nhuan-trang (SHOPS): đơn đặt hàng, thêm địa chỉ (bắt buộc) và số hộp; giá luôn tính lại ở server.
+// /trabinhan, /nhuan-trang, /thu-can-duong-huyet (SHOPS): đơn đặt hàng, thêm địa chỉ (bắt buộc) và số hộp; giá luôn tính lại ở server.
 //             kind "callback" (ô "Gọi lại"): chỉ có số điện thoại, chưa phải đơn hàng.
 const sha256 = (s: string) => createHash('sha256').update(s.trim().toLowerCase()).digest('hex');
 const PHONE = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
