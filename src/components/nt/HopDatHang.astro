@@ -1,15 +1,13 @@
 ---
 // Bấm Đặt hàng → form mở tại chỗ, mượn chính form ở #dat-hang (scripts/hop-dat.ts)
 import { NT } from '../../types';
-import LienHe from './LienHe.astro';
 import Packs from './Packs.astro';
 ---
 <dialog class="sheet" id="hop-dat" aria-labelledby="hop-dat-t">
-  <div class="sheet-h"><p id="hop-dat-t">Đặt {NT.product.name}</p><button type="button" aria-label="Đóng" data-dong>×</button></div>
-  <div class="sheet-b">
+  <div class="sh"><p id="hop-dat-t">Đặt {NT.product.name}</p><button type="button" aria-label="Đóng" data-dong>×</button></div>
+  <div class="sb2">
     <Packs name="goi-hop" legend="Chọn số hộp" />
     <div data-cho-form></div>
-    <div class="cb two2"><LienHe /></div>
   </div>
 </dialog>
 <script>

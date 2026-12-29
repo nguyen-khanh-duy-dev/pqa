@@ -12,12 +12,15 @@
     "currency": "VND"
   },
   "callbackId": "nhuan-trang-goi-lai",
+  "quoteId": "nhuan-trang-tu-van",
   "contact": {
     "phone": "0367352792",
     "phoneDisplay": "0367 352 792",
     "zalo": "0915742369",
     "zaloDisplay": "0915 742 369",
-    "facebook": "https://www.facebook.com/profile.php?id=61596930159207"
+    "facebook": "https://www.facebook.com/profile.php?id=61596930159207",
+    "company": "18006845",
+    "companyDisplay": "1800 6845"
   },
   "packs": [
     {
@@ -33,105 +36,81 @@
       "days": "14–20 ngày"
     }
   ],
-  "benefits": [
-    { "title": "Hỗ trợ người bị táo bón", "text": "Kể cả táo bón lâu ngày" },
-    { "title": "Nhuận tràng", "text": "Giúp phân bớt khô" },
-    { "title": "Thông tiện", "text": "Hỗ trợ đi tiêu thuận lợi hơn" },
-    { "title": "Tư âm, dưỡng huyết", "text": "Bồi bổ phần âm và huyết" }
+  "herbs": [
+    {
+      "key": "huyen-sam",
+      "name": "Huyền sâm",
+      "mg": 420,
+      "use": "Làm mát, giảm khô nóng trong người, giúp phân bớt khô"
+    },
+    {
+      "key": "mach-mon",
+      "name": "Mạch môn",
+      "mg": 420,
+      "use": "Bổ sung tân dịch, giúp lòng ruột đủ ẩm và trơn hơn"
+    },
+    {
+      "key": "sinh-dia",
+      "name": "Sinh địa",
+      "mg": 420,
+      "use": "Bồi bổ âm huyết, làm mát từ bên trong"
+    },
+    {
+      "key": "thao-quyet-minh",
+      "name": "Thảo quyết minh",
+      "mg": 350,
+      "use": "Giúp nhuận tràng, đi tiêu dễ hơn"
+    },
+    {
+      "key": "hoai-son",
+      "name": "Hoài sơn",
+      "mg": 210,
+      "use": "Bồi bổ tỳ vị, giúp tiêu hóa ổn định hơn"
+    },
+    {
+      "key": "son-thu",
+      "name": "Sơn thù",
+      "mg": 210,
+      "use": "Bồi bổ can thận, giữ gìn phần âm của cơ thể"
+    },
+    {
+      "key": "bach-linh",
+      "name": "Bạch linh",
+      "mg": 170,
+      "use": "Giúp tỳ vị vận hóa tốt hơn, bớt nặng bụng"
+    },
+    {
+      "key": "mau-don-bi",
+      "name": "Mẫu đơn bì",
+      "mg": 160,
+      "use": "Làm mát huyết, giảm cảm giác nóng trong người"
+    },
+    {
+      "key": "trach-ta",
+      "name": "Trạch tả",
+      "mg": 160,
+      "use": "Lợi tiểu, giúp cơ thể bớt tích nước và nhiệt"
+    }
+  ],
+  "actions": [
+    [
+      "Tư âm, dưỡng huyết",
+      "Bồi bổ phần âm và huyết khi cơ thể khô nóng, phân khô."
+    ],
+    [
+      "Sinh tân, nhuận tràng",
+      "Thêm tân dịch để lòng ruột đủ ẩm, phân bớt khô."
+    ],
+    [
+      "Phá kết, thông tiện",
+      "Hỗ trợ đi tiêu thuận lợi hơn khi phân bị kết lại."
+    ]
   ],
   "signs": [
     "Đi tiêu ít hơn 3 lần mỗi tuần",
     "Phân khô cứng, vón cục",
     "Phải rặn nhiều, ngồi lâu",
     "Đi xong vẫn thấy chưa hết"
-  ],
-  "habits": [
-    [
-      "Ăn ít rau, ít chất xơ",
-      "Thêm rau, trái cây, đậu vào mỗi bữa"
-    ],
-    [
-      "Uống ít nước",
-      "Uống đủ nước, chia đều trong ngày"
-    ],
-    [
-      "Ngồi lâu, ít vận động",
-      "Đi bộ hoặc vận động nhẹ hằng ngày"
-    ],
-    [
-      "Hay nhịn đi vệ sinh",
-      "Đi đúng giờ, không nhịn khi buồn đi"
-    ],
-    [
-      "Nhiều rượu bia, đồ cay nóng",
-      "Giảm bớt, thay bằng món luộc, canh"
-    ]
-  ],
-  "actions": [
-    {
-      "title": "Tư âm, dưỡng huyết",
-      "text": "Theo Đông y, cơ thể khô nóng, huyết kém dễ làm phân khô. Bước này bồi bổ phần âm và huyết."
-    },
-    {
-      "title": "Sinh tân, nhuận tràng",
-      "text": "Sinh thêm tân dịch để lòng ruột đủ ẩm, giúp phân bớt khô."
-    },
-    {
-      "title": "Phá kết, thông tiện",
-      "text": "Hỗ trợ việc đi tiêu thuận lợi hơn khi phân bị kết lại."
-    }
-  ],
-  "herbs": [
-    {
-      "key": "huyen-sam",
-      "name": "Huyền sâm",
-      "mg": 420,
-      "role": "Tư âm, nhuận táo"
-    },
-    {
-      "key": "mach-mon",
-      "name": "Mạch môn",
-      "mg": 420,
-      "role": "Dưỡng vị, sinh tân"
-    },
-    {
-      "key": "sinh-dia",
-      "name": "Sinh địa",
-      "mg": 420,
-      "role": "Bổ âm, sinh huyết dịch"
-    },
-    {
-      "key": "thao-quyet-minh",
-      "name": "Thảo quyết minh",
-      "mg": 350,
-      "role": "Nhuận tràng, thông tiện"
-    },
-    {
-      "key": "hoai-son",
-      "name": "Hoài sơn",
-      "mg": 210,
-      "role": "Bổ tỳ vị"
-    },
-    {
-      "key": "son-thu",
-      "name": "Sơn thù",
-      "mg": 210,
-      "role": "Bổ can thận"
-    }
-  ],
-  "herbsMore": [
-    {
-      "name": "Bạch linh",
-      "mg": 170
-    },
-    {
-      "name": "Mẫu đơn bì",
-      "mg": 160
-    },
-    {
-      "name": "Trạch tả",
-      "mg": 160
-    }
   ],
   "dose": [
     [
@@ -155,35 +134,43 @@
       "Hỏi ý kiến bác sĩ"
     ]
   ],
-  "care": [
-    {
-      "title": "Không dùng cho",
-      "items": [
-        "Phụ nữ có thai",
-        "Người mẫn cảm với bất kỳ thành phần nào"
-      ]
-    },
-    {
-      "title": "Hỏi bác sĩ trước khi dùng",
-      "items": [
-        "Phụ nữ đang cho con bú",
-        "Người đang dùng thuốc hoặc có bệnh nền",
-        "Người mắc tiểu đường, vì cốm có lactose"
-      ]
-    },
-    {
-      "title": "Đi khám sớm, đừng tự xử lý",
-      "items": [
-        "Đi tiêu ra máu, sụt cân",
-        "Đau bụng dữ dội, nôn, không đánh hơi được",
-        "Táo bón mới xuất hiện hoặc kéo dài trên 3 tuần"
-      ]
-    }
+  "labTest": [
+    [
+      "Khối lượng mỗi gói",
+      "5g, lệch tối đa 7,5%",
+      "5,05–5,07g"
+    ],
+    [
+      "Thử định tính 5 dược liệu",
+      "Có huyền sâm, mạch môn, sinh địa, thảo quyết minh, mẫu đơn bì",
+      "Có đủ cả 5"
+    ],
+    [
+      "Vi sinh vật hiếu khí",
+      "Không quá 10.000 CFU/g",
+      "Dưới 100 CFU/g"
+    ],
+    [
+      "Nấm men, nấm mốc",
+      "Không quá 100 CFU/g",
+      "Dưới 100 CFU/g"
+    ],
+    [
+      "Coliform, E. coli, Cl. perfringens",
+      "Không quá 10 CFU/g mỗi loại",
+      "Không phát hiện"
+    ],
+    [
+      "Salmonella",
+      "Không được có",
+      "Không phát hiện"
+    ]
   ],
   "legal": {
     "registration": "14/2018/ĐKSP",
     "adApproval": "01461/2019/ATTP-XNQC",
     "shelfLife": "36 tháng kể từ ngày sản xuất"
   },
-  "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh."
+  "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
+  "warning": "Không dùng cho phụ nữ có thai, người mẫn cảm với thành phần. Đang uống thuốc hoặc có bệnh nền: hỏi bác sĩ trước."
 }
