@@ -18,7 +18,9 @@ const ALLOW = [
 ];
 // Chỉ được phép trong đúng file ghi ở đây
 const ALLOW_IN = {
-  'LoiIch.astro': ['chi cục an toàn thực phẩm ninh bình'], // tên cơ quan
+  'BaoChi.astro': ['chi cục an toàn thực phẩm ninh bình'], // tên cơ quan
+  // Lời nguyên văn trong ảnh tin nhắn của chị Thanh; chờ pháp chế xem (mục 9 PQA-tra-binh-an-cap-nhat.md)
+  'trabinhan.json': ['mẹ chị nói uống ngon lắm mà thấy khoẻ nữa đó em'],
   // Cốm Nhuận Tràng: chỉ cho đúng các câu khuyên khách đi hỏi bác sĩ và tên cơ quan
   'nhuan-trang.json': ['hỏi bác sĩ đang điều trị', 'hỏi bác sĩ'],
   'nt/nhuan-trang.astro': ['hỏi bác sĩ, đừng tự ngừng thuốc', 'cục an toàn thực phẩm'],
@@ -42,6 +44,16 @@ const TODO = 'CẦN XÁC NHẬN';
 const ALLOW_TODO = process.env.ALLOW_TODO === '1';
 
 let errors = 0;
+// --built (chạy sau astro build): quét HTML thật của trang Trà Bình An
+if (process.argv.includes('--built')) {
+  const html = readFileSync('.vercel/output/static/trabinhan/index.html', 'utf8').normalize('NFC').toLowerCase();
+  const bad = ['ung thư', 'alzheimer', 'chữa mất ngủ', 'ngăn ngừa đột', 'kìm hãm'].filter((w) => html.includes(w));
+  bad.forEach((w) => console.error(`✖ trabinhan/index.html: có cụm cấm "${w}"`));
+  if (!html.includes('từng bị đột quỵ')) bad.push(console.error('✖ trabinhan/index.html: thiếu cảnh báo "từng bị đột quỵ" ở phần Đọc trước khi mua'));
+  if (bad.length) process.exit(1);
+  console.log('✔ HTML trang Trà Bình An không có cụm cấm.');
+  process.exit(0);
+}
 // Cảnh báo an toàn trong trabinhan.json: đúng khóa này được nhắc tên bệnh, tên thuốc. Mọi chỗ khác vẫn quét đủ.
 const SAFETY_KEYS = ['audience.askDoctor'];
 const SAFETY_WORDS = /đột quỵ|warfarin|aspirin|clopidogrel|đông máu/giu;

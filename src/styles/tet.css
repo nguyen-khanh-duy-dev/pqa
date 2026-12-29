@@ -176,13 +176,8 @@ body.tet{
 .tet .gal figure{margin:0}
 .tet .gal img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:14px}
 .tet .gal figcaption{margin-top:8px;text-align:center;font-weight:600}
-.tet .rv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.tet .rv figure{margin:0;background:#fff;border:1px solid #EAD9BB;border-radius:14px;overflow:hidden}
-.tet .rv img{display:block;width:100%;height:auto}
-.tet .rv figcaption{padding:14px 18px 18px;font-size:1.25rem;line-height:1.5}
-.tet .rv figcaption b{display:block;font-size:1.0625rem;color:#7A0F13}
 @media (max-width:820px){
-.tet .gift,.tet .dn,.tet .rv{grid-template-columns:minmax(0,1fr);gap:12px}
+.tet .gift,.tet .dn{grid-template-columns:minmax(0,1fr);gap:12px}
 .tet .gift>div,.tet .dn{padding:16px}
 .tet .gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .tet .rutin{padding:16px}

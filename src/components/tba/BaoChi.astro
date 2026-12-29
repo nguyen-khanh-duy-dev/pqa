@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../../images';
+// Tiền Phong: chỉ dùng logo, hình Rutin, ảnh sáu vị và phần tóm tắt. Không đăng ảnh toàn bài, không ghi tít, không dẫn link (tít nhắc bệnh)
+const src = (f: string) => img(`trabinhan/loi-ich/${f}.jpg`);
+const rong = '(max-width: 820px) calc(100vw - 42px), 918px';
+---
+<section class="band" id="bao-chi" data-section="bao-chi"><div class="wrap">
+<h2>Báo chí viết về trà thảo mộc và Rutin</h2>
+<div class="tb-cot">
+<article class="tb-the">
+<a class="tb-zo" href={src('bao-skds-dau-bai').src} target="_blank" rel="noopener"><Image src={src('bao-skds-dau-bai')} alt="Phần đầu bài Bí mật sức khỏe trong một tách trà trên báo Sức khỏe và Đời sống" widths={[380, 760, 1444]} sizes={rong} loading="lazy" /><span>Bấm để xem ảnh lớn</span></a>
+<p><b>Sức khỏe &amp; Đời sống</b>, 24/04/2026<br>“Bí mật sức khỏe trong một tách trà”</p>
+</article>
+<article class="tb-the">
+<Image class="tb-logo" src={src('bao-tien-phong-logo')} alt="Báo Tiền Phong" widths={[260, 520]} sizes="420px" loading="lazy" />
+<a class="tb-zo" href={src('bao-tien-phong-rutin').src} target="_blank" rel="noopener"><Image src={src('bao-tien-phong-rutin')} alt="Cấu trúc hóa học của Rutin và hoa hòe, hình trong bài báo Tiền Phong" widths={[380, 760, 1444]} sizes={rong} loading="lazy" /><span>Bấm để xem ảnh lớn</span></a>
+<p><b>Tiền Phong</b>, 24/07/2026<br>Bài viết giới thiệu Rutin, hoạt chất nhóm flavonoid có trong hoa hòe và tam giác mạch, cùng hoạt chất của bốn vị còn lại: ginkgolide trong lá bạch quả, stevioside trong cỏ ngọt, các hoạt chất của nhân sâm, vitamin và axit amin trong nếp cái hoa vàng.</p>
+</article>
+<article class="tb-the">
+<a class="tb-zo" href={src('bao-tien-phong-sau-vi').src} target="_blank" rel="noopener"><Image src={src('bao-tien-phong-sau-vi')} alt="Sáu vị thảo mộc của Trà Bình An, ảnh trong bài báo Tiền Phong" widths={[380, 760, 1444]} sizes={rong} loading="lazy" /><span>Bấm để xem ảnh lớn</span></a>
+<h3>Chuyện tam giác mạch</h3>
+<p>Bài báo Tiền Phong kể lại ký ức của người vùng cao: năm giáp hạt, ngô lúa đã cạn, dân bản lần theo mùi hương lạ và gặp cả một rừng hoa li ti trong khe núi. Hạt mang về nấu ăn được, từ đó cây có tên tam giác mạch.</p>
+</article>
+<figure class="tb-the tb-tcb">
+<Image src={src('danh-sach-tu-cong-bo')} alt="Dòng 363, Trà Bình An, Công ty Cổ phần Dược phẩm PQA, ngày 12/11/2025" widths={[380, 656]} sizes="(max-width: 820px) calc(100vw - 64px), 656px" loading="lazy" />
+<figcaption>Trà Bình An ở dòng 363, danh sách sản phẩm tự công bố năm 2025, Chi cục An toàn thực phẩm Ninh Bình.</figcaption>
+</figure>
+</div>
+</div></section>
