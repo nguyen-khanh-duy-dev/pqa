@@ -1,7 +1,0 @@
----
-// Hai nút Gọi điện + Nhắn tin Zalo
-import { NT } from '../../types';
-import Icon from './Icon.astro';
-const k = NT.contact;
----
-<a class="btn call" href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />Gọi điện</a><a class="btn zalo" href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn tin qua Zalo"><Icon name="zalo" />Nhắn tin</a>

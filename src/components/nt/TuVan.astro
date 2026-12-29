@@ -1,0 +1,28 @@
+---
+// Cột tư vấn bên phải (từ 1100px trở xuống nằm dưới phần đặt hàng). Form gọi lại có thêm tên, mã quoteId.
+import { Image } from 'astro:assets';
+import { img } from '../../images';
+import { NT } from '../../types';
+import LeadError from '../tba/LeadError.astro';
+import Icon from './Icon.astro';
+const k = NT.contact;
+---
+<aside class="side" id="tu-van" data-section="tu-van" aria-label="Tư vấn miễn phí"><div class="sti">
+  <div><h3>Tư vấn miễn phí</h3><a class="st" href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a>
+    <div class="sb"><a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo"><Icon name="zalo" />Chat Zalo với PQA</a><a href={k.facebook} target="_blank" rel="noopener"><Icon name="facebook" />Chat Facebook với PQA</a></div></div>
+  <figure class="doi"><Image src={img('nhuan-trang/doi-ngu-pqa.jpg')} alt="Đội ngũ Dược phẩm PQA" widths={[380, 760]} sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1100px) 50vw, 260px" loading="lazy" /><figcaption>Đội ngũ Dược phẩm PQA</figcaption></figure>
+  <div><h3>Cam kết từ PQA</h3><ul class="tick"><li>Kiểm tra dược liệu đầu vào</li><li>Mỗi hộp qua ba lần kiểm tra</li><li>Hàng gửi thẳng từ công ty</li><li>Xem hàng rồi mới trả tiền</li></ul></div>
+  <div><h3>Đăng ký tư vấn</h3>
+    <div>
+      <form class="tvf" data-lead-form data-source="cot-tu-van" data-lead-kind="callback" data-package={NT.quoteId} data-clarity-mask="true" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+        <input name="name" type="text" maxlength="60" autocomplete="name" aria-label="Họ và tên" placeholder="Họ và tên" required aria-describedby="tv-ten-e" />
+        <p class="e" id="tv-ten-e" data-err="name" aria-live="polite"></p>
+        <input name="phone" type="tel" maxlength="16" inputmode="numeric" autocomplete="tel" aria-label="Số điện thoại" placeholder="Số điện thoại" required aria-describedby="tv-dt-e" />
+        <p class="e" id="tv-dt-e" data-err="phone" aria-live="polite"></p>
+        <LeadError />
+        <button class="btn x" type="submit">Gửi yêu cầu</button>
+      </form>
+      <p class="done" data-lead-ok role="status" tabindex="-1" hidden>Đã nhận. Tư vấn viên PQA sẽ gọi lại.</p>
+    </div></div>
+</div></aside>

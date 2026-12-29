@@ -1,23 +1,33 @@
 ---
+// Nội dung theo PQA-nhuan-trang-don-gian.md. KHÔNG thêm: mốc ngày có hiệu quả, lời khách kể hết bệnh viết thành chữ,
+// số đã bán, giấy FDA/GMP hết hạn, vị lô hội, câu hỏi thường gặp, chất tiêu biểu và công thức hóa học.
 import '../styles/nhuan-trang.css';
-import { Image, Picture } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import HopDatHang from '../components/nt/HopDatHang.astro';
 import Icon from '../components/nt/Icon.astro';
-import KeuGoi from '../components/nt/KeuGoi.astro';
-import OrderForm from '../components/nt/OrderForm.astro';
 import Packs from '../components/nt/Packs.astro';
+import TuVan from '../components/nt/TuVan.astro';
+import Video from '../components/nt/Video.astro';
 import LeadError from '../components/tba/LeadError.astro';
 import og from '../assets/nhuan-trang/og.jpg';
 import { img } from '../images';
 import { ORG_ID, ldJson, organization } from '../ld';
 import { NT as c, vnd } from '../types';
-// Nội dung theo PQA-nhuan-trang-nghien-cuu-trang-chay-ads.md. KHÔNG thêm: mốc ngày có hiệu quả, lời khách kể hết bệnh,
-// số đã bán, giấy FDA/GMP hết hạn, vị lô hội. Phần "Khách hàng nói gì" chỉ thêm khi có phản hồi thật về giao hàng, mùi vị, tư vấn.
+// false: bỏ hẳn video táo bón, phần "Khách hàng chia sẻ" và link menu "Khách hàng" khỏi HTML.
+// Chưa được công ty duyệt (mục 8 trong file yêu cầu) thì đổi thành false trước khi chạy quảng cáo.
+const HIEN_CHIA_SE = true;
 const p = c.product;
 const k = c.contact;
 const pic = (f: string) => img(`nhuan-trang/${f}.jpg`);
-const nav = [['cong-dung', 'Công dụng'], ['thanh-phan', 'Thành phần'], ['cach-dung', 'Cách dùng'], ['luu-y', 'Ai không nên dùng'], ['giay-to', 'Giấy tờ']];
+const nav = [['thanh-phan', 'Thành phần'], ['cach-dung', 'Cách dùng'], ...(HIEN_CHIA_SE ? [['phan-hoi', 'Khách hàng']] : []), ['san-xuat', 'Sản xuất'], ['giay-to', 'Giấy tờ'], ['cong-ty', 'Công ty']];
+const tong = new Intl.NumberFormat('vi-VN').format(c.herbs.reduce((t, h) => t + h.mg, 0)) + 'mg';
+const boAnh = [['hop-va-goi', 'Hộp 25 gói và gói cốm 5g'], ['hop-ba-goi', 'Hộp và ba gói cốm'], ['xac-nhan-quang-cao', 'Giấy xác nhận quảng cáo'], ['phieu-kiem-nghiem', 'Phiếu kiểm nghiệm']];
+const fields = [
+  { id: 'ho-ten', name: 'name', label: 'Họ và tên', max: 60, type: 'text', auto: 'name', ph: 'Nguyễn Văn A' },
+  { id: 'dien-thoai', name: 'phone', label: 'Số điện thoại', max: 16, type: 'tel', mode: 'numeric', auto: 'tel', ph: '09xx xxx xxx' },
+  { id: 'dia-chi', name: 'address', label: 'Địa chỉ nhận hàng', max: 200, type: 'text', auto: 'street-address', ph: 'Số nhà, xã/phường, tỉnh/thành' },
+] as const;
 // Không dùng loại Drug, DietarySupplement; không thêm đánh giá khi chưa có thật
 const ld = ldJson({
   '@context': 'https://schema.org', '@type': 'Product',
@@ -31,125 +41,171 @@ const ld = ldJson({
 ---
 <Base title={c.seo.title} description={c.seo.description} theme="nt" slug={c.slug} ogImage={og.src} contentName="nhuan-trang">
   <script is:inline slot="head" type="application/ld+json" set:html={ld} />
-  <div class="nt" id="top">
-    <header class="top"><div class="w">
-      <a class="logo" href="#top"><b>PQA</b>Nhuận Tràng</a>
-      <nav class="nav" aria-label="Các phần của trang">
-        {nav.map(([id, t], i) => <a class={i > 3 ? 'x' : undefined} href={`#${id}`}>{t}</a>)}
-        <a class="c" href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />{k.phoneDisplay}</a>
-        <a class="o" href="#dat-hang">Đặt hàng</a>
-      </nav>
-      <a class="callm" href={`tel:${k.phone}`} data-contact="call" aria-label={`Gọi ${k.phoneDisplay}`}><Icon name="phone" />{k.phoneDisplay}</a>
+  <div class="ntd" id="top">
+    <header class="hd"><div class="w">
+      <a href="#top"><Image src={img('nhuan-trang/logo-pqa.png')} alt="Dược phẩm PQA, Tinh hoa đất trời" width={264} loading="eager" /></a>
+      <p><b>Công ty Cổ phần Dược phẩm PQA</b><span>Thành lập năm 2011, tự sản xuất và kiểm nghiệm tại Ninh Bình</span></p>
+      <a class="tel" href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />{k.phoneDisplay}</a>
     </div></header>
-    <main><div>
-      <section class="hero" id="mua" data-section="hero" data-price={p.price} data-product={c.slug}>
-        <div class="pic"><Picture src={pic('hop-nhuan-trang')} alt="Hộp Cốm Nhuận Tràng PQA 25 gói × 5g và hai gói cốm trên nền lá xanh" formats={['avif', 'webp']} widths={[420, 640, 918]} sizes="(max-width: 900px) 100vw, 50vw" quality={75} loading="eager" fetchpriority="high" /></div>
+    <nav class="nav" aria-label="Các phần của trang"><div class="w">{nav.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</div></nav>
+
+    <div class="w lay"><main>
+      <section class="buy" id="mua" data-section="hero" data-price={p.price} data-product={c.slug}>
+        <div data-bo-anh>
+          <div class="big">{boAnh.map(([f, t], i) => <Image src={pic(f)} alt={t} quality={i > 1 ? 90 : 82} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} hidden={i > 0} />)}</div>
+          <div class="ths">{boAnh.map(([f, t], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={t}><Image src={pic(f)} alt="" width={200} loading={i ? 'lazy' : 'eager'} /></button>)}</div>
+          <p class="cap" aria-live="polite">{boAnh[0][1]}</p>
+        </div>
         <div class="info">
-          <p class="kind">Thực phẩm bảo vệ sức khỏe</p>
           <h1>{p.name}</h1>
-          <p class="lead">Hỗ trợ người bị táo bón, táo bón lâu ngày. Dùng được cho người lớn và trẻ từ 2 tuổi.</p>
-          <Packs name="goi" legend="Chọn số hộp (25 gói × 5g mỗi hộp)" />
-          <div class="buy"><strong data-total>{vnd(p.price)}</strong><a class="btn" href="#dat-hang">Đặt hàng</a></div>
-          <ul class="tick"><li>Miễn phí giao hàng tận nơi</li><li>Kiểm tra hàng trước, thanh toán khi nhận</li></ul>
+          <p class="gia"><span data-total>{vnd(p.price)}</span> <small><span data-qty>1</span> hộp</small></p>
+          <p>Hỗ trợ người bị táo bón, táo bón lâu ngày. Tư âm, dưỡng huyết, sinh tân, nhuận tràng, phá kết, thông tiện.</p>
+          <ul class="fact"><li><b>Quy cách:</b> hộp 25 gói × 5g</li><li><b>Dùng cho:</b> người lớn và trẻ từ 2 tuổi</li><li><b>Số công bố:</b> {c.legal.registration}</li></ul>
+          <Packs name="goi" legend="Chọn số hộp" />
+          <a class="btn" href="#dat-hang">Đặt hàng</a>
+          <ul class="tick"><li>Miễn phí giao hàng tận nơi</li><li>Xem hàng trước, trả tiền khi nhận</li></ul>
           <div>
             <form class="back" data-lead-form data-source="goi-lai" data-lead-kind="callback" data-package={c.callbackId} data-clarity-mask="true" novalidate>
               <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
-              <label for="goi-lai">Cần hỏi thêm? Để lại số, PQA gọi lại</label>
+              <label for="goi-lai">Để lại số điện thoại. Tư vấn miễn phí</label>
               <input id="goi-lai" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="Số điện thoại" required aria-describedby="goi-lai-e" />
-              <button class="btn" type="submit">Gọi lại</button>
+              <button class="btn x" type="submit">Gọi lại</button>
               <p class="e" id="goi-lai-e" data-err="phone" aria-live="polite"></p>
               <LeadError />
             </form>
-            <p class="ok" data-lead-ok role="status" tabindex="-1" hidden>Đã nhận số của bạn. Tư vấn viên PQA sẽ gọi lại.</p>
+            <p class="done" data-lead-ok role="status" tabindex="-1" hidden>Đã nhận số của bạn. Tư vấn viên PQA sẽ gọi lại.</p>
           </div>
         </div>
       </section>
 
-      <section class="strip" data-section="cam-ket" aria-label="Công dụng"><div class="w">{c.benefits.map((x) => <div><b>{x.title}</b><span>{x.text}</span></div>)}</div></section>
+      <ul class="why" data-section="cam-ket"><li><b>Từ năm 2011</b><span>Công ty có nhà máy riêng tại Ninh Bình</span></li><li><b>9 dược liệu</b><span>Ghi rõ lượng từng vị trong mỗi gói</span></li><li><b>3 lần kiểm tra</b><span>Từ dược liệu đến khi đóng hộp</span></li><li><b>Có giấy xác nhận</b><span>Của Cục An toàn thực phẩm</span></li></ul>
 
-      <section class="b" data-section="dau-hieu">
-        <div class="w two">
-          <div><h2>Đi vệ sinh có đang là nỗi lo mỗi ngày?</h2><p style="margin-top:14px;font-size:1.1875rem">Người lớn tuổi, người ngồi nhiều, ăn ít rau hoặc uống ít nước thường dễ gặp táo bón. Bạn thử xem mình hay người nhà có những dấu hiệu này không.</p></div>
-          <ul class="tick rows">{c.signs.map((x) => <li>{x}</li>)}</ul>
-        </div>
-        <div class="w"><KeuGoi text="Tư vấn miễn phí" /></div>
+      <section class="s" id="thanh-phan" data-section="thanh-phan"><h2>Thành phần trong một gói 5g</h2>
+        <p>Tổng cộng {tong} cao từ 9 dược liệu. Công thức đi từ bài Lục vị địa hoàng, PQA thêm huyền sâm, mạch môn và thảo quyết minh. Phụ liệu là lactose.</p>
+        <table class="t vt" style="margin-top:20px"><thead><tr><th scope="col" colspan="2">Dược liệu</th><th scope="col">Công dụng theo Đông y</th></tr></thead><tbody>
+          {c.herbs.map((h) => <tr><td><Image src={pic(h.key)} alt={`Dược liệu ${h.name.toLowerCase()}`} width={192} loading="lazy" /></td><th scope="row">{h.name}<span>{h.mg}mg</span></th><td>{h.use}</td></tr>)}
+        </tbody></table>
       </section>
 
-      <section class="b g" id="nguyen-nhan" data-section="nguyen-nhan"><div class="w">
-        <h2>Vì sao hay bị táo bón, nên đổi gì mỗi ngày</h2>
-        <p class="sub">Phần lớn đến từ ăn uống và sinh hoạt. Đổi thói quen là việc cần làm song song khi dùng sản phẩm.</p>
-        <table class="why"><thead><tr><th scope="col">Thói quen dễ gây táo bón</th><th scope="col">Nên đổi thành</th></tr></thead><tbody>{c.habits.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
+      {HIEN_CHIA_SE && <section class="s" id="video-tao-bon" data-section="video-tao-bon"><h2>Chia sẻ về bệnh táo bón</h2>
+        <Video id="uAgS56xQlQk" pic="video-tao-bon" label="Chia sẻ về bệnh táo bón" alt="Video chia sẻ về bệnh táo bón" />
+      </section>}
+
+      <section class="s"><h2>Chín vị phối hợp thế nào?</h2><div class="three">{c.actions.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div></section>
+
+      <section class="s"><h2>Khi nào nên nghĩ đến táo bón?</h2><div class="two">
+        <ul class="tick">{c.signs.map((x) => <li>{x}</li>)}</ul>
+        <div><h3>Nên làm song song mỗi ngày</h3><p style="margin-top:6px">Ăn thêm rau và trái cây, uống đủ nước, đi bộ nhẹ, đi vệ sinh đúng giờ và không nhịn. Đi ngoài ra máu, sút cân hoặc đau bụng nhiều thì đi khám sớm.</p></div>
       </div></section>
 
-      <section class="b" id="cong-dung" data-section="cong-dung" style="background:#00602F;color:#fff"><div class="w">
-        <h2 style="color:#fff">Ba công năng trong một gói cốm</h2>
-        <div class="act">{c.actions.map((x) => <div><h3>{x.title}</h3><p>{x.text}</p></div>)}</div>
-        <p style="margin-top:28px;font-size:1.0625rem;color:#F2F8E9">Công năng in trên hộp sản phẩm. Phần giải thích theo quan niệm Đông y. Hiệu quả tùy cơ địa mỗi người.</p>
-        <KeuGoi class="dark" text="Muốn dùng thử? Bạn kiểm tra hàng rồi mới trả tiền." button="Đặt hàng ngay" />
+      <section class="s" id="cach-dung" data-section="cach-dung"><h2>Cách dùng</h2><div class="two">
+        <div><p>Uống <b>3 lần mỗi ngày, sau khi ăn</b>. Pha gói cốm với nước ấm, khuấy đều và uống hết cả phần lắng.</p><p style="margin-top:12px">Người lớn dùng 6–9 gói mỗi ngày, nên một hộp 25 gói đủ khoảng 3–4 ngày.</p></div>
+        <table class="t li"><thead><tr><th scope="col">Độ tuổi</th><th scope="col">Mỗi lần uống</th></tr></thead><tbody>{c.dose.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
       </div></section>
 
-      <section class="b" id="thanh-phan" data-section="thanh-phan"><div class="w">
-        <h2>9 cao dược liệu, ghi rõ từng miligam</h2>
-        <p class="sub">Công thức phát triển từ bài Lục vị địa hoàng hoàn, thêm huyền sâm, mạch môn và thảo quyết minh. Hàm lượng tính cho một gói 5g.</p>
-        <div class="hs">{c.herbs.map((h) => <figure><Image src={pic(h.key)} alt={`Vị thuốc ${h.name.toLowerCase()}`} widths={[240, 480]} sizes="(max-width: 900px) 45vw, 200px" loading="lazy" /><figcaption><h3>{h.name}</h3><b>{h.mg}mg</b><p>{h.role}</p></figcaption></figure>)}</div>
-        <div class="h3s">{c.herbsMore.map((h) => <p><b>{h.name}</b><span>{h.mg}mg</span></p>)}</div>
-      </div></section>
-
-      <section class="b g" id="cach-dung" data-section="cach-dung"><div class="w two">
-        <div><h2>Uống 3 lần mỗi ngày, sau khi ăn</h2><p style="margin-top:14px;font-size:1.1875rem">Pha gói cốm với nước ấm, khuấy đều và uống hết cả phần lắng. Phần lắng là cao thảo dược.</p><p style="margin-top:14px"><b>Một hộp dùng được bao lâu?</b> Người lớn dùng 6–9 gói mỗi ngày, nên một hộp 25 gói đủ khoảng 3–4 ngày.</p></div>
-        <table class="dose"><thead><tr><th scope="col">Độ tuổi</th><th scope="col">Mỗi lần uống</th></tr></thead><tbody>{c.dose.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table>
-      </div></section>
-
-      <section class="b quick" data-section="chon-hop" aria-label="Đặt hàng nhanh"><div class="w">
-        <h2>Chọn số hộp, đặt ngay tại đây</h2>
-        <div class="qg"><Packs name="goi-nhanh" legend="Thời gian dùng tính cho người lớn" /><div class="qb"><a class="btn" href="#dat-hang"><span>Đặt <span data-qty>1</span> hộp, <span data-total>{vnd(p.price)}</span></span></a><p>Miễn phí giao hàng, xem hàng rồi trả tiền</p></div></div>
-      </div></section>
-
-      <section class="b" id="luu-y" data-section="luu-y"><div class="w">
-        <h2>Đọc trước khi mua</h2>
-        <div class="care">{c.care.map((x, i) => <section class={i === 2 ? 'stop' : undefined}><h3>{x.title}</h3><ul>{x.items.map((t) => <li>{t}</li>)}</ul></section>)}</div>
-        <KeuGoi text="Chưa chắc mình có dùng được không? Hỏi tư vấn viên PQA trước khi đặt." />
-      </div></section>
-
-      <section class="b g" id="nhan-hang" data-section="nhan-hang"><div class="w two mid">
-        <Image class="box" src={pic('hop-va-goi')} alt="Hộp Cốm Nhuận Tràng PQA 25 gói và ba gói cốm 5g" widths={[380, 640]} sizes="(max-width: 900px) calc(100vw - 40px), 520px" loading="lazy" />
-        <div><h2>Nhận hàng, xem tem rồi mới trả tiền</h2>
-          <ol class="steps"><li><b>Bấm Đặt hàng</b>, để lại tên, số điện thoại, địa chỉ</li><li><b>Tư vấn viên gọi lại</b> hỏi tuổi người dùng và xác nhận đơn</li><li><b>Kiểm tra ngoài hộp</b>: tem chống hàng giả, hạn dùng</li><li><b>Trả tiền</b> cho người giao hàng</li></ol>
-          <p class="stopnote">Không nhận hộp có tem đã bóc, tem rách hoặc bị xóa mã số.</p></div>
-      </div></section>
-
-      <section class="b" id="giay-to" data-section="giay-to"><div class="w">
-        <h2>Giấy tờ và nơi sản xuất</h2>
-        <p class="sub">Dược phẩm PQA thành lập năm 2011, tự sản xuất và kiểm nghiệm tại Ninh Bình.</p>
-        <p class="num"><span><b>160.000+</b> khách hàng</span><span><b>4.900+</b> nhà thuốc</span></p>
-        <div class="docs">
-          <figure><Image src={pic('xac-nhan-quang-cao')} alt="Giấy xác nhận nội dung quảng cáo số 01461/2019/ATTP-XNQC, PQA Nhuận Tràng ở dòng số 1" widths={[380, 678]} sizes="(max-width: 900px) 45vw, 400px" loading="lazy" /><figcaption><h3>Giấy xác nhận quảng cáo</h3><p>Số 01461/2019, Cục An toàn thực phẩm</p></figcaption></figure>
-          <figure><Image src={pic('phieu-kiem-nghiem')} alt="Phiếu kết quả thử nghiệm PQA Nhuận Tràng lô 221221, chín chỉ tiêu đều đạt" loading="lazy" /><figcaption><h3>Phiếu kiểm nghiệm</h3><p>Lô 221221, tháng 12/2021: 9 trên 9 chỉ tiêu đạt</p></figcaption></figure>
-          <figure><Image src={pic('kho-gsp')} alt="Nhân viên PQA trước kho bảo quản GSP" widths={[380, 760]} sizes="(max-width: 900px) calc(100vw - 40px), 400px" loading="lazy" /><figcaption><h3>Kho bảo quản GSP</h3><p>Nơi cất giữ sản phẩm trước khi giao</p></figcaption></figure>
+      {HIEN_CHIA_SE && <section class="s" id="phan-hoi" data-section="phan-hoi"><h2>Khách hàng chia sẻ</h2>
+        <figure class="vf"><Video id="7Pacc97IFAQ" pic="video-kim-thanh" label="Chia sẻ của chú Kim Thanh, 84 tuổi" /><figcaption class="vt2">Chia sẻ của chú Kim Thanh, 84 tuổi</figcaption></figure>
+        <figure class="vf"><Video id="2aZHulKNIKY" pic="video-tro-chuyen" label="Trò chuyện cùng khách hàng tại PQA" /><figcaption class="vt2">Trò chuyện cùng khách hàng tại PQA</figcaption></figure>
+        <div class="two" style="margin-top:28px">
+          <figure class="doc chat"><Image src={pic('zalo-chi-khanh')} alt="Tin nhắn Zalo của chị Khánh gửi PQA sau khi dùng Cốm Nhuận Tràng" quality={90} loading="lazy" /><figcaption><b>Chị Khánh</b>Tin nhắn Zalo gửi PQA</figcaption></figure>
+          <figure class="doc chat"><Image src={pic('zalo-chi-phuong')} alt="Tin nhắn Zalo của chị Phương gửi PQA sau khi dùng Cốm Nhuận Tràng" quality={90} loading="lazy" /><figcaption><b>Chị Phương</b>Tin nhắn Zalo gửi PQA</figcaption></figure>
         </div>
-        <h3 class="qt">Mỗi hộp qua ba lần kiểm tra</h3>
-        <ol class="flow"><li><b>Dược liệu</b><span>Kiểm tra lần 1</span></li><li><b>Chiết xuất, cô đặc</b></li><li><b>Trộn, tạo hạt, sấy</b><span>Kiểm tra lần 2</span></li><li><b>Đóng gói, đóng hộp</b><span>Kiểm tra lần 3</span></li><li><b>Lưu kho, giao hàng</b></li></ol>
-        <p class="note">Số đăng ký bản công bố: {c.legal.registration}. Xác nhận quảng cáo: {c.legal.adApproval}. Hạn dùng: {c.legal.shelfLife}, in trên bao bì. Số khách hàng và nhà thuốc theo pqa.com.vn, tính cho toàn bộ sản phẩm PQA.</p>
+        <p class="note">Cảm nhận cá nhân của khách hàng, hiệu quả tùy cơ địa mỗi người. Cốm Nhuận Tràng là thực phẩm bảo vệ sức khỏe, không phải là thuốc.</p>
+      </section>}
+
+      <section class="s" id="san-xuat" data-section="san-xuat"><h2>Cốm được sản xuất thế nào?</h2>
+        <Video id="Xj3q-4t7Qww" pic="video-san-xuat" label="Quy trình sản xuất cốm tại PQA" alt="Máy đóng gói cốm trong xưởng của Dược phẩm PQA" big={false} />
+        <p class="note">Video quy trình sản xuất cốm tại nhà máy PQA.</p>
+        <ol class="buoc"><li>Chọn dược liệu <b>Kiểm tra lần 1</b></li><li>Chiết xuất, cô đặc</li><li>Trộn, tạo hạt, sấy <b>Kiểm tra lần 2</b></li><li>Đóng gói, đóng hộp <b>Kiểm tra lần 3</b></li><li>Lưu kho, giao hàng</li></ol>
+      </section>
+
+      <section class="s" id="giay-to" data-section="giay-to"><h2>Giấy tờ và kết quả kiểm nghiệm</h2><div class="two">
+          <figure class="doc"><Image src={pic('xac-nhan-quang-cao')} alt="Giấy xác nhận nội dung quảng cáo số 01461/2019/ATTP-XNQC, PQA Nhuận Tràng ở dòng số 1" quality={90} loading="lazy" /><figcaption><b>Giấy xác nhận nội dung quảng cáo</b>Số {c.legal.adApproval}, Cục An toàn thực phẩm</figcaption></figure>
+          <figure class="doc"><Image src={pic('phieu-kiem-nghiem')} alt="Phiếu kết quả thử nghiệm PQA Nhuận Tràng lô 221221, chín chỉ tiêu đều đạt" quality={90} loading="lazy" /><figcaption><b>Phiếu kiểm nghiệm lô 221221</b>Tháng 12/2021: 9 trên 9 chỉ tiêu đạt</figcaption></figure>
+        </div>
+        <table class="t kn li" style="margin-top:26px"><thead><tr><th scope="col">Kiểm tra gì</th><th scope="col">Yêu cầu</th><th scope="col">Kết quả</th></tr></thead><tbody>{c.labTest.map((r) => <tr>{r.map((t) => <td>{t}</td>)}</tr>)}</tbody></table>
+      </section>
+
+      <section class="s" id="cong-ty" data-section="cong-ty"><h2>Công ty Cổ phần Dược phẩm PQA</h2><div class="two">
+          <figure class="anh"><Image src={pic('tru-so-pqa')} alt="Cổng và tòa nhà Công ty Cổ phần Dược phẩm PQA" widths={[420, 840, 1200]} sizes="(max-width: 760px) calc(100vw - 36px), 440px" loading="lazy" /><figcaption>Trụ sở công ty tại Ninh Bình</figcaption></figure>
+          <ul class="ct"><li><b>Mã số thuế</b><span>0600829751, hoạt động từ ngày 04/10/2011</span></li><li><b>Địa chỉ</b><span>Thửa 99, đường 10, P. Trường Thi, Ninh Bình</span></li><li><b>Tổng đài công ty</b><span><a href={`tel:${k.company}`}>{k.companyDisplay}</a></span></li><li><b>Trang chính thức</b><span><a href="https://pqa.com.vn/" target="_blank" rel="noopener">pqa.com.vn</a></span></li><li><b>Quy mô</b><span>Hơn 160 sản phẩm, có mặt tại hơn 4.900 nhà thuốc (số liệu trên pqa.com.vn)</span></li></ul>
+        </div>
+        <h3 style="margin:30px 0 14px">Giải thưởng của công ty</h3><div class="two">
+          <figure class="doc giai"><Image src={pic('giai-top-20-2022')} alt="Chứng nhận Top 20 Sản phẩm chất lượng vàng vì quyền lợi người tiêu dùng năm 2022" loading="lazy" /><figcaption><b>Top 20 Sản phẩm chất lượng vàng 2022</b>Chương trình Hàng Việt tốt vì quyền lợi người tiêu dùng</figcaption></figure>
+          <figure class="doc giai"><Image src={pic('giai-cong-hien-2020')} alt="Kỷ niệm chương Giải thưởng Cống hiến 2020 trao cho Công ty Cổ phần Dược phẩm PQA" loading="lazy" /><figcaption><b>Giải thưởng Cống hiến 2020</b>Chương trình Tự hào Việt Nam, Y dược học Việt Nam vì sức khỏe cộng đồng</figcaption></figure>
+        </div>
+        <p class="note">Giải trao cho công ty, không phải riêng Cốm Nhuận Tràng.</p>
+      </section>
+
+      <section class="s"><h2>Làm sao biết là hàng chính hãng?</h2><div class="two">
+        <ol class="num"><li>Trên hộp có logo PQA, địa chỉ công ty và số tổng đài.</li><li>Có số công bố {c.legal.registration} và hạn dùng.</li><li>Tem chống hàng giả còn nguyên, không bóc, không rách.</li><li>Còn nghi ngờ thì gọi tổng đài <a href={`tel:${k.company}`}>{k.companyDisplay}</a> để hỏi trước khi trả tiền.</li></ol>
+        <div><h3>Bạn được xem hàng trước</h3><p style="margin-top:6px">Mở kiện, kiểm tra hộp rồi mới trả tiền cho người giao. Hàng sai, tem rách hoặc hộp hỏng thì từ chối nhận và không phải trả tiền.</p></div>
       </div></section>
 
-      <OrderForm />
-    </div></main>
+      <section class="s" id="dat-hang" data-section="dat-hang"><div class="dat"><h2>Đặt {p.name}</h2><div class="two">
+        <div><Packs name="goi-nhanh" legend="Chọn số hộp" /><ul class="tick" style="margin-top:18px"><li>Tư vấn viên gọi xác nhận đơn</li><li>Miễn phí giao hàng tận nơi</li><li>Xem hàng trước, trả tiền khi nhận</li></ul></div>
+        <div><div>
+          <form class="o" data-lead-form data-source="tu-van" data-order={p.id} data-price={p.price} data-clarity-mask="true" novalidate>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+            <input type="hidden" name="quantity" value="1" data-qty-input />
+            {fields.map((f) => (
+              <div class="f">
+                <label for={f.id}>{f.label}<input id={f.id} name={f.name} maxlength={f.max} type={f.type} inputmode={'mode' in f ? f.mode : undefined} autocomplete={f.auto} placeholder={f.ph} required aria-describedby={`${f.id}-e`} /></label>
+                <p class="e" id={`${f.id}-e`} data-err={f.name} aria-live="polite"></p>
+              </div>
+            ))}
+            <p class="sum"><span><span data-qty>1</span> hộp, đã gồm phí giao</span><b data-total>{vnd(p.price)}</b></p>
+            <LeadError />
+            <button class="btn" type="submit">Đặt hàng, trả tiền khi nhận</button>
+          </form>
+          <p class="done" data-lead-ok role="status" tabindex="-1" hidden>Cảm ơn bạn đã đặt hàng. Tư vấn viên PQA sẽ gọi để xác nhận đơn.</p>
+        </div></div>
+      </div></div></section>
+    </main>
+    <TuVan />
+    </div>
 
-    <footer class="ft" data-section="footer"><div class="w two" style="gap:28px 56px">
-      <div><b>Công ty Cổ phần Dược phẩm PQA</b><br />Thửa 99, đường 10, P. Trường Thi, Ninh Bình<br />Tư vấn: <a href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a>, Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zaloDisplay}</a><br /><a href={k.facebook} target="_blank" rel="noopener">Trang Facebook</a></div>
-      <p style="font-weight:700">{c.disclaimer}</p>
+    <footer class="ft" data-section="footer"><div class="w two">
+      <div><b>Công ty Cổ phần Dược phẩm PQA</b><br />Thửa 99, đường 10, P. Trường Thi, Ninh Bình<br />Mã số thuế 0600829751<br />Tư vấn: <a href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a>, Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zaloDisplay}</a></div>
+      <p><b>{c.disclaimer}</b><br />{c.warning}<br />Số công bố {c.legal.registration}. Xác nhận quảng cáo {c.legal.adApproval}.</p>
     </div></footer>
-
-    <nav class="dock" aria-label="Nút liên hệ luôn hiển thị">
-      <a href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />Gọi</a>
-      <a class="soc" href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><span style="color:#0068FF"><Icon name="zalo" /></span>Zalo</a>
-      <a class="soc" href={k.facebook} target="_blank" rel="noopener" aria-label="Mở trang Facebook"><svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#0866FF" /><path fill="#fff" d="M13.4 20v-7h2.3l.4-2.8h-2.700V8.500c0-.8.3-1.400 1.400-1.400h1.400V4.600c-.3 0-1.100-.1-2.100-.1-2.100 0-3.500 1.300-3.500 3.600v2.100H8.200V13h2.400v7z" /></svg>Facebook</a>
-      <a class="m" href="#dat-hang">Đặt hàng</a>
-    </nav>
-    <nav class="bar" aria-label="Liên hệ nhanh"><a href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />Gọi điện</a><a class="m" href="#dat-hang"><span>Đặt hàng <span data-total>{vnd(p.price)}</span></span></a></nav>
+    <nav class="goc" aria-label="Gọi và nhắn Zalo"><a href={`tel:${k.phone}`} data-contact="call" aria-label={`Gọi ${k.phoneDisplay}`}><Icon name="phone" /></a><a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><Icon name="zalo" /></a></nav>
+    <nav class="bar" aria-label="Liên hệ nhanh"><a href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />Gọi</a><a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><Icon name="zalo" /></a><a class="m" href="#dat-hang"><span>Đặt hàng</span></a></nav>
     <HopDatHang />
   </div>
 </Base>
 <script>
   import '../scripts/tba';
+
+  // Bấm ảnh nhỏ thì đổi ảnh lớn
+  document.querySelectorAll('[data-bo-anh]').forEach((bo) => {
+    const lon = [...bo.querySelectorAll<HTMLImageElement>('.big img')];
+    const nho = [...bo.querySelectorAll('.ths button')];
+    const chu = bo.querySelector('.cap');
+    nho.forEach((nut, i) => nut.addEventListener('click', () => {
+      lon.forEach((anh, n) => { anh.hidden = n !== i; });
+      nho.forEach((x, n) => x.setAttribute('aria-pressed', String(n === i)));
+      if (chu) chu.textContent = nut.getAttribute('aria-label');
+    }));
+  });
+
+  // Bấm video thì phát ngay trên trang. Mỗi lúc chỉ một video chạy.
+  const videos = [...document.querySelectorAll<HTMLAnchorElement>('.ntd a[data-yt]')];
+  videos.forEach((a) => {
+    a.dataset.goc = a.innerHTML;
+    a.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      if (a.querySelector('iframe')) return;
+      videos.forEach((v) => { if (v.querySelector('iframe')) v.innerHTML = v.dataset.goc!; });
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&playsinline=1&rel=0`;
+      f.title = (a.getAttribute('aria-label') || 'Video').replace('Xem video: ', '');
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      a.replaceChildren(f);
+      f.focus();
+    });
+  });
 </script>

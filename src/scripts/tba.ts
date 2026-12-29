@@ -56,6 +56,7 @@ const utm = readUtm(['gclid']);
 document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form) => {
   const source = form.dataset.source!;
   const callback = form.dataset.leadKind === 'callback';
+  const askName = !callback || !!form.querySelector('[name=name]'); // ô "Gọi lại" chỉ có số điện thoại
   const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const label = button.textContent;
   const failBox = form.querySelector<HTMLElement>('[data-lead-err]')!;
@@ -88,7 +89,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
     const name = String(fd.get('name') || '').trim();
     const address = String(fd.get('address') || '').trim().replace(/\s+/g, ' ');
     const checks = [
-      ...(callback ? [] : [showErr('name', name.length < 2 ? 'Vui lòng nhập họ tên.' : '')]),
+      ...(askName ? [showErr('name', name.length < 2 ? 'Vui lòng nhập họ tên.' : '')] : []),
       showErr('phone', PHONE.test(phone) ? '' : 'Số điện thoại chưa đúng (ví dụ 0912345678).'),
       ...(callback ? [] : [showErr('address', address.length < 5 ? 'Vui lòng nhập địa chỉ nhận hàng.' : '')]),
     ];
@@ -103,7 +104,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
     const quantity = Number(fd.get('quantity') ?? 1);
     const value = PRICE * quantity;
     const pkg = callback ? form.dataset.package! : form.dataset.order!;
-    const key = callback ? phone : [name, phone, address, quantity].join('|').toLowerCase();
+    const key = callback ? [phone, name].join('|').toLowerCase() : [name, phone, address, quantity].join('|').toLowerCase();
     if (last && last.key !== key) { drop(last.eventId); last = null; } // khách đã sửa thông tin: bỏ bản cũ còn kẹt
     const eventId = last?.eventId ?? crypto.randomUUID();
 
@@ -131,7 +132,7 @@ document.querySelectorAll<HTMLFormElement>('form[data-lead-form]').forEach((form
     failBox.hidden = true;
     const ok = await send({
       slug, source, eventId, at: Date.now(), phone, package: pkg, pageUrl: location.href, fbp: getFbp(), fbc: getFbc(), utm,
-      ...(callback ? { kind: 'callback' } : { name, address, quantity, value }),
+      ...(callback ? { kind: 'callback', ...(askName ? { name } : {}) } : { name, address, quantity, value }),
     });
     sending = false;
     button.disabled = false;

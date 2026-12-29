@@ -1,0 +1,7 @@
+---
+// Ảnh bìa video. Bấm vào thì phát ngay trên trang (script ở nhuan-trang.astro); script lỗi thì link mở YouTube.
+import { Image } from 'astro:assets';
+import { img } from '../../images';
+const { id, pic, label, alt = label, big = true } = Astro.props as { id: string; pic: string; label: string; alt?: string; big?: boolean };
+---
+<a class:list={['vid', { xem: big }]} href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener" data-yt={id} aria-label={`Xem video: ${label}`}><Image src={img(`nhuan-trang/${pic}.jpg`)} alt={alt} widths={[420, 800, 1200]} sizes="(max-width: 1100px) 100vw, 860px" loading="lazy" /><i></i></a>

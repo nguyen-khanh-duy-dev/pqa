@@ -6,7 +6,7 @@ export const prerender = false; // chạy server trên Vercel Function (region s
 
 // /hen-suyen: lead tư vấn, chỉ Họ tên + Số điện thoại. Tư vấn viên gọi lại, không chốt đơn trên trang.
 // /trabinhan, /nhuan-trang, /thu-can-duong-huyet (SHOPS): đơn đặt hàng, thêm địa chỉ (bắt buộc) và số hộp; giá luôn tính lại ở server.
-//             kind "callback" (ô "Gọi lại"): chỉ có số điện thoại, chưa phải đơn hàng.
+//             kind "callback" (ô "Gọi lại"): chỉ có số điện thoại, chưa phải đơn hàng. Form "Đăng ký tư vấn" gửi thêm tên.
 const sha256 = (s: string) => createHash('sha256').update(s.trim().toLowerCase()).digest('hex');
 const PHONE = /^(0|\+84)(3|5|7|8|9)\d{8}$/;
 const clean = (p: string) => p.replace(/[\s.\-]/g, '');
@@ -17,6 +17,9 @@ const env = (k: string): string =>
 const str = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
 const SOURCE: Record<string, string> = { 'thanh-day': 'Thanh đáy', 'form-cuoi': 'Form cuối trang', 'popup-lieu-trinh': 'Popup liệu trình' };
 const TBA_SOURCE = ['tu-van', 'thanh-day']; // thanh-day: đơn từ bản trang cũ còn kẹt trên máy khách
+
+// Google Sheet: chữ bắt đầu bằng = + - @ phải ghi dạng văn bản, không chạy như công thức
+const cell = (s: string) => (/^[=+\-@]/.test(s) ? `'${s}` : s);
 
 const RETRY_MS = [1000, 3000]; // chờ trước lần gửi lại thứ 1 và thứ 2
 
@@ -29,12 +32,13 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const tea = !!shop;
   const c = tea || !Object.hasOwn(CONTENTS, String(d.slug)) ? undefined : CONTENTS[d.slug];
   const callback = tea && d.kind === 'callback';
-  const name = callback ? '' : str(d.name, 60);
+  const askName = !callback || d.name !== undefined;
+  const name = askName ? str(d.name, 60) : '';
   const phone = clean(str(d.phone, 20));
   const eventId = str(d.eventId, 64);
   const address = tea && !callback ? str(String(d.address ?? '').replace(/\s+/g, ' '), 200) : '';
   const quantity = Math.min(TBA_MAX_QTY, Math.max(1, Math.trunc(Number(d.quantity)) || 1));
-  if ((!c && !tea) || (!callback && ((tea && address.length < 5) || name.length < 2)) || !PHONE.test(phone) || !/^[\w-]{8,64}$/.test(eventId))
+  if ((!c && !tea) || (askName && name.length < 2) || (tea && !callback && address.length < 5) || !PHONE.test(phone) || !/^[\w-]{8,64}$/.test(eventId))
     return json({ ok: false, error: 'invalid' }, 422);
 
   const slug = c?.slug ?? shop!.slug;
@@ -68,7 +72,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     if (!env('SHEETS_WEBHOOK_URL')) { sheetReason = 'thieu-url'; throw new Error('thiếu SHEETS_WEBHOOK_URL'); }
     let r: Response, t: string;
     try {
-      r = await fetch(env('SHEETS_WEBHOOK_URL'), opt({ secret, ...lead }, 12000));
+      r = await fetch(env('SHEETS_WEBHOOK_URL'), opt({ secret, ...lead, name: cell(name) }, 12000));
       t = (await r.text()).trim();
     } catch (e) {
       sheetReason = (e as Error)?.name === 'TimeoutError' ? 'timeout' : 'network';
@@ -97,7 +101,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Telegram: báo lead mới, đồng thời là nơi lưu dự phòng khi Sheet lỗi cả 3 lần
   const message = c
     ? `Khách cần tư vấn – ${c.slug} (${SOURCE[src0] ?? src0})${pkg ? `\nGói: ${pkgLabel(c, pkg)} – ${vnd(value)}` : ''}\n${name} – ${phone}`
-    : callback ? `Khách xin gọi lại, ${shop!.product.name} · ${phone}`
+    : callback ? `Khách xin gọi lại, ${shop!.product.name}${name ? ` · ${name}` : ''} · ${phone}`
     : `${shop!.icon}${shop!.product.name} × ${quantity} (${vnd(value)}) · ${name} · ${phone} · ${address} · nguồn: ${src0}`;
   const telegram = async (sheetOk: boolean) => {
     if (!env('TELEGRAM_BOT_TOKEN')) return false;
