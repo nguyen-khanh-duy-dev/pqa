@@ -1,0 +1,24 @@
+---
+// Ảnh trong thẻ phân tích: lấy theo tên file ở src/assets/trabinhan/phan-tich (xem DOC-TRUOC.txt).
+// Chưa có ảnh thì hiện khung trống trên máy và Preview; trên trang thật ẩn khung.
+import { Image } from 'astro:assets';
+import { hasImg, img } from '../../images';
+interface Props { anh: { ten: string; kieu: 'tron' | 'lon' | 'mot'; alt: string }[] }
+const co = {
+  tron: { widths: [220, 440], sizes: '(max-width: 820px) 45vw, 220px' },
+  lon: { widths: [300, 600], sizes: '(max-width: 820px) 55vw, 300px' },
+  mot: { widths: [380, 760, 1000], sizes: '(max-width: 820px) calc(100vw - 40px), 530px' },
+};
+const that = process.env.VERCEL_ENV === 'production';
+const list = Astro.props.anh.map((a) => {
+  const f = ['jpg', 'jpeg', 'png', 'webp'].map((d) => `trabinhan/phan-tich/${a.ten}.${d}`).find(hasImg);
+  return { ...a, src: f && img(f) };
+}).filter((a) => a.src || !that);
+---
+{list.length > 0 && (
+  <div class="tb-anh">
+    {list.map((a) => a.src
+      ? <Image class={a.kieu} src={a.src} alt={a.alt} {...co[a.kieu]} loading="lazy" />
+      : <div class:list={[a.kieu, 'tb-trong']}>{a.ten}</div>)}
+  </div>
+)}

@@ -1,0 +1,13 @@
+Thả ảnh vào thư mục này, đúng tên dưới đây (đuôi .jpg, .jpeg, .png hoặc .webp). Ảnh tự hiện trên trang, không cần sửa code.
+
+rutin-1          ảnh tròn, hòe hoa               vuông, từ 440 x 440
+rutin-2          ảnh tròn, hoa tam giác mạch     vuông, từ 440 x 440
+ginsenosides-1   ảnh tròn, cây nhân sâm          vuông, từ 440 x 440
+ginsenosides-2   ảnh lớn, củ nhân sâm            ngang 4:3, từ 600 x 450
+flavonoid-1      ảnh tròn, quả bạch quả          vuông, từ 440 x 440
+flavonoid-2      ảnh lớn, lá và quả bạch quả     ngang 4:3, từ 600 x 450
+axit-amin-1      ảnh tròn, bông nếp              vuông, từ 440 x 440
+axit-amin-2      ảnh lớn, mẹt gạo nếp            ngang 4:3, từ 600 x 450
+stevioside-1     ảnh ngang hết thẻ, lá cỏ ngọt   từ 1000 x 460
+
+Ảnh không được có câu phòng hay chữa bệnh.

@@ -1,10 +1,7 @@
 ---
-import { Image } from 'astro:assets';
-import { img } from '../../images';
+import AnhPhanTich from './AnhPhanTich.astro';
 import { TBA as c } from '../../types';
 // Ảnh "pt-": không dùng ảnh thiết kế cũ trên pqa.com.vn (có câu chữa bệnh, in nhầm hình phân tử)
-const src = (f: string) => img(`trabinhan/loi-ich/${f}.jpg`);
-const half = '(max-width: 820px) calc(100vw - 40px), 530px';
 ---
 <section class="band tint" id="loi-ich" data-section="loi-ich"><div class="wrap">
   <h2>Vì sao chọn Trà Bình An?</h2>
@@ -23,10 +20,7 @@ const half = '(max-width: 820px) calc(100vw - 40px), 530px';
 <li><b>Có nhiều ở đâu?</b><span>Nụ hòe; lá và hoa của cây tam giác mạch</span></li>
 <li><b>Trong ấm trà</b><span>Tam giác mạch là vị chính, hòe hoa cho vị thanh</span></li>
 </ul>
-<div class="tb-anh">
-<Image class="tron" src={src('vi-hoe-hoa')} alt="Hòe hoa" widths={[220, 440]} sizes="(max-width: 820px) 45vw, 220px" loading="lazy" />
-<Image class="tron" src={src('vi-tam-giac-mach')} alt="Hoa tam giác mạch" widths={[220, 440]} sizes="(max-width: 820px) 45vw, 220px" loading="lazy" />
-</div>
+<AnhPhanTich anh={[{ ten: 'rutin-1', kieu: 'tron', alt: 'Hòe hoa' }, { ten: 'rutin-2', kieu: 'tron', alt: 'Hoa tam giác mạch' }]} />
 </article>
 <article class="tb-pt">
 <i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i>
@@ -36,10 +30,7 @@ const half = '(max-width: 820px) calc(100vw - 40px), 530px';
 <li><b>Có nhiều ở đâu?</b><span>Rễ củ và rễ con</span></li>
 <li><b>Trong ấm trà</b><span>Hậu vị đắng nhẹ rồi ngọt dần</span></li>
 </ul>
-<div class="tb-anh">
-<Image class="tron" src={src('pt-nhan-sam-tron')} alt="Cây nhân sâm có quả đỏ" widths={[220, 440]} sizes="(max-width: 820px) 45vw, 220px" loading="lazy" />
-<Image class="lon" src={src('pt-nhan-sam')} alt="Củ nhân sâm" widths={[300, 520]} sizes="(max-width: 820px) 55vw, 300px" loading="lazy" />
-</div>
+<AnhPhanTich anh={[{ ten: 'ginsenosides-1', kieu: 'tron', alt: 'Cây nhân sâm có quả đỏ' }, { ten: 'ginsenosides-2', kieu: 'lon', alt: 'Củ nhân sâm' }]} />
 </article>
 <article class="tb-pt">
 <i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i>
@@ -49,10 +40,7 @@ const half = '(max-width: 820px) calc(100vw - 40px), 530px';
 <li><b>Có nhiều ở đâu?</b><span>Lá bạch quả</span></li>
 <li><b>Trong ấm trà</b><span>Sắc trà trầm ấm</span></li>
 </ul>
-<div class="tb-anh">
-<Image class="tron" src={src('pt-bach-qua-tron')} alt="Quả bạch quả trên cành" widths={[220, 440]} sizes="(max-width: 820px) 45vw, 220px" loading="lazy" />
-<Image class="lon" src={src('pt-bach-qua')} alt="Lá và quả bạch quả" widths={[300, 520]} sizes="(max-width: 820px) 55vw, 300px" loading="lazy" />
-</div>
+<AnhPhanTich anh={[{ ten: 'flavonoid-1', kieu: 'tron', alt: 'Quả bạch quả trên cành' }, { ten: 'flavonoid-2', kieu: 'lon', alt: 'Lá và quả bạch quả' }]} />
 </article>
 <article class="tb-pt">
 <i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i>
@@ -62,10 +50,7 @@ const half = '(max-width: 820px) calc(100vw - 40px), 530px';
 <li><b>Có nhiều ở đâu?</b><span>Hạt nếp, cùng tinh bột và vitamin</span></li>
 <li><b>Trong ấm trà</b><span>Vị bùi, hương thơm dễ uống</span></li>
 </ul>
-<div class="tb-anh">
-<Image class="tron" src={src('pt-nep-tron')} alt="Bông nếp cái hoa vàng" widths={[220, 440]} sizes="(max-width: 820px) 45vw, 220px" loading="lazy" />
-<Image class="lon" src={src('pt-nep')} alt="Mẹt gạo nếp cái hoa vàng" widths={[300, 520]} sizes="(max-width: 820px) 55vw, 300px" loading="lazy" />
-</div>
+<AnhPhanTich anh={[{ ten: 'axit-amin-1', kieu: 'tron', alt: 'Bông nếp cái hoa vàng' }, { ten: 'axit-amin-2', kieu: 'lon', alt: 'Mẹt gạo nếp cái hoa vàng' }]} />
 </article>
 <article class="tb-pt">
 <i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i>
@@ -75,9 +60,7 @@ const half = '(max-width: 820px) calc(100vw - 40px), 530px';
 <li><b>Có nhiều ở đâu?</b><span>Lá cỏ ngọt</span></li>
 <li><b>Trong ấm trà</b><span>Ngọt nhẹ, không cần thêm đường</span></li>
 </ul>
-<div class="tb-anh">
-<Image class="mot" src={img('trabinhan/thao-moc/co-ngot.jpg')} alt="Lá cỏ ngọt" widths={[380, 760]} sizes={half} loading="lazy" />
-</div>
+<AnhPhanTich anh={[{ ten: 'stevioside-1', kieu: 'mot', alt: 'Lá cỏ ngọt' }]} />
 </article>
 </div>
   <p class="src"><b>Thông tin trên nói về hoạt chất trong dược liệu, không phải kết quả thử nghiệm trên Trà Bình An.</b> Sản phẩm là thực phẩm, không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</p>
