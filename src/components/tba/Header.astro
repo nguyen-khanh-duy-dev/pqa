@@ -6,7 +6,7 @@ const { base = '' } = Astro.props;
 const links = [['lam-qua', 'Làm quà'], ['loi-ich', 'Vì sao chọn'], ['thanh-phan', 'Thành phần'], ['cach-pha', 'Cách pha'], ['luu-y', 'Ai không nên dùng']];
 ---
 <header class="top"><div class="wrap">
-  <a class="brand" href={`${base}#top`}>Trà Bình An<span>Dược phẩm PQA</span></a>
+  <a class="brand" href="/" aria-label="Trà Bình An, về trang chủ Dược phẩm PQA">Trà Bình An<span>Dược phẩm PQA</span></a>
   <nav class="nav" aria-label="Các phần của trang">
     {links.map(([id, t]) => <a href={`${base}#${id}`}>{t}</a>)}
     <a class="g" href={`tel:${k.phone}`} data-contact="call">Gọi {k.phoneDisplay}</a>
