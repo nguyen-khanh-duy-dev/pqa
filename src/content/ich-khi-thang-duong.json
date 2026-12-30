@@ -1,0 +1,92 @@
+{
+  "slug": "ich-khi-thang-duong",
+  "callbackId": "ich-khi-thang-duong-goi-lai",
+  "quoteId": "ich-khi-thang-duong-tu-van",
+  "product": {
+    "id": "ich-khi-thang-duong-hop",
+    "name": "PQA Ích Khí Thăng Dương",
+    "price": 234000,
+    "currency": "VND"
+  },
+  "unit": "hộp",
+  "packs": [
+    {
+      "n": 1,
+      "days": "hơn 1 ngày"
+    },
+    {
+      "n": 3,
+      "days": "3–5 ngày"
+    },
+    {
+      "n": 5,
+      "days": "5–8 ngày"
+    }
+  ],
+  "herbs": [
+    {
+      "key": "thang-ma",
+      "name": "Thăng ma",
+      "amount": "0,85g",
+      "use": "Giúp nâng khí đi lên, là vị nhiều nhất trong công thức"
+    },
+    {
+      "key": "hoang-ky",
+      "name": "Hoàng kỳ",
+      "amount": "0,64g",
+      "use": "Bồi bổ khí, giúp người bớt mệt"
+    },
+    {
+      "key": "dang-sam",
+      "name": "Đẳng sâm",
+      "amount": "0,64g",
+      "use": "Bồi bổ trung khí, thêm sức"
+    },
+    {
+      "key": "bach-truat",
+      "name": "Bạch truật",
+      "amount": "0,64g",
+      "use": "Giúp tỳ vị khỏe, ăn uống ngon hơn"
+    },
+    {
+      "key": "duong-quy",
+      "name": "Đương quy",
+      "amount": "0,64g",
+      "use": "Bồi bổ phần huyết"
+    },
+    {
+      "key": "sai-ho",
+      "name": "Sài hồ",
+      "amount": "0,64g",
+      "use": "Đi cùng thăng ma để nâng khí"
+    },
+    {
+      "key": "tran-bi",
+      "name": "Trần bì",
+      "amount": "0,42g",
+      "use": "Giúp khí lưu thông, dễ tiêu"
+    },
+    {
+      "key": "cam-thao",
+      "name": "Cam thảo",
+      "amount": "0,21g",
+      "use": "Điều hòa các vị, tạo vị ngọt nhẹ"
+    },
+    {
+      "key": "dai-tao",
+      "name": "Đại táo",
+      "amount": "0,16g",
+      "use": "Bổ tỳ, dưỡng huyết"
+    },
+    {
+      "key": "sinh-khuong",
+      "name": "Sinh khương",
+      "amount": "0,16g",
+      "use": "Làm ấm bụng, dễ tiêu"
+    }
+  ],
+  "legal": {
+    "registration": "5016/2020/ĐKSP",
+    "adApproval": "2134/2020/XNQC-ATTP"
+  }
+}
