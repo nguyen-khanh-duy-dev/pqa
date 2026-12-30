@@ -94,10 +94,12 @@ const ld = ldJson({ ...organization, taxID: '0600829751' });
 </section>
 
 <section class="goi" id="tu-van" data-section="tu-van">
-<div><h2 style="color: #fff">Chưa biết chọn sản phẩm nào?</h2><p style="margin-top: 10px; font-size: 1.25rem">Để lại số điện thoại. Tư vấn viên PQA gọi lại, miễn phí.</p><p style="margin-top: 18px">Hoặc nhắn Zalo <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" style="color: #fff; font-weight: 700">{k.zaloDisplay}</a></p></div>
+<div><h2 style="color: #fff">Chưa biết chọn sản phẩm nào?</h2><p style="margin-top: 10px; font-size: 1.25rem">Để lại tên và số điện thoại. Tư vấn viên PQA gọi lại, miễn phí.</p><p style="margin-top: 18px">Hoặc nhắn Zalo <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" style="color: #fff; font-weight: 700">{k.zaloDisplay}</a></p></div>
 <div>
 <form data-lead-form data-source="trang-chu" data-lead-kind="callback" data-package="trang-chu-tu-van" data-clarity-mask="true" novalidate style="display: grid; gap: 14px">
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+<label for="tc-ten">Họ và tên<input id="tc-ten" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Nguyễn Văn A" required aria-describedby="tc-ten-e" /></label>
+<p class="loi" id="tc-ten-e" data-err="name" aria-live="polite"></p>
 <label for="tc-dt">Số điện thoại<input id="tc-dt" name="phone" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel" placeholder="09xx xxx xxx" required aria-describedby="tc-dt-e" /></label>
 <p class="loi" id="tc-dt-e" data-err="phone" aria-live="polite"></p>
 <label for="tc-sp">Sản phẩm quan tâm<select id="tc-sp" name="san_pham" data-chon-goi>{Object.entries(HOME.packages).map(([ma, ten]) => <option value={ma}>{ten}</option>)}</select></label>
