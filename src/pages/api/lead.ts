@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { createHash } from 'node:crypto';
-import { HS, SHOPS, TBA_MAX_QTY, oldPkg, vnd } from '../../types';
+import { HOME, HS, SHOPS, TBA_MAX_QTY, homeShop, oldPkg, vnd } from '../../types';
 
 export const prerender = false; // chạy server trên Vercel Function (region sin1 theo vercel.json)
 
@@ -29,7 +29,8 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   if (d.website) return json({ ok: true }); // honeypot
   const c = d.slug === HS.slug && d.kind !== 'callback' && d.package !== HS.product.id ? HS : undefined; // lead kiểu cũ của Hen Suyễn
-  const shop = !c && Object.hasOwn(SHOPS, String(d.slug)) ? SHOPS[d.slug] : undefined;
+  const shop = d.slug === HOME.slug && d.kind === 'callback' ? homeShop(d.package) // trang chủ: chỉ nhận yêu cầu gọi lại
+    : !c && Object.hasOwn(SHOPS, String(d.slug)) ? SHOPS[d.slug] : undefined;
   const tea = !!shop;
   const callback = tea && d.kind === 'callback';
   const askName = !callback || d.name !== undefined;
