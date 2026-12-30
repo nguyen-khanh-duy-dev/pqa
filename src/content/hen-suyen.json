@@ -131,33 +131,6 @@
       "Hỏi ý kiến bác sĩ"
     ]
   ],
-  "labTest": [
-    [
-      "Thể tích mỗi chai",
-      "250ml, lệch tối đa 7,5%",
-      "250ml"
-    ],
-    [
-      "Thử định tính 6 dược liệu",
-      "Có hạnh nhân, hoàng cầm, khoản đông hoa, tang bạch bì, hậu phác, cam thảo",
-      "Có đủ cả 6"
-    ],
-    [
-      "Vi sinh vật hiếu khí",
-      "Không quá 10.000 CFU/ml",
-      "Dưới 100 CFU/ml"
-    ],
-    [
-      "Nấm men, nấm mốc",
-      "Không quá 100 CFU/ml",
-      "Dưới 100 CFU/ml"
-    ],
-    [
-      "Coliform, E. coli, Cl. perfringens",
-      "Không quá 10 CFU/ml mỗi loại",
-      "Không phát hiện"
-    ]
-  ],
   "legal": {
     "registration": "2810/2018/ĐKSP",
     "adApproval": "00227/2019/ATTP-XNQC"

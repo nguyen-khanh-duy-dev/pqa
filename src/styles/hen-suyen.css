@@ -75,7 +75,6 @@
 .hsd .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .hsd .three p{margin-top:6px}
 .hsd .t.li td:last-child{font-weight:700}
-.hsd .kn td:last-child{white-space:nowrap}
 .hsd a[href^="tel"]{white-space:nowrap}
 .hsd .vid{position:relative;display:block;border-radius:10px;overflow:hidden}
 .hsd .vid img{width:100%}
@@ -177,13 +176,6 @@
 .hsd .vt th,.hsd .vt td{padding:0;border:0}
 .hsd .vt td:first-child{grid-row:1/3;width:auto}
 .hsd .vt tbody th{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;white-space:normal}
-.hsd .kn thead{display:none}
-.hsd .kn,.hsd .kn tbody,.hsd .kn tr,.hsd .kn td{display:block}
-.hsd .kn tr{padding:12px 0;border-bottom:1px solid #DDE3DE}
-.hsd .kn td{padding:0;border:0}
-.hsd .kn td:first-child{font-weight:700}
-.hsd .kn td:nth-child(2)::before{content:"Yêu cầu: "}
-.hsd .kn td:last-child::before{content:"Kết quả: ";font-weight:400}
 .hsd .buoc{grid-template-columns:minmax(0,1fr);gap:0}
 .hsd .buoc li{display:flex;gap:6px;padding:10px 0;border-top:1px solid #DDE3DE}
 .hsd .buoc b{margin-left:auto;white-space:nowrap}

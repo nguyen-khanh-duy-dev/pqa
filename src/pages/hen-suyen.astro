@@ -86,8 +86,7 @@ const tinNhan = [['tin-nhan-diep-van', 'chị Diệp Vân'], ['tin-nhan-huong', 
 
 <section class="s" id="giay-to" data-section="giay-to"><h2>Giấy tờ và kết quả kiểm nghiệm</h2><div class="two">
 <figure class="doc"><Image src={pic('xac-nhan-quang-cao')} alt="Giấy xác nhận nội dung quảng cáo số 00227/2019/ATTP-XNQC, Siro PQA dùng cho người hen suyễn ở dòng số 2" quality={90} loading="lazy" /><figcaption><b>Giấy xác nhận nội dung quảng cáo</b>Số {c.legal.adApproval}, Cục An toàn thực phẩm</figcaption></figure>
-<figure class="doc"><Image src={pic('phieu-kiem-nghiem')} alt="Phiếu kết quả thử nghiệm Siro PQA dùng cho người hen suyễn lô 080422, tám chỉ tiêu đều đạt" quality={90} loading="lazy" /><figcaption><b>Phiếu kiểm nghiệm lô 080422</b>Tháng 4/2022: 8 trên 8 chỉ tiêu đạt</figcaption></figure></div>
-<table class="t kn li" style="margin-top:26px"><thead><tr><th scope="col">Kiểm tra gì</th><th scope="col">Yêu cầu</th><th scope="col">Kết quả</th></tr></thead><tbody>{c.labTest.map((r) => <tr>{r.map((t) => <td>{t}</td>)}</tr>)}</tbody></table></section>
+<figure class="doc"><Image src={pic('phieu-kiem-nghiem')} alt="Phiếu kết quả thử nghiệm Siro PQA dùng cho người hen suyễn lô 080422, tám chỉ tiêu đều đạt" quality={90} loading="lazy" /><figcaption><b>Phiếu kiểm nghiệm lô 080422</b>Tháng 4/2022: 8 trên 8 chỉ tiêu đạt</figcaption></figure></div></section>
 
 <section class="s" id="cong-ty" data-section="cong-ty"><h2>Công ty Cổ phần Dược phẩm PQA</h2><div class="two">
 <figure class="anh"><Image src={img('nhuan-trang/tru-so-pqa.jpg')} alt="Cổng và tòa nhà Công ty Cổ phần Dược phẩm PQA" widths={[420, 840, 1200]} sizes="(max-width: 760px) calc(100vw - 36px), 440px" loading="lazy" /><figcaption>Trụ sở công ty tại Ninh Bình</figcaption></figure>
@@ -98,7 +97,7 @@ const tinNhan = [['tin-nhan-diep-van', 'chị Diệp Vân'], ['tin-nhan-huong', 
 <p class="note">Giải thưởng không phải là chứng nhận công dụng của sản phẩm.</p></section>
 
 <section class="s"><h2>Làm sao biết là hàng chính hãng?</h2><div class="two">
-<ol class="num"><li>Trên hộp có logo PQA, địa chỉ công ty và số tổng đài.</li><li>Có số công bố {c.legal.registration}, dung tích 250ml và hạn dùng.</li><li>Hộp còn nguyên, nắp chai chưa mở, nhãn không rách.</li><li>Còn nghi ngờ thì gọi tổng đài <a href="tel:18006845">1800 6845</a> để hỏi trước khi trả tiền.</li></ol>
+<ol class="num"><li>Trên hộp có logo PQA, địa chỉ công ty và số tổng đài.</li><li>Có số công bố {c.legal.registration}, dung tích 250ml và hạn dùng.</li><li>Hộp còn nguyên, nắp chai chưa mở, nhãn không rách.</li><li>Nếu cần xác minh, liên hệ tổng đài <a href="tel:18006845">1800 6845</a> để hỏi trước khi trả tiền.</li></ol>
 <div><h3>Bạn được xem hàng trước</h3><p style="margin-top:6px">Mở kiện, kiểm tra chai rồi mới trả tiền cho người giao. Hàng sai, chai nứt hoặc nhãn rách thì từ chối nhận và không phải trả tiền.</p></div></div></section>
 
 <section class="s" id="dat-hang" data-section="dat-hang"><div class="dat"><h2>Đặt {p.name}</h2><div class="two">

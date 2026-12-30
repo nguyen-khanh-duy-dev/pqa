@@ -134,38 +134,6 @@
       "Hỏi ý kiến bác sĩ"
     ]
   ],
-  "labTest": [
-    [
-      "Khối lượng mỗi gói",
-      "5g, lệch tối đa 7,5%",
-      "5,05–5,07g"
-    ],
-    [
-      "Thử định tính 5 dược liệu",
-      "Có huyền sâm, mạch môn, sinh địa, thảo quyết minh, mẫu đơn bì",
-      "Có đủ cả 5"
-    ],
-    [
-      "Vi sinh vật hiếu khí",
-      "Không quá 10.000 CFU/g",
-      "Dưới 100 CFU/g"
-    ],
-    [
-      "Nấm men, nấm mốc",
-      "Không quá 100 CFU/g",
-      "Dưới 100 CFU/g"
-    ],
-    [
-      "Coliform, E. coli, Cl. perfringens",
-      "Không quá 10 CFU/g mỗi loại",
-      "Không phát hiện"
-    ],
-    [
-      "Salmonella",
-      "Không được có",
-      "Không phát hiện"
-    ]
-  ],
   "legal": {
     "registration": "14/2018/ĐKSP",
     "adApproval": "01461/2019/ATTP-XNQC",
