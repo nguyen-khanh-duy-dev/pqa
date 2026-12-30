@@ -26,6 +26,23 @@ export const SHOPS: Record<string, Shop> = {
   [IK.slug]: { ...IK, contentName: IK.product.name, icon: '🌸 ' },
   [HS.slug]: { ...HS, contentName: HS.slug, icon: '🍃 ' },
 };
+/** Trang chủ (/): chỉ có ô "Gọi lại". Mã gửi về Sheet → tên trong ô chọn */
+export const HOME = {
+  slug: 'trang-chu',
+  packages: {
+    'trang-chu-tu-van': 'Chưa rõ, cần tư vấn',
+    'trang-chu-nhuan-trang': 'Cốm Nhuận Tràng PQA',
+    'trang-chu-hen-suyen': 'Siro PQA Dùng Cho Người Hen Suyễn',
+    'trang-chu-thu-can': 'PQA Thư Can Dưỡng Huyết',
+    'trang-chu-ich-khi': 'PQA Ích Khí Thăng Dương',
+    'trang-chu-tra-binh-an': 'Trà Bình An',
+  } as Record<string, string>,
+};
+/** Trang chủ dưới dạng Shop cho /api/lead. Mã lạ → "trang-chu-tu-van" */
+export const homeShop = (pkg: unknown): Shop => {
+  const id = Object.hasOwn(HOME.packages, String(pkg)) ? String(pkg) : 'trang-chu-tu-van';
+  return { slug: HOME.slug, callbackId: id, contentName: HOME.slug, icon: '', product: { id, name: `trang chủ: ${HOME.packages[id]}`, price: 0 } };
+};
 /** Chính sách đã có nội dung (body rỗng = chờ công ty: chưa tạo trang, chưa hiện liên kết) */
 export const tbaPolicies = TBA.policies.filter((p) => p.body.length > 0);
 

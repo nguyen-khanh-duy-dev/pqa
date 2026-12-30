@@ -11,6 +11,4 @@ export default defineConfig({
   compressHTML: true,
   image: { responsiveStyles: true },
   integrations: [sitemap({ filter: (page) => !page.includes('/cam-on') })],
-  // Tạm thời: chưa có trang chủ riêng nên / mở Trà Bình An. Dùng 302 để trình duyệt và Google không nhớ cứng.
-  redirects: { '/': { status: 302, destination: '/trabinhan/' } },
 });
