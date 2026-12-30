@@ -27,6 +27,8 @@ const ALLOW_IN = {
   // Thư Can Dưỡng Huyết: chỉ đúng các câu khuyên đi khám và tên cơ quan
   'thu-can-duong-huyet.astro': [
     'cục an toàn thực phẩm', 'hỏi bác sĩ kê đơn, không tự ngừng thuốc', 'hỏi bác sĩ trước khi', 'nên hỏi bác sĩ',
+    // Chủ dự án đồng ý giữ nguyên hai câu này (30/12/2026): chân trang và mô tả ảnh bìa video bấm huyệt
+    'hỏi bác sĩ trước.', 'bác sĩ hướng dẫn bấm huyệt trung phong khi bị run chân tay',
   ],
   'hen-suyen.json': ['"hotline":', '{hotline}'], // tên trường, không phải chữ hiện trên trang
 };

@@ -1,6 +1,7 @@
 {
   "slug": "thu-can-duong-huyet",
   "callbackId": "thu-can-duong-huyet-goi-lai",
+  "quoteId": "thu-can-duong-huyet-tu-van",
   "product": {
     "id": "thu-can-duong-huyet-250ml",
     "name": "PQA Thư Can Dưỡng Huyết 250ml",
@@ -8,8 +9,96 @@
     "currency": "VND"
   },
   "packs": [
-    { "n": 1, "days": "gần 3 ngày" },
-    { "n": 2, "days": "5–6 ngày" },
-    { "n": 3, "days": "8 ngày" }
-  ]
+    {
+      "n": 1,
+      "days": "gần 3 ngày"
+    },
+    {
+      "n": 2,
+      "days": "5–6 ngày"
+    },
+    {
+      "n": 3,
+      "days": "8 ngày"
+    }
+  ],
+  "unit": "chai",
+  "herbs": [
+    {
+      "key": "thuc-dia",
+      "name": "Thục địa",
+      "amount": "18,75g",
+      "use": "Bồi bổ phần huyết, là vị chính của công thức"
+    },
+    {
+      "key": "tang-tham",
+      "name": "Tang thầm",
+      "amount": "18,75g",
+      "use": "Bồi bổ âm huyết, giúp người bớt khô"
+    },
+    {
+      "key": "son-thu-du",
+      "name": "Sơn thù du",
+      "amount": "18,75g",
+      "use": "Bồi bổ can thận, giúp giữ gìn sức lực"
+    },
+    {
+      "key": "ba-kich-thien",
+      "name": "Ba kích thiên",
+      "amount": "18,75g",
+      "use": "Bồi bổ thận, giúp gân cốt cứng cáp hơn"
+    },
+    {
+      "key": "nhuc-thung-dung",
+      "name": "Nhục thung dung",
+      "amount": "18,75g",
+      "use": "Bồi bổ thận, thêm tinh huyết để nuôi gân"
+    },
+    {
+      "key": "nhuc-que",
+      "name": "Nhục quế",
+      "amount": "18,75g",
+      "use": "Làm ấm người, giúp huyết mạch lưu thông"
+    },
+    {
+      "key": "thach-hoc",
+      "name": "Thạch hộc",
+      "amount": "18,75g",
+      "use": "Dưỡng âm, giúp bớt khô miệng, háo khát"
+    },
+    {
+      "key": "mach-mon-dong",
+      "name": "Mạch môn đông",
+      "amount": "18,75g",
+      "use": "Bổ sung tân dịch, làm dịu khô nóng"
+    },
+    {
+      "key": "ngu-vi-tu",
+      "name": "Ngũ vị tử",
+      "amount": "18,75g",
+      "use": "Giúp giữ khí và tân dịch, bớt mệt"
+    },
+    {
+      "key": "vien-chi",
+      "name": "Viễn chí",
+      "amount": "18,75g",
+      "use": "Dưỡng tâm, giúp tinh thần thư thái"
+    },
+    {
+      "key": "bach-phuc-linh",
+      "name": "Bạch phục linh",
+      "amount": "18,75g",
+      "use": "Giúp tỳ vị khỏe, ăn uống dễ tiêu"
+    },
+    {
+      "key": "dai-hoi",
+      "name": "Đại hồi",
+      "amount": "6,25g",
+      "use": "Làm ấm bụng, giúp dễ tiêu"
+    }
+  ],
+  "legal": {
+    "registration": "8083/2020/ĐKSP",
+    "adApproval": "2949/2020/XNQC-ATTP"
+  }
 }
