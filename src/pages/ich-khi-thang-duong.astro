@@ -1,0 +1,162 @@
+---
+// Nội dung theo PQA-ich-khi-thang-duong.md. KHÔNG tự thêm: câu hỏi thường gặp, bảng kiểm nghiệm, câu nói về hiệu quả.
+// Giá, mã sản phẩm, số hộp, dược liệu: src/content/ich-khi-thang-duong.json (/api/lead cũng lấy giá từ đó).
+import '../styles/ich-khi.css';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HopDatHang from '../components/nt/HopDatHang.astro';
+import Icon from '../components/nt/Icon.astro';
+import Packs from '../components/nt/Packs.astro';
+import TuVan from '../components/nt/TuVan.astro';
+import Video from '../components/nt/Video.astro';
+import LeadError from '../components/tba/LeadError.astro';
+import { hasImg, img } from '../images';
+import { ORG_ID, ldJson, organization } from '../ld';
+import { IK as c, NT, vnd } from '../types';
+// false: bỏ hẳn phần "Khách hàng chia sẻ" và link menu "Khách hàng" khỏi HTML.
+// Chưa được công ty duyệt (mục 8 trong file yêu cầu) thì đổi thành false trước khi chạy quảng cáo.
+const HIEN_CHIA_SE = true;
+const p = c.product;
+const k = NT.contact; // số gọi, Zalo dùng chung các trang
+const ten = p.name;
+const url = new URL(`/${c.slug}/`, Astro.site).href;
+// Cam thảo dùng lại ảnh của trang Hen Suyễn
+const pic = (f: string) => img([`ich-khi-thang-duong/${f}.jpg`, `hen-suyen/${f}.jpg`].find(hasImg) ?? `ich-khi-thang-duong/${f}.jpg`);
+const og = pic('hop-va-ong').src;
+const boAnh = [['hop-va-ong', 'Hộp 10 ống và vỉ 5 ống'], ['ong-10ml', 'Ống 10ml'], ['xac-nhan-quang-cao-1', 'Giấy xác nhận quảng cáo, trang 1'], ['xac-nhan-quang-cao-2', 'Giấy xác nhận quảng cáo, trang 2']];
+const tinNhan = [['tin-nhan-chi-giang', 'chị Giang'], ['tin-nhan-chi-linh', 'chị Linh'], ['tin-nhan-chi-angel', 'chị Angel']];
+
+// Không thêm review, aggregateRating; không dùng loại Drug, DietarySupplement
+const ld = ldJson({
+  '@context': 'https://schema.org', '@type': 'Product',
+  name: 'PQA Ích Khí Thăng Dương, hộp 10 ống × 10ml', sku: p.id,
+  description: 'Thực phẩm bảo vệ sức khỏe dạng nước, 10 vị dược liệu, không có đường kính, hộp 10 ống × 10ml.',
+  image: [new URL(og, Astro.site).href], brand: { '@type': 'Brand', name: 'PQA' },
+  offers: {
+    '@type': 'Offer', url, price: String(p.price), priceCurrency: p.currency,
+    availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', seller: { '@id': ORG_ID },
+  },
+}, organization);
+---
+<Base
+  title="PQA Ích Khí Thăng Dương – Chính hãng Dược phẩm PQA"
+  description="Thực phẩm bảo vệ sức khỏe PQA Ích Khí Thăng Dương, hỗ trợ giảm các triệu chứng sa tử cung. Hộp 10 ống × 10ml, giá 234.000đ. Xem hàng trước, trả tiền khi nhận."
+  ogImage={og}
+  theme="nt" themeColor="#0B6B3A" slug={c.slug} contentName={p.name}
+>
+<script is:inline slot="head" type="application/ld+json" set:html={ld} />
+<div class="ikd" id="top">
+<header class="hd"><div class="w"><a href="#top"><Image src={img('nhuan-trang/logo-pqa.png')} alt="Dược phẩm PQA, Tinh hoa đất trời" width={264} loading="eager" /></a>
+<p><b>Công ty Cổ phần Dược phẩm PQA</b><span>Thành lập năm 2011, tự sản xuất và kiểm nghiệm tại Ninh Bình</span></p>
+<a class="tel" href="tel:0367352792" data-contact="call"><Icon name="phone" />0367 352 792</a></div></header>
+<nav class="nav" aria-label="Các phần của trang"><div class="w"><a href="#thanh-phan">Thành phần</a><a href="#cach-dung">Cách dùng</a>{HIEN_CHIA_SE && <a href="#phan-hoi">Khách hàng</a>}<a href="#san-xuat">Sản xuất</a><a href="#giay-to">Giấy tờ</a><a href="#cong-ty">Công ty</a></div></nav>
+
+<div class="w lay"><main>
+<section class="buy" id="mua" data-section="hero" data-price={p.price} data-product={c.slug}>
+<div data-bo-anh><div class="big">{boAnh.map(([f, t], i) => <Image src={pic(f)} alt={t} quality={90} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? undefined : 'high'} hidden={i > 0} />)}</div>
+<div class="ths">{boAnh.map(([f, t], i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-label={t}><Image src={pic(f)} alt="" width={200} loading={i ? 'lazy' : 'eager'} /></button>)}</div>
+<p class="cap" aria-live="polite">{boAnh[0][1]}</p></div>
+<div class="info">
+<h1>{ten}</h1>
+<p class="gia"><span data-total>{vnd(p.price)}</span> <small><span data-qty>1</span> hộp</small></p>
+<p>Hỗ trợ giảm các triệu chứng sa tử cung.</p>
+<ul class="fact"><li><b>Quy cách:</b> hộp 10 ống × 10ml</li><li><b>Đường kính:</b> không có</li><li><b>Dùng cho:</b> phụ nữ bị sa tử cung</li><li><b>Số công bố:</b> {c.legal.registration}</li></ul>
+<Packs name="goi" legend="Chọn số hộp" shop={c} unit={c.unit} />
+<a class="btn" href="#dat-hang">Đặt hàng</a>
+<ul class="tick"><li>Miễn phí giao hàng tận nơi</li><li>Xem hàng trước, trả tiền khi nhận</li></ul>
+<div><form class="back" data-lead-form data-source="goi-lai" data-lead-kind="callback" data-package={c.callbackId} data-clarity-mask="true" novalidate>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+<label for="goi-lai">Để lại số điện thoại. Tư vấn miễn phí</label>
+<input id="goi-lai" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="16" placeholder="Số điện thoại" required aria-describedby="goi-lai-e" />
+<button class="btn x" type="submit">Gọi lại</button>
+<p class="e" id="goi-lai-e" data-err="phone" aria-live="polite"></p>
+<LeadError />
+</form>
+<p class="done" data-lead-ok role="status" tabindex="-1" hidden>Đã nhận số của bạn. Tư vấn viên PQA sẽ gọi lại.</p></div>
+</div></section>
+
+<ul class="why" data-section="cam-ket"><li><b>Từ năm 2011</b><span>Công ty có nhà máy riêng tại Ninh Bình</span></li><li><b>10 dược liệu</b><span>Ghi rõ lượng từng vị trong mỗi ống</span></li><li><b>3 lần kiểm tra</b><span>Từ dược liệu đến khi đóng hộp</span></li><li><b>Có giấy xác nhận</b><span>Của Cục An toàn thực phẩm</span></li></ul>
+<section class="s" id="thanh-phan" data-section="thanh-phan"><h2>Thành phần trong một ống 10ml</h2>
+<p>Mỗi ống có 5g cao lỏng từ 10 vị. Công thức theo bài cổ phương Bổ Trung Ích Khí Thang.</p>
+<table class="t vt" style="margin-top:20px"><thead><tr><th scope="col" colspan="2">Dược liệu</th><th scope="col">Công dụng theo Đông y</th></tr></thead><tbody>
+{c.herbs.map((h) => <tr><td><Image src={pic(h.key)} alt={`Dược liệu ${h.name.toLowerCase()}`} width={192} loading="lazy" /></td><th scope="row">{h.name}<span>{h.amount}</span></th><td>{h.use}</td></tr>)}
+</tbody></table>
+</section>
+
+<section class="s" id="video-sa-tu-cung" data-section="video-sa-tu-cung"><h2>Tìm hiểu về sa tử cung</h2>
+<Video id="vzydLdB17kk" dir="ich-khi-thang-duong" pic="video-sa-tu-cung" label="Tìm hiểu về sa tử cung, Sức khỏe 365, ANTV" alt="Chương trình Sức khỏe 365 của ANTV về sa tử cung" /></section>
+
+<section class="s"><h2>Mười vị phối hợp thế nào?</h2><div class="three">
+<div><h3>Bổ khí</h3><p>Hoàng kỳ, đẳng sâm và cam thảo bồi bổ trung khí, giúp người có sức.</p></div>
+<div><h3>Thăng dương</h3><p>Đông y cho rằng khí hư thì tạng phủ dễ sa xuống. Thăng ma và sài hồ giúp nâng khí đi lên.</p></div>
+<div><h3>Kiện tỳ, dưỡng huyết</h3><p>Năm vị còn lại giúp ăn uống dễ tiêu và bồi bổ phần huyết.</p></div></div>
+</section>
+
+<section class="s"><h2>Khi nào nên nghĩ đến sa tử cung?</h2><div class="two">
+<ul class="tick"><li>Nặng, tức ở bụng dưới khi đứng lâu</li><li>Thấy vướng, cộm ở cửa mình</li><li>Tiểu nhiều lần, són tiểu khi ho, hắt hơi</li><li>Đau mỏi lưng khi xách đồ nặng</li></ul>
+<div><h3>Nên làm song song mỗi ngày</h3><p style="margin-top:6px">Khám phụ khoa để biết mức độ sa và cách xử lý phù hợp. Tập cơ sàn chậu, tránh bê vác nặng, tránh ngồi xổm lâu, phòng táo bón. Nếu khối sa ra ngoài, chảy máu hoặc bí tiểu thì đi khám ngay.</p></div></div></section>
+
+<section class="s" id="cach-dung" data-section="cach-dung"><h2>Cách dùng</h2><div class="two">
+<div><p>Uống <b>3 lần mỗi ngày, mỗi lần 2–3 ống</b>. Lắc đều ống trước khi uống. Có cặn lắng là cao thảo dược, uống hết cả phần này.</p><p style="margin-top:12px">Sản phẩm không có đường kính.</p><p style="margin-top:12px">Mỗi ngày uống 6–9 ống, nên một hộp 10 ống dùng được hơn 1 ngày.</p></div>
+<table class="t li"><tbody><tr><td>Mỗi lần</td><td>2 đến 3 ống (20–30ml)</td></tr><tr><td>Mỗi ngày</td><td>3 lần</td></tr><tr><td>Mỗi đợt</td><td>3 tháng, nên dùng 2–3 đợt</td></tr><tr><td>Trẻ dưới 12 tuổi, phụ nữ có thai</td><td>Không dùng</td></tr></tbody></table></div></section>
+
+{HIEN_CHIA_SE && <section class="s" id="phan-hoi" data-section="phan-hoi"><h2>Khách hàng chia sẻ</h2>
+<figure class="vf"><Video id="lCjBkag1cFk" dir="ich-khi-thang-duong" pic="video-co-thuong" label="Chia sẻ của cô Thương, Nam Định" /><figcaption class="vt2">Chia sẻ của cô Thương, Nam Định</figcaption></figure>
+{tinNhan.map(([f, t]) => <figure class="tn">{['', '-dt'].map((d) => <Image class={d ? 'tn-d' : 'tn-n'} src={pic(f + d)} alt={`Tin nhắn của ${t} gửi PQA`} quality={88} loading="lazy" />)}</figure>)}
+<p class="note">Cảm nhận cá nhân của khách hàng</p></section>}
+
+<section class="s" id="san-xuat" data-section="san-xuat"><h2>Ích Khí Thăng Dương được sản xuất thế nào?</h2>
+<Video id="fR9NFzeTdTU" dir="hen-suyen" pic="video-san-xuat" label="Quy trình sản xuất PQA Ích Khí Thăng Dương" alt="Nhân viên vận hành nồi chiết xuất dược liệu trong xưởng của Dược phẩm PQA" big={false} />
+<ol class="buoc"><li>Chọn dược liệu <b>Kiểm tra lần 1</b></li><li>Chiết xuất, cô dịch</li><li>Ly tâm, pha chế <b>Kiểm tra lần 2</b></li><li>Đóng ống, đóng hộp <b>Kiểm tra lần 3</b></li><li>Lưu kho, giao hàng</li></ol></section>
+
+<section class="s" id="giay-to" data-section="giay-to"><h2>Giấy tờ sản phẩm</h2><div class="two">
+<figure class="doc"><Image src={pic('xac-nhan-quang-cao-1')} alt="Giấy xác nhận nội dung quảng cáo số 2134/2020/XNQC-ATTP, PQA Ích Khí Thăng Dương ở dòng số 2" quality={90} loading="lazy" /><figcaption><b>Giấy xác nhận nội dung quảng cáo</b>Số {c.legal.adApproval}, Cục An toàn thực phẩm</figcaption></figure>
+<figure class="doc"><Image src={pic('xac-nhan-quang-cao-2')} alt="Trang 2 của giấy xác nhận nội dung quảng cáo, có chữ ký và dấu của Cục An toàn thực phẩm" quality={90} loading="lazy" /><figcaption><b>Trang 2, có dấu và chữ ký</b>Cấp ngày 09/07/2020</figcaption></figure></div></section>
+
+<section class="s" id="cong-ty" data-section="cong-ty"><h2>Công ty Cổ phần Dược phẩm PQA</h2><div class="two">
+<figure class="anh"><Image src={img('nhuan-trang/tru-so-pqa.jpg')} alt="Cổng và tòa nhà Công ty Cổ phần Dược phẩm PQA" widths={[420, 840, 1200]} sizes="(max-width: 760px) calc(100vw - 36px), 440px" loading="lazy" /><figcaption>Trụ sở công ty tại Ninh Bình</figcaption></figure>
+<ul class="ct"><li><b>Mã số thuế</b><span>0600829751, hoạt động từ ngày 04/10/2011</span></li><li><b>Địa chỉ</b><span>Thửa 99, đường 10, P. Trường Thi, Ninh Bình</span></li><li><b>Tổng đài công ty</b><span><a href="tel:18006845">1800 6845</a></span></li><li><b>Trang chính thức</b><span><a href="https://pqa.com.vn/" target="_blank" rel="noopener">pqa.com.vn</a></span></li><li><b>Quy mô</b><span>Hơn 160 sản phẩm, có mặt tại hơn 4.900 nhà thuốc (số liệu trên pqa.com.vn)</span></li></ul></div>
+<h3 style="margin: 30px 0 14px">Giải thưởng của công ty</h3><div class="two">
+<figure class="doc giai"><Image src={img('nhuan-trang/giai-top-20-2022.jpg')} alt="Chứng nhận Top 20 Sản phẩm chất lượng vàng vì quyền lợi người tiêu dùng năm 2022" loading="lazy" /><figcaption><b>Top 20 Sản phẩm chất lượng vàng 2022</b>Chương trình Hàng Việt tốt vì quyền lợi người tiêu dùng</figcaption></figure>
+<figure class="doc giai"><Image src={img('nhuan-trang/giai-cong-hien-2020.jpg')} alt="Kỷ niệm chương Giải thưởng Cống hiến 2020 trao cho Công ty Cổ phần Dược phẩm PQA" loading="lazy" /><figcaption><b>Giải thưởng Cống hiến 2020</b>Chương trình Tự hào Việt Nam, Y dược học Việt Nam vì sức khỏe cộng đồng</figcaption></figure></div>
+<p class="note">Giải trao cho công ty, không phải riêng Ích Khí Thăng Dương.</p></section>
+
+<section class="s"><h2>Làm sao biết là hàng chính hãng?</h2><div class="two">
+<ol class="num"><li>Trên hộp có logo PQA, địa chỉ công ty và số tổng đài.</li><li>Có số công bố {c.legal.registration}, quy cách 10 ống × 10ml và hạn dùng.</li><li>Hộp màu đỏ, ghi "PQA Ích Khí Thăng Dương" và "Sa Tử Cung". Ống còn nguyên, chưa bẻ nắp.</li><li>Nếu cần xác minh, liên hệ tổng đài <a href="tel:18006845">1800 6845</a> để hỏi trước khi trả tiền.</li></ol>
+<div><h3>Bạn được xem hàng trước</h3><p style="margin-top:6px">Mở kiện, kiểm tra hộp rồi mới trả tiền cho người giao. Hàng sai, ống vỡ hoặc hộp rách thì từ chối nhận và không phải trả tiền.</p></div></div></section>
+
+<section class="s" id="dat-hang" data-section="dat-hang"><div class="dat"><h2>Đặt {ten}</h2><div class="two">
+<div><Packs name="goi-nhanh" legend="Chọn số hộp" shop={c} unit={c.unit} /><ul class="tick" style="margin-top:18px"><li>Tư vấn viên gọi xác nhận đơn</li><li>Miễn phí giao hàng tận nơi</li><li>Xem hàng trước, trả tiền khi nhận</li></ul></div>
+<div><div>
+<form class="o" data-lead-form data-source="tu-van" data-order={p.id} data-price={p.price} data-clarity-mask="true" novalidate>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
+<input type="hidden" name="quantity" value="1" data-qty-input />
+<div class="f"><label for="ho-ten">Họ và tên<input id="ho-ten" name="name" type="text" maxlength="60" autocomplete="name" placeholder="Nguyễn Văn A" required aria-describedby="ho-ten-e" /></label>
+<p class="e" id="ho-ten-e" data-err="name" aria-live="polite"></p></div>
+<div class="f"><label for="dien-thoai">Số điện thoại<input id="dien-thoai" name="phone" type="tel" maxlength="16" inputmode="numeric" autocomplete="tel" placeholder="09xx xxx xxx" required aria-describedby="dien-thoai-e" /></label>
+<p class="e" id="dien-thoai-e" data-err="phone" aria-live="polite"></p></div>
+<div class="f"><label for="dia-chi">Địa chỉ nhận hàng<input id="dia-chi" name="address" type="text" maxlength="200" autocomplete="street-address" placeholder="Số nhà, xã/phường, tỉnh/thành" required aria-describedby="dia-chi-e" /></label>
+<p class="e" id="dia-chi-e" data-err="address" aria-live="polite"></p></div>
+<p class="sum"><span><span data-qty>1</span> hộp, đã gồm phí giao</span><b data-total>{vnd(p.price)}</b></p>
+<LeadError />
+<button class="btn" type="submit">Đặt hàng, trả tiền khi nhận</button>
+</form>
+<p class="done" data-lead-ok role="status" tabindex="-1" hidden>Cảm ơn bạn đã đặt hàng. Tư vấn viên PQA sẽ gọi để xác nhận đơn.</p></div></div></div></div></section>
+
+</main>
+<TuVan quoteId={c.quoteId} unit={c.unit} />
+</div>
+
+<footer class="ft" data-section="footer"><div class="w two">
+  <div><b>Công ty Cổ phần Dược phẩm PQA</b><br />Thửa 99, đường 10, P. Trường Thi, Ninh Bình<br />Mã số thuế 0600829751<br />Tư vấn: <a href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a>, Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zaloDisplay}</a></div>
+  <p><b>Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</b><br />Không dùng cho phụ nữ có thai, trẻ dưới 12 tuổi, người mẫn cảm với thành phần. Đang uống thuốc hoặc có bệnh nền: hỏi bác sĩ trước.<br />Số công bố {c.legal.registration}. Xác nhận quảng cáo {c.legal.adApproval}.</p>
+</div></footer>
+<nav class="goc" aria-label="Gọi và nhắn Zalo"><a href={`tel:${k.phone}`} data-contact="call" aria-label={`Gọi ${k.phoneDisplay}`}><Icon name="phone" /></a><a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><Icon name="zalo" /></a></nav>
+<nav class="bar" aria-label="Liên hệ nhanh"><a href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />Gọi</a><a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><Icon name="zalo" /></a><a class="m" href="#dat-hang"><span>Đặt hàng</span></a></nav>
+<HopDatHang shop={c} unit={c.unit} />
+</div>
+</Base>
+<script>
+  import '../scripts/tba';
+  import '../scripts/anh-video';
+</script>
