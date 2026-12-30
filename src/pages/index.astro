@@ -125,14 +125,6 @@ const ld = ldJson({ ...organization, taxID: '0600829751' });
   chon?.addEventListener('change', doiMa);
   addEventListener('pageshow', doiMa);
   doiMa();
-
-  // Giữ nguồn quảng cáo khi khách bấm sang trang sản phẩm
-  const giu = [...new URLSearchParams(location.search)].filter(([key]) => /^utm_|^(gclid|gbraid|wbraid|fbclid)$/.test(key));
-  if (giu.length) document.querySelectorAll<HTMLAnchorElement>('#top a[href^="/"]').forEach((a) => {
-    const u = new URL(a.href);
-    giu.forEach(([key, v]) => u.searchParams.set(key, v));
-    a.href = u.pathname + u.search + u.hash;
-  });
 </script>
 <style is:global>
 /* Gỡ các luật chung trong global.css */

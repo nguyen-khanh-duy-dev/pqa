@@ -50,6 +50,14 @@ const bar = document.querySelector('.bar');
 const order = document.getElementById('dat-hang');
 if (bar && order) new IntersectionObserver((es) => bar.classList.toggle('off', es.at(-1)!.isIntersecting)).observe(order);
 
+// ---- Giữ nguồn quảng cáo khi khách bấm qua lại giữa trang chủ và trang sản phẩm ----
+const giu = [...new URLSearchParams(location.search)].filter(([key]) => /^utm_|^(gclid|gbraid|wbraid|fbclid)$/.test(key));
+if (giu.length) document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]:not([href^="/_astro/"])').forEach((a) => {
+  const u = new URL(a.href);
+  giu.forEach(([key, v]) => u.searchParams.set(key, v));
+  a.href = u.pathname + u.search + u.hash;
+});
+
 // ---- Hai form ----
 const utm = readUtm(['gclid']);
 
