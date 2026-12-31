@@ -8,7 +8,7 @@
     "id": "nhuan-trang-hop-25",
     "name": "Cốm Nhuận Tràng PQA",
     "variant": "Hộp 25 gói × 5g",
-    "price": 176000,
+    "price": 179000,
     "currency": "VND"
   },
   "callbackId": "nhuan-trang-goi-lai",
@@ -111,28 +111,6 @@
     "Phân khô cứng, vón cục",
     "Phải rặn nhiều, ngồi lâu",
     "Đi xong vẫn thấy chưa hết"
-  ],
-  "dose": [
-    [
-      "Người lớn",
-      "2–3 gói"
-    ],
-    [
-      "Trên 12 tuổi",
-      "1–2 gói"
-    ],
-    [
-      "6–12 tuổi",
-      "1 gói"
-    ],
-    [
-      "2–5 tuổi",
-      "1/2 gói"
-    ],
-    [
-      "Dưới 2 tuổi",
-      "Hỏi ý kiến bác sĩ"
-    ]
   ],
   "legal": {
     "registration": "14/2018/ĐKSP",

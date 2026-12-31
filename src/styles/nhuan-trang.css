@@ -248,3 +248,6 @@ html:has(dialog.sheet[open]){overflow:hidden}
 .ntd .tp-anh img{border-radius:0}
 .ntd .tp-anh figcaption{display:block;margin-top:8px;text-align:center;font-size:1.0625rem}
 }
+.ntd .cdl{margin:14px 0 0;padding:0 0 0 22px;list-style:disc}
+.ntd .cdl li{margin-top:8px}
+.ntd .cdl li::marker{color:#0A6B34}

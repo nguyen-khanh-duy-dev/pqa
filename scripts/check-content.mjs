@@ -23,7 +23,9 @@ const ALLOW_IN = {
   'trabinhan.json': ['mẹ chị nói uống ngon lắm mà thấy khoẻ nữa đó em'],
   // Cốm Nhuận Tràng: chỉ cho đúng các câu khuyên khách đi hỏi bác sĩ và tên cơ quan
   'nhuan-trang.json': ['hỏi bác sĩ đang điều trị', 'hỏi bác sĩ'],
-  'nt/nhuan-trang.astro': ['hỏi bác sĩ, đừng tự ngừng thuốc', 'cục an toàn thực phẩm'],
+  'nt/nhuan-trang.astro': ['hỏi bác sĩ, đừng tự ngừng thuốc', 'cục an toàn thực phẩm',
+    // Chủ dự án yêu cầu giữ nguyên câu này trong Cách dùng (31/12/2026)
+    'nếu uống chưa đủ 3 tháng mà đã hết táo bón thì vẫn nên uống đủ 3 tháng để không bị táo bón trở lại'],
   // Thư Can Dưỡng Huyết: chỉ đúng các câu khuyên đi khám và tên cơ quan
   'thu-can-duong-huyet.astro': [
     'cục an toàn thực phẩm', 'hỏi bác sĩ kê đơn, không tự ngừng thuốc', 'hỏi bác sĩ trước khi', 'nên hỏi bác sĩ',

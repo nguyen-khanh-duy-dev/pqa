@@ -5,7 +5,7 @@
   "product": {
     "id": "ich-khi-thang-duong-hop",
     "name": "PQA Ích Khí Thăng Dương",
-    "price": 234000,
+    "price": 238000,
     "currency": "VND"
   },
   "unit": "hộp",
@@ -16,11 +16,11 @@
     },
     {
       "n": 3,
-      "days": "3–5 ngày"
+      "days": "hơn 3 ngày"
     },
     {
       "n": 5,
-      "days": "5–8 ngày"
+      "days": "hơn 5 ngày"
     }
   ],
   "herbs": [
