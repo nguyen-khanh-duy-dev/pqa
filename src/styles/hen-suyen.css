@@ -66,10 +66,6 @@
 .hsd .t{width:100%;border-collapse:collapse}
 .hsd .t th,.hsd .t td{padding:12px 14px 12px 0;text-align:left;vertical-align:middle;border-bottom:1px solid #DDE3DE;line-height:1.45}
 .hsd .t thead th{padding:0 14px 8px 0;font-size:1.0625rem;color:#4C5A52;font-weight:600}
-.hsd .vt tbody th{font-size:1.1875rem;font-weight:700;white-space:nowrap}
-.hsd .vt th span{display:block;font-weight:700;color:#C8141B}
-.hsd .vt img{width:96px;height:72px;object-fit:contain}
-.hsd .vt td:first-child{width:112px}
 .hsd .note{margin-top:14px;font-size:1.0625rem;color:#4C5A52}
 .hsd .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:start}
 .hsd .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -170,12 +166,6 @@
 .hsd .why b{font-size:1.125rem}
 .hsd .s{padding-top:38px}
 .hsd h2{font-size:1.5rem;margin-bottom:16px}
-.hsd .vt thead{display:none}
-.hsd .vt,.hsd .vt tbody{display:block}
-.hsd .vt tr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 14px;padding:14px 0;border-bottom:1px solid #DDE3DE}
-.hsd .vt th,.hsd .vt td{padding:0;border:0}
-.hsd .vt td:first-child{grid-row:1/3;width:auto}
-.hsd .vt tbody th{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;white-space:normal}
 .hsd .buoc{grid-template-columns:minmax(0,1fr);gap:0}
 .hsd .buoc li{display:flex;gap:6px;padding:10px 0;border-top:1px solid #DDE3DE}
 .hsd .buoc b{margin-left:auto;white-space:nowrap}
@@ -263,3 +253,12 @@ html:has(dialog.sheet[open]){overflow:hidden}
 }
 /* Ô xác nhận: .o label:not(.pack) ở trên ghi đè khoảng cách */
 .hsd .o label.ck{gap:10px}
+.hsd .tp-anh{margin:20px 0 0}
+.hsd .tp-anh img{width:100%;height:auto;border-radius:10px}
+.hsd .tp-anh figcaption{display:none}
+.hsd .tp-luong{margin-top:16px}
+@media (max-width:760px){
+.hsd .tp-anh{margin:16px -18px 0}
+.hsd .tp-anh img{border-radius:0}
+.hsd .tp-anh figcaption{display:block;margin-top:8px;text-align:center;font-size:1.0625rem}
+}

@@ -78,9 +78,8 @@ const ld = ldJson({
 <ul class="why" data-section="cam-ket"><li><b>Thành lập năm 2011</b><span>Công ty hiện có nhà máy riêng tại Ninh Bình</span></li><li><b>10 dược liệu</b><span>Ghi rõ lượng từng vị trong mỗi ống</span></li><li><b>3 lần kiểm tra</b><span>Từ dược liệu đến khi đóng hộp</span></li><li><b>Có giấy xác nhận</b><span>Của Cục An toàn thực phẩm</span></li></ul>
 <section class="s" id="thanh-phan" data-section="thanh-phan"><h2>Thành phần trong một ống 10ml</h2>
 <p>Mỗi ống có 5g cao lỏng từ 10 vị. Công thức theo bài cổ phương Bổ Trung Ích Khí Thang.</p>
-<table class="t vt" style="margin-top:20px"><thead><tr><th scope="col" colspan="2">Dược liệu</th><th scope="col">Công dụng theo Đông y</th></tr></thead><tbody>
-{c.herbs.map((h) => <tr><td><Image src={pic(h.key)} alt={`Dược liệu ${h.name.toLowerCase()}`} width={192} loading="lazy" /></td><th scope="row">{h.name}<span>{h.amount}</span></th><td>{h.use}</td></tr>)}
-</tbody></table>
+<figure class="tp-anh"><a href={img('ich-khi-thang-duong/bai-thuoc-ich-khi.jpg').src} target="_blank" rel="noopener"><Image src={img('ich-khi-thang-duong/bai-thuoc-ich-khi.jpg')} alt="Bảng 10 dược liệu của PQA Ích Khí Thăng Dương. Nhóm Quân: thăng ma. Nhóm Thần: sài hồ, bạch truật, đẳng sâm, đương quy. Nhóm Tá: hoàng kỳ, trần bì, sinh khương, đại táo. Nhóm Sứ: cam thảo." quality={92} loading="lazy" /></a><figcaption>Bấm vào ảnh để phóng to</figcaption></figure>
+<p class="tp-luong"><b>Lượng dược liệu trong một ống:</b> Thăng ma 0,85g; bạch truật, đẳng sâm, đương quy, hoàng kỳ, sài hồ mỗi vị 0,64g; trần bì 0,42g; cam thảo 0,21g; đại táo 0,16g; sinh khương 0,16g.</p>
 </section>
 
 <section class="s" id="video-sa-tu-cung" data-section="video-sa-tu-cung"><h2>Tìm hiểu về sa tử cung</h2>

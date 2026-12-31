@@ -82,9 +82,8 @@ const ld = ldJson({
 
       <section class="s" id="thanh-phan" data-section="thanh-phan"><h2>Thành phần trong một gói 5g</h2>
         <p>Tổng cộng {tong} cao từ 9 dược liệu. Công thức đi từ bài Lục vị địa hoàng, PQA thêm huyền sâm, mạch môn và thảo quyết minh.</p>
-        <table class="t vt" style="margin-top:20px"><thead><tr><th scope="col" colspan="2">Dược liệu</th><th scope="col">Công dụng theo Đông y</th></tr></thead><tbody>
-          {c.herbs.map((h) => <tr><td><Image src={pic(h.key)} alt={`Dược liệu ${h.name.toLowerCase()}`} width={192} loading="lazy" /></td><th scope="row">{h.name}<span>{h.mg}mg</span></th><td>{h.use}</td></tr>)}
-        </tbody></table>
+<figure class="tp-anh"><a href={img('nhuan-trang/bai-luc-vi.jpg').src} target="_blank" rel="noopener"><Image src={img('nhuan-trang/bai-luc-vi.jpg')} alt="Bảng 9 dược liệu theo bài Lục vị. Nhóm Quân: sinh địa. Nhóm Thần: huyền sâm, mạch môn, thảo quyết minh, hoài sơn, sơn thù. Nhóm Tá: bạch linh, mẫu đơn bì, trạch tả." quality={92} loading="lazy" /></a><figcaption>Bấm vào ảnh để phóng to</figcaption></figure>
+<p class="tp-luong"><b>Lượng dược liệu trong một gói:</b> Huyền sâm 420mg, mạch môn 420mg, sinh địa 420mg, thảo quyết minh 350mg, hoài sơn 210mg, sơn thù 210mg, bạch linh 170mg, mẫu đơn bì 160mg, trạch tả 160mg.</p>
       </section>
 
       {HIEN_CHIA_SE && <section class="s" id="video-tao-bon" data-section="video-tao-bon"><h2>Chia sẻ về bệnh táo bón</h2>
