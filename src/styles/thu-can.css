@@ -66,10 +66,6 @@
 .tcd .t{width:100%;border-collapse:collapse}
 .tcd .t th,.tcd .t td{padding:12px 14px 12px 0;text-align:left;vertical-align:middle;border-bottom:1px solid #DDE3DE;line-height:1.45}
 .tcd .t thead th{padding:0 14px 8px 0;font-size:1.0625rem;color:#4C5A52;font-weight:600}
-.tcd .vt tbody th{font-size:1.1875rem;font-weight:700;white-space:nowrap}
-.tcd .vt th span{display:block;font-weight:700;color:#C8141B}
-.tcd .vt img{width:96px;height:72px;object-fit:contain}
-.tcd .vt td:first-child{width:112px}
 .tcd .note{margin-top:14px;font-size:1.0625rem;color:#4C5A52}
 .tcd .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;align-items:start}
 .tcd .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -168,12 +164,6 @@
 .tcd .why b{font-size:1.125rem}
 .tcd .s{padding-top:38px}
 .tcd h2{font-size:1.5rem;margin-bottom:16px}
-.tcd .vt thead{display:none}
-.tcd .vt,.tcd .vt tbody{display:block}
-.tcd .vt tr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:2px 14px;padding:14px 0;border-bottom:1px solid #DDE3DE}
-.tcd .vt th,.tcd .vt td{padding:0;border:0}
-.tcd .vt td:first-child{grid-row:1/3;width:auto}
-.tcd .vt tbody th{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;white-space:normal}
 .tcd .buoc{grid-template-columns:minmax(0,1fr);gap:0}
 .tcd .buoc li{display:flex;gap:6px;padding:10px 0;border-top:1px solid #DDE3DE}
 .tcd .buoc b{margin-left:auto;white-space:nowrap}
@@ -257,4 +247,13 @@ html:has(dialog.sheet[open]){overflow:hidden}
 .tcd .bar{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:8px 24px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #DDE3DE}
 .tcd .bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 18px;border:1.5px solid #B9C4BC;border-radius:8px;color:#1F2A24;font-weight:700;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
 .tcd .bar .m{border-color:#C8141B;background:#C8141B;color:#fff}
+}
+.tcd .tp-anh{margin:20px 0 0}
+.tcd .tp-anh img{width:100%;height:auto;border-radius:10px}
+.tcd .tp-anh figcaption{display:none}
+.tcd .tp-luong{margin-top:16px}
+@media (max-width:760px){
+.tcd .tp-anh{margin:16px -18px 0}
+.tcd .tp-anh img{border-radius:0}
+.tcd .tp-anh figcaption{display:block;margin-top:8px;text-align:center;font-size:1.0625rem}
 }

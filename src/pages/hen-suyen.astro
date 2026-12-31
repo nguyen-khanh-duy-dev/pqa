@@ -55,9 +55,8 @@ const tinNhan = [['tin-nhan-diep-van', 'chị Diệp Vân'], ['tin-nhan-huong', 
 <ul class="why" data-section="cam-ket"><li><b>Thành lập năm 2011</b><span>Công ty hiện có nhà máy riêng tại Ninh Bình</span></li><li><b>8 dược liệu</b><span>Ghi rõ lượng từng vị trong mỗi chai</span></li><li><b>3 lần kiểm tra</b><span>Từ dược liệu đến khi đóng hộp</span></li><li><b>Có giấy xác nhận</b><span>Của Cục An toàn thực phẩm</span></li></ul>
 <section class="s" id="thanh-phan" data-section="thanh-phan"><h2>Thành phần trong một chai 250ml</h2>
 <p>Tổng cộng {c.herbsTotal} dược liệu từ 8 vị. Công thức theo bài cổ phương Định Suyễn Thang.</p>
-<table class="t vt" style="margin-top:20px"><thead><tr><th scope="col" colspan="2">Dược liệu</th><th scope="col">Công dụng theo Đông y</th></tr></thead><tbody>
-{c.herbs.map((h) => <tr><td><Image src={pic(h.key)} alt={`Dược liệu ${h.name.toLowerCase()}`} width={192} loading="lazy" /></td><th scope="row">{h.name}<span>{h.amount}</span></th><td>{h.use}</td></tr>)}
-</tbody></table>
+<figure class="tp-anh"><a href={img('hen-suyen/dinh-suyen-thang.jpg').src} target="_blank" rel="noopener"><Image src={img('hen-suyen/dinh-suyen-thang.jpg')} alt="Bảng 8 dược liệu theo bài Định Suyễn Thang. Nhóm Quân: hạnh nhân, tô tử. Nhóm Thần: hoàng cầm, tang bạch bì, khoản đông hoa. Nhóm Tá: hậu phác. Nhóm Sứ: cam thảo, chích thảo." quality={92} loading="lazy" /></a><figcaption>Bấm vào ảnh để phóng to</figcaption></figure>
+<p class="tp-luong"><b>Lượng dược liệu trong một chai:</b> Hạnh nhân 42g, hoàng cầm 28,8g, tô tử 24g, khoản đông hoa 24g, tang bạch bì 24g, hậu phác 19,2g, cam thảo 9,6g, chích thảo 9,6g.</p>
 </section>
 
 <section class="s" id="video-hen-suyen" data-section="video-hen-suyen"><h2>Tìm hiểu về bệnh hen suyễn</h2>

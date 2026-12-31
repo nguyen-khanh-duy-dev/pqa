@@ -81,9 +81,8 @@ const ld = ldJson({
 <ul class="why" data-section="cam-ket"><li><b>Thành lập năm 2011</b><span>Công ty hiện có nhà máy riêng tại Ninh Bình</span></li><li><b>12 dược liệu</b><span>Ghi rõ lượng từng vị trong mỗi chai</span></li><li><b>3 lần kiểm tra</b><span>Từ dược liệu đến khi đóng hộp</span></li><li><b>Có giấy xác nhận</b><span>Của Cục An toàn thực phẩm</span></li></ul>
 <section class="s" id="thanh-phan" data-section="thanh-phan"><h2>Thành phần trong một chai 250ml</h2>
 <p>Tổng cộng 212,5g dược liệu từ 12 vị, cô thành 125g cao lỏng. Công thức phát triển từ bài cổ phương Địa hoàng ẩm tử, thêm tang thầm và đại hồi.</p>
-<table class="t vt" style="margin-top:20px"><thead><tr><th scope="col" colspan="2">Dược liệu</th><th scope="col">Công dụng theo Đông y</th></tr></thead><tbody>
-{c.herbs.map((h) => <tr><td><Image src={pic(h.key)} alt={`Dược liệu ${h.name.toLowerCase()}`} width={192} loading="lazy" /></td><th scope="row">{h.name}<span>{h.amount}</span></th><td>{h.use}</td></tr>)}
-</tbody></table>
+<figure class="tp-anh"><a href={img('thu-can/dia-hoang-am-tu.jpg').src} target="_blank" rel="noopener"><Image src={img('thu-can/dia-hoang-am-tu.jpg')} alt="Bảng 12 dược liệu theo bài Địa hoàng ẩm tử. Nhóm Quân: thục địa, ba kích. Nhóm Thần: nhục thung dung, sơn thù du, mạch môn đông. Nhóm Tá: thạch hộc, viễn chí, ngũ vị tử, tang thầm, bạch phục linh. Nhóm Sứ: nhục quế, đại hồi." quality={92} loading="lazy" /></a><figcaption>Bấm vào ảnh để phóng to</figcaption></figure>
+<p class="tp-luong"><b>Lượng dược liệu trong một chai:</b> Đại hồi 6,25g; mười một vị còn lại mỗi vị 18,75g.</p>
 </section>
 
 <section class="s" id="video-run-tay" data-section="video-run-tay"><h2>Tìm hiểu về chứng run chân tay</h2>
