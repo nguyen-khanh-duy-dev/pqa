@@ -1,5 +1,5 @@
 ---
-// Trang chủ chung, theo PQA-trang-chu.md. KHÔNG tự thêm câu nói về hiệu quả; giữ nguyên câu công dụng và dòng "Không dùng cho…".
+// Trang chủ chung, theo PQA-trang-chu-moi.md. KHÔNG tự thêm câu nói về hiệu quả; giữ nguyên câu công dụng và dòng "Không dùng cho…".
 // Giá và đường dẫn lấy từ src/content/*.json của từng sản phẩm. Mã gọi lại: HOME trong src/types.ts.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
@@ -8,9 +8,10 @@ import { img } from '../images';
 import { ldJson, organization } from '../ld';
 import { HOME, HS, IK, NT, TBA, TC, vnd } from '../types';
 const k = NT.contact; // số gọi, Zalo dùng chung các trang
-const the = { widths: [320, 480, 760], sizes: '(max-width: 760px) calc(100vw - 70px), (max-width: 1100px) 42vw, 250px', loading: 'lazy' as const };
-const hop = { widths: [260, 520], sizes: '(max-width: 760px) 280px, 260px', loading: 'lazy' as const };
-const anh = { widths: [280, 560], sizes: '(max-width: 1100px) 50vw, 283px', loading: 'lazy' as const };
+const the = { widths: [240, 480, 760], sizes: '(max-width: 760px) 118px, (max-width: 1180px) 45vw, 260px' };
+const tra = { widths: [400, 790], sizes: '(max-width: 760px) calc(100vw - 40px), 620px' };
+const lon = { widths: [480, 760, 1200], sizes: '(max-width: 760px) 100vw, 1200px' };
+const anh = { widths: [280, 560], sizes: '(max-width: 1180px) 50vw, 285px' };
 const ld = ldJson({ ...organization, taxID: '0600829751' });
 ---
 <Base
@@ -18,83 +19,71 @@ const ld = ldJson({ ...organization, taxID: '0600829751' });
   description="Trang đặt hàng chính hãng của Dược phẩm PQA. Xem hàng trước, trả tiền khi nhận, tư vấn qua điện thoại 0367 352 792 và Zalo."
   ogDescription="Xem hàng trước, trả tiền khi nhận. Tư vấn miễn phí qua điện thoại và Zalo."
   ogImage={img('trang-chu/chia-se-trang-chu.jpg').src}
-  theme="nt" themeColor="#0B6B3A" slug={HOME.slug} contentName={HOME.slug}
+  theme="nt" themeColor="#0A8540" slug={HOME.slug} contentName={HOME.slug}
 >
 <script is:inline slot="head" type="application/ld+json" set:html={ld} />
-<div class="p" id="top">
+<div class="tcm" id="top">
 <header class="hd"><div class="w">
-<a href="#top"><Image src={img('nhuan-trang/logo-pqa.png')} alt="Dược phẩm PQA, Tinh hoa đất trời" width={264} loading="eager" style="width: 132px; height: auto" /></a>
-<p><b style="display: block; font-size: 1.25rem; color: #0B6B3A">Công ty Cổ phần Dược phẩm PQA</b><span style="font-size: 1.0625rem; color: #4C5A52">Thành lập năm 2011, tự sản xuất và kiểm nghiệm tại Ninh Bình</span></p>
-<a class="tel" href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />{k.phoneDisplay}</a>
+<a href="#top"><Image src={img('nhuan-trang/logo-pqa.png')} alt="Dược phẩm PQA, Tinh hoa đất trời" width={264} loading="eager" /></a>
+<a class="tel" href={`tel:${k.phone}`} data-contact="call" style="order: 2"><Icon name="phone" />{k.phoneDisplay}</a>
+<button class="mn" type="button" aria-expanded="false" aria-controls="menu-chinh" data-nut-menu style="order: 3">Menu</button>
+<nav class="menu" id="menu-chinh" aria-label="Menu chính"><a href="#top">Trang chủ</a><a href="#gioi-thieu">Giới thiệu</a><div><a href="#san-pham">Sản phẩm ▾</a><div class="xo"><a href={`/${NT.slug}/`} data-sp>Cốm Nhuận Tràng PQA</a><a href={`/${HS.slug}/`} data-sp>Siro PQA Dùng Cho Người Hen Suyễn</a><a href={`/${TC.slug}/`} data-sp>PQA Thư Can Dưỡng Huyết</a><a href={`/${IK.slug}/`} data-sp>PQA Ích Khí Thăng Dương</a><a href={`/${TBA.slug}/`} data-sp>Trà Bình An</a></div></div><a href="#cach-dat">Đặt hàng</a><a href="#hoat-dong">Hoạt động</a><a href="#lien-he">Liên hệ</a></nav>
 </div></header>
-<nav class="nav" aria-label="Các phần của trang"><div class="w"><a href="#san-pham">Sản phẩm</a><a href="#cach-dat">Cách đặt hàng</a><a href="#cong-ty">Về công ty</a><a href="#tu-van">Tư vấn</a></div></nav>
+
+<section class="ban" aria-label="Ảnh nổi bật">
+<Image data-anh-lon src={img('trang-chu/banner-15-nam.jpg')} alt="Kỷ niệm 15 năm thành lập Công ty Cổ phần Dược phẩm PQA: Trân trọng biết ơn, Nâng niu sự sống" widths={[800, 1520]} sizes="100vw" loading="eager" fetchpriority="high" />
+<div class="tet" data-anh-lon hidden><div style="display: grid; gap: 14px; justify-items: center; text-align: center"><h2>Trà Bình An, quà Tết biếu ông bà, bố mẹ</h2><p style="font-size: 1.1875rem">Trà thảo mộc 6 vị, không đường kính, kèm túi quà Tết.</p><a class="btn" href={`/${TBA.slug}/`} data-sp style="background: #7A0F13">Xem Trà Bình An</a></div><Image loading="lazy" src={img('trang-chu/tra-binh-an-bo-qua.jpg')} alt="Các hộp, lọ và túi quà Trà Bình An bên khay trà" {...tra} /></div>
+<div class="dk"><button class="mt" type="button" aria-label="Ảnh trước" data-doi-anh><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<button class="mt" type="button" aria-label="Ảnh sau" data-doi-anh><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button></div>
+</section>
 
 <main><div class="w">
-<section class="hero" data-section="dau-trang">
-<div>
-<h1 style="font-size: 2.75rem; font-weight: 800; line-height: 1.2">Dược phẩm PQA chính hãng</h1>
-<p style="margin-top: 12px; font-size: 1.25rem">Đặt hàng trực tiếp từ công ty. Xem hàng trước, trả tiền khi nhận.</p>
-<p id="tim-t" style="margin-top: 26px; font-weight: 700">Bạn đang tìm sản phẩm cho:</p>
-<nav class="tim" aria-labelledby="tim-t">
-<a href={`/${NT.slug}/`}><span>Người bị táo bón</span><span aria-hidden="true">›</span></a>
-<a href={`/${HS.slug}/`}><span>Người hen suyễn</span><span aria-hidden="true">›</span></a>
-<a href={`/${TC.slug}/`}><span>Người run chân tay</span><span aria-hidden="true">›</span></a>
-<a href={`/${IK.slug}/`}><span>Phụ nữ sa tử cung</span><span aria-hidden="true">›</span></a>
-<a class="qua" href={`/${TBA.slug}/`}><span>Quà Tết biếu ông bà, bố mẹ</span><span aria-hidden="true">›</span></a>
-</nav>
-</div>
-<figure><Image src={img('nhuan-trang/tru-so-pqa.jpg')} alt="Cổng và tòa nhà Công ty Cổ phần Dược phẩm PQA" widths={[480, 760, 1200]} sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1240px) 50vw, 572px" loading="eager" fetchpriority="high" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px" /><figcaption style="margin-top: 8px; font-size: 1.0625rem; color: #4C5A52">Trụ sở và nhà máy của PQA</figcaption></figure>
+<section class="mo" data-section="dau-trang"><div><h1>Dược phẩm PQA chính hãng</h1><p style="margin-top: 6px; font-size: 1.25rem">Đặt hàng trực tiếp từ công ty. Xem hàng trước, trả tiền khi nhận.</p></div><a class="btn do" href="#san-pham" style="min-height: 58px; font-size: 1.25rem">Xem sản phẩm</a></section>
+
+<section class="gt" id="gioi-thieu" data-section="gioi-thieu">
+<div class="g1"><Image loading="lazy" src={img('nhuan-trang/tru-so-pqa.jpg')} alt="Cổng và tòa nhà Công ty Cổ phần Dược phẩm PQA" {...lon} /><div><h2>Công ty Cổ phần Dược phẩm PQA</h2><p>PQA thành lập năm 2011, làm sản phẩm từ dược liệu theo các bài thuốc cổ phương và gia truyền của gia tộc Vũ Duy. Công ty có nhà máy riêng tại phường Trường Thi, Ninh Bình.</p><p><b>Dược phẩm PQA – Tinh hoa đất trời</b></p></div></div>
+<div class="so"><p><b>160.000+</b>Khách hàng trên toàn quốc</p><p><b>4.900+</b>Khách hàng nhà thuốc</p><p><b>1.200+</b>Khách hàng quốc tế</p><p><b>160+</b>Sản phẩm lưu hành</p></div>
+<Image loading="lazy" src={img('trang-chu/tap-the-pqa.jpg')} alt="Tập thể nhân viên Dược phẩm PQA trước nhà máy" {...lon} />
 </section>
 
-<section class="s" id="san-pham" data-section="san-pham">
-<h2>Sản phẩm</h2>
+<section class="ba" aria-label="Vì sao chọn PQA">
+<div><span class="ic" style="background: #0A8540"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 4 13C4 7 10 4 20 4c0 10-3 16-9 16z"></path><path d="M4 21c2-6 6-9 10-11"></path></svg></span><h3>Dược liệu</h3><p>Công thức phát triển từ bài cổ phương, ghi rõ lượng từng vị.</p></div>
+<div><span class="ic" style="background: #C8141B"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l6 4V9l6 4V4h6v17z"></path><path d="M7 17h2M12 17h2M17 17h1"></path></svg></span><h3>Nhà máy riêng</h3><p>Kiểm tra ba lần: khi nhận dược liệu, khi pha chế và khi đóng hộp.</p></div>
+<div><span class="ic" style="background: #2C3186"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span><h3>Chính hãng</h3><p>Hàng gửi thẳng từ công ty. Xem hàng trước rồi mới trả tiền.</p></div>
+</section>
+
+<section id="san-pham" data-section="san-pham"><div class="td"><h2>Sản phẩm chính hãng</h2></div>
 <div class="sp">
-<article class="the"><Image src={img('nhuan-trang/hop-va-goi.jpg')} alt="Hộp Cốm Nhuận Tràng PQA và hai gói cốm" {...the} />
-<div style="display: grid; gap: 10px"><h3>Cốm Nhuận Tràng PQA</h3><p>Hỗ trợ người bị táo bón, táo bón lâu ngày.</p><p><b class="gia">{vnd(NT.product.price)}</b><br /><span class="kd">Hộp 25 gói × 5g</span></p><p class="kd">Không dùng cho phụ nữ có thai.</p><a class="btn" href={`/${NT.slug}/`} aria-label="Xem Cốm Nhuận Tràng PQA">Xem sản phẩm</a></div></article>
-
-<article class="the"><Image src={img('hen-suyen/hop-va-chai.webp')} alt="Hộp, chai 250ml và cốc đong Siro PQA Dùng Cho Người Hen Suyễn" {...the} />
-<div style="display: grid; gap: 10px"><h3>Siro PQA Dùng Cho Người Hen Suyễn</h3><p>Hỗ trợ thông thoáng đường thở cho người hen suyễn.</p><p><b class="gia">{vnd(HS.product.price)}</b><br /><span class="kd">Chai 250ml, kèm cốc đong</span></p><p class="kd">Không dùng cho <b>người cao huyết áp</b>, phụ nữ có thai.</p><a class="btn" href={`/${HS.slug}/`} aria-label="Xem Siro PQA Dùng Cho Người Hen Suyễn">Xem sản phẩm</a></div></article>
-
-<article class="the"><Image src={img('thu-can/hop-va-chai.jpg')} alt="Hộp và chai 250ml PQA Thư Can Dưỡng Huyết" {...the} />
-<div style="display: grid; gap: 10px"><h3>PQA Thư Can Dưỡng Huyết</h3><p>Hỗ trợ giảm các triệu chứng run chân tay do huyết hư.</p><p><b class="gia">{vnd(TC.product.price)}</b><br /><span class="kd">Chai 250ml, kèm cốc đong</span></p><p class="kd">Không dùng cho phụ nữ có thai.</p><a class="btn" href={`/${TC.slug}/`} aria-label="Xem PQA Thư Can Dưỡng Huyết">Xem sản phẩm</a></div></article>
-
-<article class="the"><Image src={img('ich-khi-thang-duong/hop-va-ong.jpg')} alt="Hộp 10 ống và vỉ 5 ống PQA Ích Khí Thăng Dương" {...the} />
-<div style="display: grid; gap: 10px"><h3>PQA Ích Khí Thăng Dương</h3><p>Hỗ trợ giảm các triệu chứng sa tử cung.</p><p><b class="gia">{vnd(IK.product.price)}</b><br /><span class="kd">Hộp 10 ống × 10ml</span></p><p class="kd">Không dùng cho phụ nữ có thai, trẻ dưới 12 tuổi.</p><a class="btn" href={`/${IK.slug}/`} aria-label="Xem PQA Ích Khí Thăng Dương">Xem sản phẩm</a></div></article>
+<article class="the"><Image loading="lazy" src={img('nhuan-trang/hop-va-goi.jpg')} alt="Cốm Nhuận Tràng PQA" {...the} /><h3>Cốm Nhuận Tràng PQA</h3><p>Hỗ trợ người bị táo bón, táo bón lâu ngày.</p><p class="kd">Không dùng cho phụ nữ có thai.</p><p class="gia">{vnd(NT.product.price)}<span>Hộp 25 gói × 5g</span></p><a class="btn" href={`/${NT.slug}/`} data-sp aria-label="Xem Cốm Nhuận Tràng PQA">Xem sản phẩm</a></article>
+<article class="the"><Image loading="lazy" src={img('hen-suyen/hop-va-chai.webp')} alt="Siro PQA Dùng Cho Người Hen Suyễn" {...the} /><h3>Siro PQA Dùng Cho Người Hen Suyễn</h3><p>Hỗ trợ thông thoáng đường thở cho người hen suyễn.</p><p class="kd">Không dùng cho <b>người cao huyết áp</b>, phụ nữ có thai.</p><p class="gia">{vnd(HS.product.price)}<span>Chai 250ml</span></p><a class="btn" href={`/${HS.slug}/`} data-sp aria-label="Xem Siro PQA Dùng Cho Người Hen Suyễn">Xem sản phẩm</a></article>
+<article class="the"><Image loading="lazy" src={img('thu-can/hop-va-chai.jpg')} alt="PQA Thư Can Dưỡng Huyết" {...the} /><h3>PQA Thư Can Dưỡng Huyết</h3><p>Hỗ trợ giảm các triệu chứng run chân tay do huyết hư.</p><p class="kd">Không dùng cho phụ nữ có thai.</p><p class="gia">{vnd(TC.product.price)}<span>Chai 250ml</span></p><a class="btn" href={`/${TC.slug}/`} data-sp aria-label="Xem PQA Thư Can Dưỡng Huyết">Xem sản phẩm</a></article>
+<article class="the"><Image loading="lazy" src={img('ich-khi-thang-duong/hop-va-ong.jpg')} alt="PQA Ích Khí Thăng Dương" {...the} /><h3>PQA Ích Khí Thăng Dương</h3><p>Hỗ trợ giảm các triệu chứng sa tử cung.</p><p class="kd">Không dùng cho phụ nữ có thai, trẻ dưới 12 tuổi.</p><p class="gia">{vnd(IK.product.price)}<span>Hộp 10 ống × 10ml</span></p><a class="btn" href={`/${IK.slug}/`} data-sp aria-label="Xem PQA Ích Khí Thăng Dương">Xem sản phẩm</a></article>
 </div>
-<p style="margin-top: 18px">Bốn sản phẩm trên là thực phẩm bảo vệ sức khỏe. <b>Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</b></p>
-
-<article class="tra"><div class="hop"><Image src={img('trang-chu/tra-binh-an-tui.jpg')} alt="Túi quà Trà Bình An" {...hop} /><Image src={img('trang-chu/tra-binh-an-lo.jpg')} alt="Ba lọ Trà Bình An 20g" {...hop} /></div>
-<div style="display: grid; gap: 10px; color: #3A1517"><h3 style="font-size: 2rem; font-weight: 800; color: #7A0F13">Trà Bình An, quà Tết biếu ông bà, bố mẹ</h3><p>Hộp 10 lọ trà thảo mộc 6 vị, không đường kính, kèm túi quà Tết.</p><p>Đặt số lượng cho nhân viên, đối tác có báo giá riêng.</p><p style="font-size: 1.0625rem; color: #5E3A34">Không nên dùng cho phụ nữ có thai, người dị ứng hoặc không dung nạp gluten.</p></div>
-<div style="display: grid; gap: 14px"><p><b class="gia" style="font-size: 2.125rem; color: #8E1218">{vnd(TBA.product.price)}</b><br /><span style="color: #5E3A34">một hộp</span></p><a class="btn" href={`/${TBA.slug}/`} style="background: #7A0F13">Xem Trà Bình An</a></div></article>
+<p style="margin-top: 20px; text-align: center">Bốn sản phẩm trên là thực phẩm bảo vệ sức khỏe. <b>Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</b></p>
+<article class="tra"><Image loading="lazy" src={img('trang-chu/tra-binh-an-bo-qua.jpg')} alt="Các hộp, lọ và túi quà Trà Bình An bên khay trà" {...tra} /><div><h3 style="font-size: 1.625rem; font-weight: 800; color: #7A0F13">Trà Bình An, quà Tết biếu ông bà, bố mẹ</h3><p style="margin-top: 8px">Hộp 10 lọ × 20g trà thảo mộc 6 vị, không đường kính, kèm túi quà Tết. Đặt số lượng cho nhân viên, đối tác có báo giá riêng.</p><p class="kd" style="margin-top: 6px">Không nên dùng cho phụ nữ có thai, người dị ứng hoặc không dung nạp gluten.</p></div><div style="display: grid; gap: 12px; text-align: center"><p class="gia">{vnd(TBA.product.price)}<span>một hộp</span></p><a class="btn" href={`/${TBA.slug}/`} data-sp style="background: #7A0F13">Xem Trà Bình An</a></div></article>
 </section>
 
-<section class="s" id="cach-dat" data-section="cach-dat">
-<h2>Cách đặt hàng</h2>
-<ol class="buoc">
-<li><h3 style="font-size: 1.25rem">1. Chọn sản phẩm</h3><p style="margin-top: 6px">Đặt trên trang, gọi điện hoặc nhắn Zalo.</p></li>
-<li><h3 style="font-size: 1.25rem">2. PQA gọi xác nhận</h3><p style="margin-top: 6px">Tư vấn viên gọi lại để xác nhận đơn và trả lời câu hỏi của bạn.</p></li>
-<li><h3 style="font-size: 1.25rem">3. Nhận và xem hàng</h3><p style="margin-top: 6px">Giao tận nơi miễn phí. Bạn mở kiện, kiểm tra hộp trước.</p></li>
-<li><h3 style="font-size: 1.25rem">4. Trả tiền</h3><p style="margin-top: 6px">Đúng hàng mới trả tiền. Hàng sai hoặc hỏng thì từ chối nhận.</p></li>
-</ol>
+<section id="cach-dat" data-section="cach-dat"><div class="td"><h2>Cách đặt hàng</h2></div>
+<ol class="bu"><li><i>1</i><h3>Chọn sản phẩm</h3><p>Đặt trên trang, gọi điện hoặc nhắn Zalo.</p></li><li><i>2</i><h3>PQA gọi xác nhận</h3><p>Tư vấn viên gọi lại và trả lời câu hỏi của bạn.</p></li><li><i>3</i><h3>Nhận và xem hàng</h3><p>Giao tận nơi miễn phí. Bạn mở kiện, kiểm tra trước.</p></li><li><i>4</i><h3>Trả tiền</h3><p>Đúng hàng mới trả tiền. Hàng sai, hỏng thì từ chối nhận.</p></li></ol>
 </section>
 
-<section class="s" id="cong-ty" data-section="cong-ty">
-<h2>Công ty Cổ phần Dược phẩm PQA</h2>
-<div class="ct">
-<p style="font-size: 1.25rem">PQA làm sản phẩm từ dược liệu từ năm 2011, có nhà máy riêng tại Ninh Bình. Mỗi lô hàng được kiểm tra ba lần: khi nhận dược liệu, khi pha chế và khi đóng hộp.</p>
-<dl><div><dt>Mã số thuế</dt><dd>0600829751</dd></div><div><dt>Trụ sở</dt><dd>Thửa 99, đường 10, P. Trường Thi, Ninh Bình</dd></div><div><dt>Tổng đài công ty</dt><dd><a href="tel:18006845">1800 6845</a></dd></div><div><dt>Quy mô</dt><dd>Hơn 160 sản phẩm, có tại hơn 4.900 nhà thuốc (số liệu trên pqa.com.vn)</dd></div></dl>
-</div>
-<div class="anh">
-<figure><Image src={img('hen-suyen/video-san-xuat.jpg')} alt="Nhân viên vận hành nồi chiết xuất dược liệu trong xưởng PQA" {...anh} /><figcaption>Chiết xuất dược liệu</figcaption></figure>
-<figure><Image src={img('nhuan-trang/video-san-xuat.jpg')} alt="Máy đóng gói cốm trong xưởng PQA" {...anh} /><figcaption>Đóng gói cốm</figcaption></figure>
-<figure><Image class="giai" src={img('nhuan-trang/giai-top-20-2022.jpg')} alt="Chứng nhận Top 20 Sản phẩm chất lượng vàng vì quyền lợi người tiêu dùng năm 2022" {...anh} /><figcaption>Top 20 Sản phẩm chất lượng vàng 2022</figcaption></figure>
-<figure><Image class="giai" src={img('nhuan-trang/giai-cong-hien-2020.jpg')} alt="Kỷ niệm chương Giải thưởng Cống hiến 2020 trao cho Công ty Cổ phần Dược phẩm PQA" {...anh} /><figcaption>Giải thưởng Cống hiến 2020</figcaption></figure>
-</div>
-<p style="margin-top: 14px; font-size: 1.0625rem; color: #4C5A52">Giải trao cho công ty, không phải cho riêng sản phẩm nào.</p>
+<section><div class="td"><h2>Nhà máy và giải thưởng</h2></div>
+<div class="an"><figure><Image loading="lazy" src={img('hen-suyen/video-san-xuat.jpg')} alt="Nhân viên vận hành nồi chiết xuất dược liệu trong xưởng PQA" {...anh} /><figcaption>Chiết xuất dược liệu</figcaption></figure><figure><Image loading="lazy" src={img('nhuan-trang/video-san-xuat.jpg')} alt="Máy đóng gói cốm trong xưởng PQA" {...anh} /><figcaption>Đóng gói cốm</figcaption></figure><figure><Image loading="lazy" class="gi" src={img('nhuan-trang/giai-top-20-2022.jpg')} alt="Chứng nhận Top 20 Sản phẩm chất lượng vàng năm 2022" {...anh} /><figcaption>Top 20 Sản phẩm chất lượng vàng 2022</figcaption></figure><figure><Image loading="lazy" class="gi" src={img('nhuan-trang/giai-cong-hien-2020.jpg')} alt="Kỷ niệm chương Giải thưởng Cống hiến 2020" {...anh} /><figcaption>Giải thưởng Cống hiến 2020</figcaption></figure></div>
+<p class="kd" style="margin-top: 12px; text-align: center">Giải trao cho công ty, không phải cho riêng sản phẩm nào.</p>
 </section>
+
+<section><div class="td"><h2>Dược phẩm PQA trên báo chí</h2></div>
+<div class="bc"><Image loading="lazy" src={img('trang-chu/bao-vtv.jpg')} alt="VTV Online" quality={88} /><Image loading="lazy" src={img('trang-chu/bao-dan-tri.jpg')} alt="Dân trí" quality={88} /><Image loading="lazy" src={img('trang-chu/bao-cong-thuong.jpg')} alt="Báo Công Thương" quality={88} /><Image loading="lazy" src={img('trang-chu/bao-suc-khoe-doi-song.jpg')} alt="Sức khỏe và Đời sống" quality={88} /><Image loading="lazy" src={img('trang-chu/bao-lao-dong.jpg')} alt="Lao Động" quality={88} /><Image loading="lazy" src={img('trang-chu/bao-vtc-news.jpg')} alt="VTC News" quality={88} /></div>
+<p style="margin-top: 16px; text-align: center"><a href="https://pqa.com.vn/bao-chi-2/" target="_blank" rel="noopener" style="font-weight: 700">Xem các bài báo về PQA</a></p>
+</section>
+
+<div class="hai" id="hoat-dong" data-section="hoat-dong">
+<section><div class="td"><h2>Hoạt động</h2></div><div class="ds"><a class="bai" href="https://pqa.com.vn/gian-hang-duoc-pham-pqa-tai-hoi-nghi-ban-tron-ve-san-xuat-va-tieu-dung-ben-vung-nam-2026/" target="_blank" rel="noopener"><Image loading="lazy" src={img('trang-chu/hoat-dong-hoi-nghi.jpg')} alt="" /><b>Gian hàng PQA tại Hội nghị bàn tròn về sản xuất và tiêu dùng bền vững 2026</b></a><a class="bai" href="https://pqa.com.vn/ra-mat-sach-ung-dung-hoc-thuyet-thuy-hoa-trong-y-hoc-co-truyen-tai-le-ky-niem-15-nam-thanh-lap-duoc-pham-pqa/" target="_blank" rel="noopener"><Image loading="lazy" src={img('trang-chu/hoat-dong-ra-mat-sach.jpg')} alt="" /><b>Ra mắt sách tại lễ kỷ niệm 15 năm thành lập Dược phẩm PQA</b></a></div><a class="xt" href="https://pqa.com.vn/hoat-dong-cong-ty/" target="_blank" rel="noopener">Xem thêm hoạt động</a></section>
+<section><div class="td"><h2>Cẩm nang sức khỏe</h2></div><div class="ds"><a class="bai" href="https://pqa.com.vn/cach-tang-suc-de-khang-cho-nguoi-lon-khoe-manh-moi-ngay/" target="_blank" rel="noopener"><Image loading="lazy" src={img('trang-chu/cam-nang-suc-de-khang.jpg')} alt="" /><b>Cách tăng sức đề kháng cho người lớn khỏe mạnh mỗi ngày</b></a><a class="bai" href="https://pqa.com.vn/cac-dau-hieu-gay-suy-giam-thi-luc-ma-ban-khong-nen-bo-qua/" target="_blank" rel="noopener"><Image loading="lazy" src={img('trang-chu/cam-nang-thi-luc.jpg')} alt="" /><b>Các dấu hiệu suy giảm thị lực bạn không nên bỏ qua</b></a></div><a class="xt" href="https://pqa.com.vn/" target="_blank" rel="noopener">Xem thêm trên pqa.com.vn</a></section>
+</div>
 
 <section class="goi" id="tu-van" data-section="tu-van">
-<div><h2 style="color: #fff">Chưa biết chọn sản phẩm nào?</h2><p style="margin-top: 10px; font-size: 1.25rem">Để lại tên và số điện thoại. Tư vấn viên PQA gọi lại, miễn phí.</p><p style="margin-top: 18px">Hoặc nhắn Zalo <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" style="color: #fff; font-weight: 700">{k.zaloDisplay}</a></p></div>
+<div><h2>Chưa biết chọn sản phẩm nào?</h2><p style="margin-top: 10px; font-size: 1.25rem">Để lại số điện thoại. Tư vấn miễn phí.</p><p style="margin-top: 14px">Hoặc nhắn Zalo <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" style="color: #fff; font-weight: 700">{k.zaloDisplay}</a></p></div>
 <div>
 <form data-lead-form data-source="trang-chu" data-lead-kind="callback" data-package="trang-chu-tu-van" data-clarity-mask="true" novalidate style="display: grid; gap: 14px">
 <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp" />
@@ -111,15 +100,18 @@ const ld = ldJson({ ...organization, taxID: '0600829751' });
 </section>
 </div></main>
 
-<footer class="ft" data-section="footer"><div class="w">
-<div><b>Công ty Cổ phần Dược phẩm PQA</b><br />Thửa 99, đường 10, P. Trường Thi, Ninh Bình<br />Mã số thuế 0600829751<br />Tư vấn: <a href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a>, Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zaloDisplay}</a></div>
-<p>Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh. Đang uống thuốc hoặc có bệnh nền: hỏi bác sĩ trước khi dùng. Khó thở nặng hoặc có dấu hiệu cấp cứu: gọi 115.</p>
+<footer class="ft" id="lien-he" data-section="footer"><div class="w"><div class="c">
+<div><h2>Công ty Cổ phần Dược phẩm PQA</h2><p>Thửa 99, đường 10, phường Trường Thi, Ninh Bình<br>Văn phòng Hà Nội: 07-TT5.1, Đô thị Ao Sào, Thịnh Liệt, Hoàng Mai, Hà Nội<br>Mã số thuế 0600829751<br>Tư vấn: <a href={`tel:${k.phone}`} data-contact="call">{k.phoneDisplay}</a><br>Tổng đài miễn cước: <a href="tel:18006845">1800 6845</a><br>Zalo: <a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo">{k.zaloDisplay}</a></p></div>
+<div class="kn"><h2>Kết nối với PQA</h2><a href="https://www.youtube.com/@duocphampqa.officialVN" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/PQAofficialVN" target="_blank" rel="noopener">Facebook</a><a href="https://www.tiktok.com/@pqapharmavn" target="_blank" rel="noopener">TikTok</a><a href="https://pqa.com.vn/" target="_blank" rel="noopener">Website pqa.com.vn</a></div>
+<div class="kn"><h2>Sản phẩm</h2><a href={`/${NT.slug}/`} data-sp>Cốm Nhuận Tràng PQA</a><a href={`/${HS.slug}/`} data-sp>Siro PQA Dùng Cho Người Hen Suyễn</a><a href={`/${TC.slug}/`} data-sp>PQA Thư Can Dưỡng Huyết</a><a href={`/${IK.slug}/`} data-sp>PQA Ích Khí Thăng Dương</a><a href={`/${TBA.slug}/`} data-sp>Trà Bình An</a></div></div>
+<p class="lu"><b>Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.</b> Đang uống thuốc hoặc có bệnh nền: hỏi bác sĩ trước khi dùng. Khó thở nặng hoặc có dấu hiệu cấp cứu: gọi 115.</p>
 </div></footer>
-<nav class="bar" aria-label="Liên hệ nhanh"><a href={`tel:${k.phone}`} data-contact="call">Gọi</a><a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><Icon name="zalo" /></a><a class="btn" href="#san-pham">Xem sản phẩm</a></nav>
+<nav class="nut" aria-label="Zalo và gọi điện"><a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><Icon name="zalo" /></a><a href={`tel:${k.phone}`} data-contact="call" aria-label={`Gọi ${k.phoneDisplay}`}><Icon name="phone" /></a></nav>
+<nav class="bar" aria-label="Liên hệ nhanh"><a href={`tel:${k.phone}`} data-contact="call"><Icon name="phone" />Gọi</a><a href={`https://zalo.me/${k.zalo}`} target="_blank" rel="noopener" data-contact="zalo" aria-label="Nhắn Zalo"><Icon name="zalo" /></a><a class="btn do" href="#san-pham">Xem sản phẩm</a></nav>
 </div>
 </Base>
 <script>
-  import '../scripts/tba';
+  import '../scripts/tba'; // có sẵn đoạn giữ utm_, gclid, fbclid cho mọi link nội bộ, không thêm đoạn thứ hai
 
   // Khách chọn sản phẩm → đổi mã gửi đi. Chạy cả khi mở trang vì trình duyệt có thể tự nhớ lựa chọn cũ.
   const chon = document.querySelector<HTMLSelectElement>('[data-chon-goi]');
@@ -127,35 +119,213 @@ const ld = ldJson({ ...organization, taxID: '0600829751' });
   chon?.addEventListener('change', doiMa);
   addEventListener('pageshow', doiMa);
   doiMa();
+
+  // 1. Nút Menu trên điện thoại và máy tính bảng
+  const nutMenu = document.querySelector<HTMLButtonElement>('.tcm [data-nut-menu]')!;
+  const menu = document.getElementById('menu-chinh')!;
+  const datMenu = (mo: boolean) => {
+    menu.classList.toggle('mo2', mo);
+    nutMenu.setAttribute('aria-expanded', String(mo));
+  };
+  nutMenu.addEventListener('click', () => datMenu(!menu.classList.contains('mo2')));
+  menu.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) datMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') datMenu(false); });
+
+  // 2. Đổi ảnh lớn đầu trang. Chỉ đổi khi khách bấm, không tự chạy.
+  const anhLon = [...document.querySelectorAll<HTMLElement>('.tcm [data-anh-lon]')];
+  document.querySelectorAll('.tcm [data-doi-anh]').forEach((nut) => nut.addEventListener('click', () => {
+    const i = (anhLon.findIndex((x) => !x.hidden) + 1) % anhLon.length;
+    anhLon.forEach((x, k) => { x.hidden = k !== i; });
+  }));
 </script>
 <style is:global>
-/* Gỡ các luật chung trong global.css */
-:root{scroll-padding-top:0}
-.p :where(b,strong){color:inherit}.p :where(section){padding:0}.p :where(main){font-size:inherit;line-height:inherit}
-.p{font:400 1.125rem/1.6 'Be Vietnam Pro',sans-serif;color:#1F2A24;background:#fff}
-.p *{box-sizing:border-box}.p h1,.p h2,.p h3,.p p,.p ul,.p ol,.p figure,.p dl,.p dd{margin:0;padding:0}.p ul,.p ol{list-style:none}
-.p h1,.p h2,.p h3{line-height:1.3;text-wrap:balance}.p p,.p li{text-wrap:pretty}.p a{color:#0B6B3A}.p a:hover{color:#08522C}.p img{display:block;max-width:100%}
-.p :focus-visible{outline:3px solid #0B6B3A;outline-offset:2px}
-.w{max-width:1240px;margin:0 auto;padding:0 24px}
-.hd .w{display:flex;align-items:center;gap:18px;min-height:96px}.hd p{flex:1;line-height:1.4}
-.p .tel{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;border-radius:8px;background:#0B6B3A;color:#fff;font-weight:700;font-size:1.25rem;text-decoration:none;white-space:nowrap}.p .tel:hover{background:#08522C;color:#fff}
-.nav{position:sticky;top:0;z-index:5;background:#fff;border-top:1px solid #DDE3DE;border-bottom:1px solid #DDE3DE}.nav .w{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none}.p .nav a{padding:13px 0;color:#1F2A24;font-weight:600;text-decoration:none;white-space:nowrap}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:40px}
-.p .tim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.p .tim a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 16px;border:1.5px solid #0B6B3A;border-radius:8px;font-weight:700;line-height:1.35;text-decoration:none}.p .tim a:hover{background:#0B6B3A;color:#fff}.p .tim .qua{grid-column:1/-1;border-color:#8E1218;color:#8E1218}.p .tim .qua:hover{background:#8E1218}
-.s{padding-top:64px}.p h2{font-size:2rem;font-weight:800;color:#0B6B3A}
-.sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
-.the{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:center;padding:22px;border:1px solid #CBD5CE;border-radius:12px}.p .the>img{width:100%;aspect-ratio:1/1;object-fit:contain}
-.p .the h3{font-size:1.375rem;font-weight:800}.gia{font-size:1.75rem;line-height:1.2;font-weight:800;color:#C8141B}.kd{font-size:1.0625rem;line-height:1.5;color:#4C5A52}
-.p .btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:0;border-radius:8px;background:#C8141B;color:#fff;font:700 1.125rem 'Be Vietnam Pro',sans-serif;text-decoration:none;text-align:center;cursor:pointer}.p .btn:hover{background:#A30F15;color:#fff}
-.tra{display:grid;grid-template-columns:260px minmax(0,1fr) auto;gap:36px;align-items:center;margin-top:24px;padding:24px 36px 24px 24px;border-radius:12px;background:#FFF1D6}.hop{display:grid;gap:8px}.p .hop img{width:100%;border-radius:8px}
-.buoc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:24px!important}.buoc li{padding-top:16px;border-top:3px solid #0B6B3A}
-.ct{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px;align-items:start;margin-top:24px}.p .ct dl{display:grid}.ct dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #DDE3DE;line-height:1.5}.ct dl div:first-child{padding-top:0}.ct dt{color:#4C5A52}.ct dd{font-weight:600}
-.anh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px}.p .anh img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.p .anh .giai{object-fit:contain;border:1px solid #DDE3DE;padding:8px}.anh figcaption{margin-top:8px;font-size:1.0625rem;line-height:1.45}
-.goi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:64px;padding:44px 48px;border-radius:12px;background:#0B6B3A;color:#fff}.goi label{display:grid;gap:4px;font-weight:600}.p .goi input,.p .goi select{width:100%;min-height:54px;padding:10px 14px;border:0;border-radius:8px;background:#fff;color:#1F2A24;font:400 1.125rem/1.4 'Be Vietnam Pro',sans-serif}.p .goi :focus-visible{outline-color:#FFE08A}.p ::placeholder{color:#5C6A61;opacity:1}
-.ft{margin-top:64px;padding:32px 0 40px;border-top:1px solid #DDE3DE;font-size:1.0625rem}.ft .w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}.bar{display:none}
-@media (max-width:1100px){.hero,.ct{gap:28px}.sp{grid-template-columns:minmax(0,1fr)}.tra{gap:24px}.anh{grid-template-columns:repeat(2,minmax(0,1fr))}.goi{padding:32px;gap:28px}}
-@media (max-width:760px){.w{padding:0 18px}.hd .w{min-height:72px;justify-content:space-between}.p .hd img{width:100px}.hd p{display:none}.p .tel{min-height:46px;padding:0 12px;font-size:1.125rem}.nav .w{gap:22px}.p .nav a{padding:10px 0}.hero,.ct,.goi,.ft .w{grid-template-columns:minmax(0,1fr)}.hero{padding-top:22px;gap:24px}.p h1{font-size:2rem!important}.p h2{font-size:1.625rem}.s{padding-top:44px}.the{grid-template-columns:minmax(0,1fr);gap:14px;padding:16px}.p .the>img{aspect-ratio:4/3}.tra{grid-template-columns:minmax(0,1fr);padding:20px 16px;gap:18px}.hop{max-width:280px;width:100%;margin:0 auto}.buoc{grid-template-columns:minmax(0,1fr);gap:18px}.ct dl div{grid-template-columns:minmax(0,1fr);gap:0}.anh{gap:18px 14px}.goi{margin:44px -18px 0;padding:32px 18px;border-radius:0}.ft{margin-top:0;border:0}.bar{position:sticky;bottom:0;z-index:6;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:8px 10px;background:#fff;border-top:1px solid #DDE3DE}.p .bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 12px;border:1.5px solid #B9C4BC;border-radius:8px;color:#1F2A24;font-weight:700;text-decoration:none}.p .bar .btn{border:0;color:#fff}}
-.p .goi .hp{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;padding:0}.p .loi{font-weight:600;color:#FFE08A}.p .loi:empty{display:none}.p [hidden]{display:none!important}
-.p section[id]{scroll-margin-top:64px}
-.p .bar{padding-bottom:calc(8px + env(safe-area-inset-bottom))}.p .bar [data-contact=zalo] svg{width:40px;height:40px;color:#0068FF}
+.tcm :where(b,strong){color:inherit}
+.tcm :where(section){padding:0}
+.tcm{--x:#0A8540;--d:#C8141B;font:400 1.125rem/1.6 'Be Vietnam Pro',sans-serif;color:#1F2A24;background:#fff}
+.tcm *{box-sizing:border-box}
+.tcm h1,.tcm h2,.tcm h3,.tcm p,.tcm ol,.tcm figure{margin:0;padding:0}
+.tcm ol{list-style:none}
+.tcm h1,.tcm h2,.tcm h3{line-height:1.3;text-wrap:balance}
+.tcm p{text-wrap:pretty}
+.tcm a{color:#0A6B34}
+.tcm img{display:block;max-width:100%}
+.tcm :focus-visible{outline:3px solid #0A6B34;outline-offset:2px}
+.tcm button{font:inherit;cursor:pointer}
+.tcm .w{max-width:1240px;margin:0 auto;padding:0 20px}
+.tcm .hd{position:sticky;top:0;z-index:9;background:var(--x);color:#fff}
+.tcm .hd .w{display:flex;align-items:center;gap:26px;min-height:76px}
+.tcm .hd :focus-visible,.tcm .goi :focus-visible,.tcm .ft :focus-visible{outline-color:#FFE24A!important}
+.tcm .hd img{width:112px}
+.tcm .menu{flex:1;display:flex;align-items:center;gap:4px}
+.tcm .menu>a,.tcm .menu>div>a{display:block;padding:24px 12px;color:#fff;font-weight:700;font-size:1.0625rem;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.tcm .menu>a:hover,.tcm .menu>div:hover>a{background:#076A32}
+.tcm .menu>div{position:relative}
+.tcm .xo{display:none;position:absolute;left:0;top:100%;width:370px;padding:8px 0;background:#fff;box-shadow:0 10px 26px rgba(0,40,18,.24)}
+.tcm .menu>div:hover .xo,.tcm .menu>div:focus-within .xo{display:block}
+.tcm .xo a{display:block;padding:11px 20px;color:#1F2A24;font-weight:600;text-decoration:none}
+.tcm .xo a:hover{background:#E3F6E8;color:#0A6B34}
+.tcm .tel{display:flex;align-items:center;gap:9px;min-height:50px;padding:0 18px;border-radius:25px;background:#FFE24A;color:#7A0F13;font-weight:800;font-size:1.1875rem;text-decoration:none;white-space:nowrap}
+.tcm .mn{display:none}
+.tcm .ban{position:relative;background:#0B7A3B}
+.tcm .ban>img{width:100%;height:auto}
+.tcm .tet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;aspect-ratio:1520/600;padding:0 max(76px,calc((100% - 1200px)/2));background:#fff;border-bottom:10px solid #7A0F13}
+.tcm .tet h2{font-size:3rem;font-weight:800;color:#7A0F13;line-height:1.18}
+.tcm .dk{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:14px;pointer-events:none}
+.tcm .mt{pointer-events:auto;width:50px;height:50px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#0A6B34;box-shadow:0 2px 10px rgba(0,0,0,.25);display:grid;place-items:center}
+.tcm .mo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;padding:28px 0}
+.tcm .mo h1{font-size:2.25rem;font-weight:800;color:#0A6B34}
+.tcm .btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border:0;border-radius:6px;background:var(--x);color:#fff;font:700 1.125rem 'Be Vietnam Pro',sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.tcm .btn:hover{background:#076A32;color:#fff}
+.tcm .btn.do{background:var(--d)}
+.tcm .btn.do:hover{background:#A30F15}
+.tcm .gt{background:var(--x);color:#fff}
+.tcm .g1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tcm .g1 img{width:100%;height:100%;min-height:380px;object-fit:cover}
+.tcm .g1>div{display:grid;align-content:center;gap:16px;padding:36px 44px;text-align:center;font-size:1.1875rem}
+.tcm .gt>img{width:100%}
+.tcm .gt h2{font-size:1.875rem;font-weight:800}
+.tcm .so{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:32px 36px}
+.tcm .so p{padding:18px 10px;border-radius:14px;background:#DDF5E4;color:#0A6B34;text-align:center;font-weight:700;line-height:1.4}
+.tcm .so b{display:block;font-size:2.125rem;font-weight:800;color:var(--d);line-height:1.2}
+.tcm .ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:44px 14px 0 0}
+.tcm .ba div{padding:30px 26px 34px;background:#fff;box-shadow:14px 14px 0 var(--x);border:1px solid #DDE8E0;text-align:center}
+.tcm .ic{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:10px;color:#fff}
+.tcm .ba h3{margin:14px 0 8px!important;font-size:1.5rem;font-weight:800;color:#0A6B34;text-transform:uppercase}
+.tcm .td{display:flex;align-items:center;gap:0;margin:64px 0 28px}
+.tcm .td:before,.tcm .td:after{content:"";flex:1;height:2px;background:#C9EED3}
+.tcm .td h2{padding:9px 20px;border:2px solid #CBD8CF;font-size:1.5rem;font-weight:700;color:#0A6B34;text-transform:uppercase;text-align:center}
+.tcm .sp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tcm .the{display:flex;flex-direction:column;gap:8px;padding:14px 16px 18px;background:#fff;box-shadow:0 2px 9px rgba(0,40,18,.2);text-align:center}
+.tcm .the>img{width:100%;aspect-ratio:1/1;object-fit:contain}
+.tcm .the h3{font-size:1.25rem;font-weight:700}
+.tcm .kd{font-size:1.0625rem;line-height:1.5;color:#4C5A52}
+.tcm .gia{margin-top:auto!important;padding-top:6px!important;font-size:1.625rem;font-weight:800;color:var(--d);line-height:1.3}
+.tcm .gia span{display:block;font-size:1.0625rem;font-weight:400;color:#4C5A52}
+.tcm .tra{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) auto;gap:30px;align-items:center;margin-top:24px;padding:18px 28px 18px 18px;box-shadow:0 2px 9px rgba(0,40,18,.2)}
+.tcm .bu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tcm .bu li{padding:22px 20px;background:#E3F6E8}
+.tcm .bu i{display:grid;place-items:center;width:44px;height:44px;margin-bottom:12px;border-radius:50%;background:var(--x);color:#fff;font:800 1.25rem 'Be Vietnam Pro',sans-serif}
+.tcm .bu h3{font-size:1.25rem;margin-bottom:4px!important}
+.tcm .an{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.tcm .an img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.tcm .an .gi{object-fit:contain;border:1px solid #DDE8E0;padding:8px}
+.tcm .an figcaption{margin-top:8px;text-align:center;font-size:1.0625rem;line-height:1.45}
+.tcm .bc{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;align-items:center}
+.tcm .bc img{width:100%}
+.tcm .hai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:64px}
+.tcm .hai>section{padding:22px 24px 28px;background:#D9FADF}
+.tcm .hai .td{margin:0 0 20px}
+.tcm .hai .td:before,.tcm .hai .td:after{background:#A9DDB6}
+.tcm .hai .td h2{border-color:#8CC79C}
+.tcm .ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tcm .bai{display:block;background:#fff;box-shadow:0 3px 9px rgba(0,40,18,.24);text-align:center;text-decoration:none}
+.tcm .bai img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.tcm .bai b{display:block;padding:14px 14px 20px;font-weight:600;line-height:1.45}
+.tcm .hai .xt{display:block;margin-top:18px;text-align:center;font-weight:700}
+.tcm .goi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;margin-top:64px;padding:40px 44px;background:var(--x);color:#fff}
+.tcm .goi h2{font-size:1.875rem;font-weight:800}
+.tcm .goi label{display:grid;gap:4px;font-weight:600}
+.tcm .goi input,.tcm .goi select{width:100%;min-height:54px;padding:10px 14px;border:0;border-radius:6px;background:#fff;color:#1F2A24;font:400 1.125rem/1.4 'Be Vietnam Pro',sans-serif}
+.tcm ::placeholder{color:#5C6A61;opacity:1}
+.tcm .ft{margin-top:64px;padding:40px 0 48px;background:var(--x);color:#fff;font-size:1.0625rem}
+.tcm .ft .c{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,4fr);gap:44px}
+.tcm .ft h2{font-size:1.1875rem;text-transform:uppercase;padding-bottom:12px!important;margin-bottom:14px!important;border-bottom:3px solid #7FD09B}
+.tcm .ft a{color:#fff}
+.tcm .ft .kn a{display:block;margin-bottom:8px;padding:11px 16px;border-radius:6px;background:#076A32;font-weight:600;text-decoration:none}
+.tcm .ft .lu{margin-top:28px!important;padding-top:20px!important;border-top:1px solid #7FD09B}
+.tcm .nut{position:fixed;right:18px;bottom:22px;z-index:8;display:grid;gap:12px}
+.tcm .nut a{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#fff;box-shadow:0 3px 12px rgba(0,0,0,.28)}
+.tcm .nut a+a{background:var(--d);color:#fff}
+.tcm .bar{display:none}
+@media (max-width:1180px){
+.tcm .hd .w{flex-wrap:wrap;justify-content:space-between;gap:10px 16px;padding-top:10px;padding-bottom:10px}
+.tcm .mn{display:block;min-height:48px;padding:0 16px;border:2px solid #fff;border-radius:6px;background:none;color:#fff;font-weight:700}
+.tcm .menu{display:none;order:9;flex:0 0 100%;flex-direction:column;align-items:stretch;gap:0}
+.tcm .menu.mo2{display:flex}
+.tcm .menu>a,.tcm .menu>div>a{padding:12px 6px;border-top:1px solid #4FAE74}
+.tcm .xo{display:block;position:static;width:auto;box-shadow:none;padding:0;margin-bottom:10px}
+.tcm .hd .tel{margin-left:auto}
+.tcm .sp{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tcm .tet h2{font-size:2.125rem}
+.tcm .bu,.tcm .an{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tcm .ba{gap:28px}
+.tcm .ba div{padding:24px 16px}
+.tcm .ba h3{font-size:1.25rem}
+.tcm .hai{grid-template-columns:minmax(0,1fr)}
+.tcm .bc{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+.tcm .w{padding:0 16px}
+.tcm .hd img{width:88px}
+.tcm .hd .w{gap:8px;flex-wrap:wrap;min-height:64px}
+.tcm .tel{min-height:46px;padding:0 12px;gap:6px;font-size:1.0625rem}
+.tcm .mn{min-height:46px;padding:0 11px;font-size:1.0625rem}
+.tcm .tet{grid-template-columns:minmax(0,1fr);aspect-ratio:auto;gap:8px;padding:20px 20px 24px;text-align:center}
+.tcm .tet>div{order:2}
+.tcm .tet h2{font-size:1.625rem}
+.tcm .dk{position:static;padding:8px 0}
+.tcm .mt{width:46px;height:46px;box-shadow:none}
+.tcm .ba{gap:20px}
+.tcm .ba div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 14px;padding:16px;text-align:left}
+.tcm .ba .ic{grid-row:1/3}
+.tcm .ba h3{margin:0 0 4px!important}
+.tcm .mo{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 0;text-align:center}
+.tcm .mo h1{font-size:1.75rem}
+.tcm .g1,.tcm .sp,.tcm .tra,.tcm .bu,.tcm .goi,.tcm .ft .c,.tcm .ba{grid-template-columns:minmax(0,1fr)}
+.tcm .g1 img{min-height:0;height:auto}
+.tcm .g1>div{padding:26px 20px}
+.tcm .gt{margin:0 -16px}
+.tcm .gt h2{font-size:1.625rem}
+.tcm .so{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 16px 24px}
+.tcm .so b{font-size:1.625rem}
+.tcm .td{margin:46px 0 22px}
+.tcm .td h2{font-size:1.25rem;padding:9px 14px;max-width:86%}
+.tcm .the{display:grid;grid-template-columns:118px minmax(0,1fr);gap:4px 14px;text-align:left;align-items:start}
+.tcm .the>img{grid-row:1/5}
+.tcm .the .btn{grid-column:1/-1;margin-top:8px}
+.tcm .gia{margin-top:0!important}
+.tcm .tra{text-align:center;gap:12px;padding:16px}
+.tcm .bu{gap:12px}
+.tcm .bu li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:16px}
+.tcm .bu i{grid-row:1/3;margin:0}
+.tcm .an{gap:18px 12px}
+.tcm .bc{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tcm .hai{margin:46px -16px 0;gap:20px}
+.tcm .hai>section{padding:20px 16px 24px}
+.tcm .ds{gap:12px}
+.tcm .bai b{padding:10px 8px 14px;font-size:1.0625rem}
+.tcm .goi{margin:46px -16px 0;padding:32px 16px;gap:22px}
+.tcm .ft{margin-top:46px;padding-bottom:28px}
+.tcm .ft .c{gap:30px}
+.tcm .nut{display:none}
+.tcm .bar{position:sticky;bottom:0;z-index:8;display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:8px 10px;background:#fff;border-top:1px solid #DDE8E0}
+.tcm .bar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 12px;border:1.5px solid #B9C4BC;border-radius:6px;color:#1F2A24;font-weight:700;text-decoration:none}
+.tcm .bar .btn{border:0;color:#fff}
+.tcm .mo .btn,.tcm .gt>img,.tcm .ft .kn:last-child{display:none}
+.tcm .td{margin:38px 0 20px}
+.tcm .ft .kn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tcm .ft .kn h2{grid-column:1/-1;margin:0 0 4px!important}
+.tcm .ft .kn a{margin:0;padding:11px 12px}
+}
+@media (max-width:384px){
+.tcm .tel svg{display:none}
+.tcm .bar svg{display:none}
+.tcm .hd .tel{font-size:1rem;padding:0 11px}
+.tcm .hd img{width:78px}
+.tcm .mn{font-size:1rem;padding:0 9px}
+.tcm .hd .w{gap:6px;padding-left:10px;padding-right:10px}
+}
+.tcm [hidden]{display:none!important}
+.tcm .hp{position:absolute!important;left:-9999px;width:1px!important;height:1px!important}
+.tcm .goi form{display:grid;gap:14px}
+.tcm .goi .loi{color:#FFE9A8;font-size:1.0625rem;font-weight:600;line-height:1.45}
+.tcm .goi .loi:empty{display:none}
+.tcm .goi input[aria-invalid="true"]{box-shadow:0 0 0 3px #FFE24A}
+.tcm .goi form .btn{background:#C8141B}
+.tcm .goi form .btn:hover{background:#A30F15}
+html:has(.tcm){scroll-padding-top:92px}
+.tcm :where(main){font-size:inherit;line-height:inherit}
+.tcm .hd img{height:auto}
+.tcm .bar{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+.tcm [data-contact=zalo] svg{width:40px;height:40px;color:#0068FF}
 </style>
