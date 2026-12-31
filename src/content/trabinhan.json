@@ -9,15 +9,15 @@
     "name": "Trà Bình An",
     "variant": "Hộp 10 lọ × 20g",
     "price": 700000,
-    "compareAt": 900000,
-    "saving": 200000,
+    "compareAt": 700000,
+    "saving": 0,
     "currency": "VND",
     "tcb": "11/DULISA/2026",
     "shelfLife": "36 tháng kể từ ngày sản xuất"
   },
   "callbackId": "tra-binh-an-goi-lai",
   "quoteId": "tra-binh-an-bao-gia",
-  "offerEnd": "2026-12-31",
+  "offerEnd": null,
   "contact": {
     "phone": "0367352792",
     "phoneDisplay": "0367 352 792",
