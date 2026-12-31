@@ -71,8 +71,16 @@ const tinNhan = [['tin-nhan-diep-van', 'chị Diệp Vân'], ['tin-nhan-huong', 
 <div><h3>Nên làm song song mỗi ngày</h3><p style="margin-top:6px">Khám hô hấp để biết rõ nguyên nhân. Dùng thuốc đều theo đơn, không tự bỏ thuốc xịt, thuốc hít. Giữ ấm, tránh khói thuốc và bụi.</p></div></div></section>
 
 <section class="s" id="cach-dung" data-section="cach-dung"><h2>Cách dùng</h2><div class="two">
-<div><p>Uống <b>3 lần mỗi ngày</b>. Lắc đều chai, đong đủ liều, pha với nước sôi rồi khuấy đều. Để bớt nóng cho khỏi bỏng, uống khi còn ấm.</p><p style="margin-top:12px">Hay khó thở về đêm thì uống thêm 1 lần trước khi đi ngủ.</p><p style="margin-top:12px">Người lớn uống 60ml mỗi ngày, nên một chai 250ml đủ hơn 4 ngày. Mở nắp rồi thì dùng trong 4 tuần.</p></div>
-<table class="t li"><thead><tr><th scope="col">Độ tuổi</th><th scope="col">Mỗi lần uống</th></tr></thead><tbody>{c.dose.map(([a, b]) => <tr><td>{a}</td><td>{b}</td></tr>)}</tbody></table></div></section>
+<div><p style="margin-bottom: 12px">Ngày uống 3 lần. Nếu bị khó thở về đêm, uống thêm 1 lần trước khi đi ngủ.</p>
+<table class="t li"><thead><tr><th scope="col">Độ tuổi</th><th scope="col">Mỗi lần uống</th></tr></thead><tbody><tr><td>Trẻ em dưới 2 tuổi</td><td>Tham khảo ý kiến bác sĩ, dược sĩ</td></tr><tr><td>Trẻ em 2&#8288;–&#8288;5&nbsp;tuổi</td><td>5ml</td></tr><tr><td>Trẻ em 6&#8288;–&#8288;12&nbsp;tuổi</td><td>10ml</td></tr><tr><td>Trẻ em trên 12 tuổi</td><td>15ml</td></tr><tr><td>Người lớn</td><td>20ml</td></tr></tbody></table></div>
+<ul class="cdl" style="margin-top: 0">
+<li>Mỗi đợt sử dụng liên tục 3 tháng. Nếu bị hen suyễn nhiều năm nên uống 2&#8288;–&#8288;3&nbsp;đợt.</li>
+<li>Pha với nước sôi khuấy đều uống ngay khi còn nóng cho ra mồ hôi thì rất tốt.</li>
+<li>Lắc đều sản phẩm trước khi dùng.</li>
+<li>Không dùng cho phụ nữ có thai, người cao huyết áp.</li>
+<li>Không dùng quá 4 tuần sau lần mở nắp đầu tiên.</li>
+<li>Không dùng cho người mẫn cảm với bất kỳ thành phần nào của sản phẩm.</li>
+</ul></div></section>
 {HIEN_CHIA_SE && <section class="s" id="phan-hoi" data-section="phan-hoi"><h2>Khách hàng chia sẻ</h2>
 <figure class="vf"><Video id="1t1u5HcHnoQ" dir="hen-suyen" pic="video-khach-hang" label="Khách hàng tại TP. Hồ Chí Minh" /><figcaption class="vt2">Khách hàng tại TP. Hồ Chí Minh</figcaption></figure>
 {tinNhan.map(([f, ten]) => <figure class="tn">{['', '-dt'].map((d) => <Image class={d ? 'tn-d' : 'tn-n'} src={pic(f + d)} alt={`Tin nhắn của ${ten} gửi PQA, trước và sau khi dùng siro`} quality={88} loading="lazy" />)}</figure>)}

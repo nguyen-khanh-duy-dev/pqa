@@ -257,3 +257,6 @@ html:has(dialog.sheet[open]){overflow:hidden}
 .tcd .tp-anh img{border-radius:0}
 .tcd .tp-anh figcaption{display:block;margin-top:8px;text-align:center;font-size:1.0625rem}
 }
+.tcd .cdl{margin:14px 0 0;padding:0 0 0 22px;list-style:disc}
+.tcd .cdl li{margin-top:8px}
+.tcd .cdl li::marker{color:#0A6B34}
