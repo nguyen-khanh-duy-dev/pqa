@@ -48,7 +48,7 @@ export const tbaPolicies = TBA.policies.filter((p) => p.body.length > 0);
 
 export const vnd = (n: number) => new Intl.NumberFormat('vi-VN').format(n) + 'đ';
 
-/** Số điện thoại dễ đọc: 0367352792 → "0367 352 792" */
+/** Số điện thoại dễ đọc: 0962162350 → "0962 162 350" */
 export const phoneText = (p: string) => p.replace(/^(\d{4})(\d{3})(\d{3})$/, '$1 $2 $3');
 
 // ---- Đơn của trang Hen Suyễn cũ (chỉ tên + SĐT, có thể kèm mã gói) còn chờ gửi lại trên máy khách ----
